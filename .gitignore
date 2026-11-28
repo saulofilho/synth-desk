@@ -1,0 +1,4 @@
+.DS_Store
+_site/
+# Device photos stay out until decision D5 (which ones go into the public repository)
+photos/

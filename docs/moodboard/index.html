@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SYNTH DESK — mood board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: mood board for a tool. The name in giant silkscreen at the top, the desk prototype right below
+   (it is the thesis), then the three views, signal colours, type and rules. */
+:root{
+  --paper:#E8ECEE; --paper2:#DCE2E6; --card:#F7F9FA; --ink:#141B22; --muted:#55626E; --edge:#1B232B; --rule:#C3CCD3;
+  --audio:#DE5524; --midi:#2B67CF; --sync:#13916A; --cv:#9A3E8E; --care:#C08A00; --no:#C5303C;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1419; --paper2:#141C23; --card:#18212A; --ink:#E3E9ED; --muted:#95A3AF; --edge:#06090C; --rule:#2A3640;
+  --audio:#FF7843; --midi:#6F9DFF; --sync:#3BCB8D; --cv:#D77BC9; --care:#F2B536; --no:#FF5E68; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0E1419; --paper2:#141C23; --card:#18212A; --ink:#E3E9ED; --muted:#95A3AF; --edge:#06090C; --rule:#2A3640;
+  --audio:#FF7843; --midi:#6F9DFF; --sync:#3BCB8D; --cv:#D77BC9; --care:#F2B536; --no:#FF5E68; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1200px;margin:0 auto;padding-block:36px 96px;display:grid;gap:80px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1;text-wrap:balance}
+h1{font-size:clamp(64px,13vw,170px);font-weight:900;font-stretch:62%;letter-spacing:-.01em;line-height:.8}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;font-stretch:72%}
+h3{font-size:22px;font-weight:750;font-stretch:78%}
+p{margin:0}
+.mono{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lead{max-width:64ch;color:var(--muted)}
+section{display:grid;gap:22px}
+.head{display:grid;gap:10px}
+a{color:var(--midi)}
+button{font:500 14px/1 var(--mono);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:11px 15px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed="true"],button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--midi);outline-offset:2px}
+
+/* top */
+header{display:grid;gap:18px}
+.title{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.title .wire{flex:1;min-width:180px;height:clamp(60px,10vw,120px)}
+.sub{font-size:clamp(18px,2.2vw,22px);max-width:56ch}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.pillars div{border-top:3px solid var(--ink);padding-top:12px;display:grid;gap:6px}
+.pillars div:nth-child(1){border-color:var(--audio)} .pillars div:nth-child(2){border-color:var(--midi)} .pillars div:nth-child(3){border-color:var(--sync)}
+.pillars p{color:var(--muted);font-size:15px}
+
+/* prototype */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .sep{width:1px;height:28px;background:var(--rule);margin:0 4px}
+.board{background:var(--paper2);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.board svg{display:block;width:100%;min-width:920px;height:auto;touch-action:manipulation}
+.readout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.readout{grid-template-columns:1fr}}
+.verdict,.status{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;display:grid;gap:8px;align-content:start;min-width:0}
+.verdict .v{font:800 26px/1 var(--display);font-stretch:72%}
+.verdict.ok .v{color:var(--ink)} .verdict.care .v{color:var(--care)} .verdict.no .v{color:var(--no)}
+.verdict .msg{color:var(--muted)}
+.status ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.status li b{font-weight:600}
+.status .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--muted)}
+.status .dot.on{background:var(--audio)} .status .dot.lock{background:var(--sync)}
+.hint{font-size:14px;color:var(--muted)}
+
+svg text{font-family:var(--mono)}
+.dev .body{stroke:var(--edge);stroke-width:2}
+.dev .name{font-family:var(--display);font-weight:800;font-stretch:72%;font-size:21px}
+.dev .sub{font-size:10px;opacity:.7}
+.jl{font-size:9.5px;letter-spacing:.04em}
+.jack{cursor:pointer}
+.jack .ring{fill:#0B0F13;stroke-width:3.2}
+.jack .hit{fill:transparent}
+.jack.audio .ring{stroke:var(--audio)} .jack.midi .ring,.jack.usb .ring{stroke:var(--midi)} .jack.sync .ring{stroke:var(--sync)} .jack.cv .ring{stroke:var(--cv)}
+.jack:hover .ring,.jack:focus-visible .ring{stroke-width:5}
+.jack.pending .ring{stroke-width:6;animation:blink .8s steps(2) infinite}
+.jack:focus{outline:none}
+@keyframes blink{50%{stroke-opacity:.35}}
+.cable{fill:none;stroke-width:5;stroke-linecap:round;pointer-events:none}
+.cable.audio{stroke:var(--audio)} .cable.midi,.cable.usb{stroke:var(--midi)} .cable.sync{stroke:var(--sync)} .cable.cv{stroke:var(--cv)}
+.cable.care{stroke-dasharray:12 7}
+.flow{fill:none;stroke-width:2.2;stroke-linecap:round;stroke:var(--card);stroke-dasharray:2 16;pointer-events:none;animation:flow var(--beat,.5s) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.chit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
+.chit:hover + .cable{stroke-width:7}
+
+/* views */
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.dir{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.dir .art{background:var(--paper2);aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;position:relative;border-bottom:1px solid var(--rule)}
+.dir .art svg,.dir .art canvas{width:100%;height:100%;display:block}
+.dir .txt{padding:18px 20px;display:grid;gap:8px;align-content:start}
+.dir .txt p{color:var(--muted);font-size:15px}
+.badge{justify-self:start;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:4px;background:var(--ink);color:var(--paper)}
+.badge.alt{background:transparent;color:var(--muted);border:1px solid var(--rule)}
+.dir dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 0;font-size:14px}
+.dir dt{font:500 11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dir dd{margin:0}
+.fallback{font:500 13px var(--mono);color:var(--muted);padding:20px;text-align:center}
+
+/* palette */
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{background:var(--card);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.sw i{display:block;height:74px}
+.sw div{padding:10px 12px;display:grid;gap:2px;font-size:13px}
+.sw b{font:750 16px/1.1 var(--display);font-stretch:78%}
+.sw span{font:400 11px var(--mono);color:var(--muted)}
+.groupname{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* type */
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.type div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}
+.t-disp{font:900 64px/.9 var(--display);font-stretch:62%}
+.t-silk{font:700 15px/1.2 var(--display);font-stretch:85%;letter-spacing:.14em;text-transform:uppercase}
+.t-body{font:400 17px/1.55 var(--body)}
+.t-mono{font:500 14px/1.5 var(--mono)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.rules li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px;display:grid;gap:6px;align-content:start;font-size:15px}
+.rules li b{font:750 19px/1.1 var(--display);font-stretch:78%}
+.rules li span{color:var(--muted)}
+.rules li.no b{color:var(--no)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:18px;display:grid;gap:6px}
+#tri{width:100%;aspect-ratio:1200/760;max-width:100%;position:relative}
+#tri canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#tri canvas:active{cursor:grabbing}
+#tri .fallback{position:absolute;inset:0;display:grid;place-items:center;margin:0}
+.views{padding-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.steps li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;display:grid;gap:10px;align-content:start}
+.steps .n{font:900 44px/.8 var(--display);font-stretch:62%;color:var(--muted)}
+.steps p{color:var(--muted);font-size:15px}
+.steps button{justify-self:start}
+@media (prefers-reduced-motion:reduce){.flow,.jack.pending .ring{animation:none}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <span class="mono">Mood board · 2026-11-28 · synth-desk</span>
+  <div class="title">
+    <h1>SYNTH DESK</h1>
+    <svg class="wire" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 C150 30 160 110 300 100 S470 20 600 40" fill="none" stroke="var(--audio)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M0 60 C120 60 220 118 360 104 S520 60 600 76" fill="none" stroke="var(--midi)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M0 92 C90 92 250 120 400 112 S560 98 600 108" fill="none" stroke="var(--sync)" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <p class="sub">A tool for setting up your synth desk: each device drawn with its jacks, cables you patch with a finger, a judge that tells you whether the connection works, and the sound of whatever reaches the headphones.</p>
+  <div class="pillars">
+    <div><h3>Learn</h3><p>Each device teaches one part of synthesis. The knob lights up on the panel and you hear what it does.</p></div>
+    <div><h3>Patch</h3><p>Connect, get it wrong, read why. The recipes build the patches that work.</p></div>
+    <div><h3>Test firmware</h3><p>With the FM-1 on USB, the page measures the firmware's MIDI clock and passes its notes to the others.</p></div>
+  </div>
+</header>
+
+<section aria-labelledby="proto">
+  <div class="head">
+    <span class="mono">Prototype · the three views together</span>
+    <h2 id="proto">The desk: from above, from the front, in 3D</h2>
+    <p class="lead">The desk opens from above (B). Tap a device to go to its panel (A), where cables are patched: tap a jack, then another, and the judge answers below. Tap a cable to remove it. The 3D view (C) shows the same cables and turns with a finger. With <b>Listen</b> on, you only hear what reaches the headphones; the FM-1, the TD-3 and the volca each run at their own tempo until you connect a clock between them.</p>
+  </div>
+  <div class="toolbar views" role="group" aria-label="View">
+    <button type="button" data-view="B" id="v-b" aria-pressed="true">B · From above</button>
+    <button type="button" data-view="A" id="v-a" aria-pressed="false">A · Panels</button>
+    <button type="button" data-view="C" id="v-c" aria-pressed="false">C · 3D</button>
+    <button type="button" id="b-whole" hidden>↩ Whole desk</button>
+  </div>
+  <div class="toolbar" role="group" aria-label="Desk controls">
+    <button type="button" id="b-audio" aria-pressed="false">▶ Listen</button>
+    <button type="button" id="b-ribbon" aria-pressed="false">Hold the monotron ribbon</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" data-recipe="pc" id="r-pc">Recipe: with a computer</button>
+    <button type="button" data-recipe="sync" id="r-sync">Recipe: without a computer</button>
+    <button type="button" data-recipe="filter" id="r-filter">Recipe: borrowed filter</button>
+    <button type="button" data-recipe="none" id="r-none">Unpatch all</button>
+  </div>
+  <div class="board">
+    <svg id="desk" viewBox="0 0 1200 760" role="application" aria-label="Panels: a desk with ten devices. Use Tab to move between jacks and Enter to pick one." hidden></svg>
+    <svg id="iso" viewBox="0 0 1200 760" role="img" aria-label="The desk seen from above, in isometric view, with the patched cables"></svg>
+    <div id="tri" hidden><canvas id="tric" aria-label="The desk in 3D. Drag to turn, tap a device to open its panel."></canvas><p class="fallback" id="trimsg" hidden></p></div>
+  </div>
+  <div class="readout">
+    <div class="verdict" id="verdict" aria-live="polite"><span class="mono">The judge</span><span class="v">Pick a jack</span><span class="msg">The rings are coloured by signal: orange is sound, blue is MIDI and USB, green is sync, violet is CV and gate.</span></div>
+    <div class="status"><span class="mono">On the desk now</span><ul id="status"></ul></div>
+  </div>
+  <p class="hint">A study simulation: the sounds are approximations made in the browser, not recordings of the devices. The jacks follow the sources in the v0 guide; the ones marked "to check" in the plan still depend on your photos.</p>
+</section>
+
+<section aria-labelledby="dir">
+  <div class="head">
+    <span class="mono">Art direction · decided 2026-11-28</span>
+    <h2 id="dir">Three views, one desk</h2>
+    <p class="lead">A, B and C together. All three read the same data and the same cables, and there is only one panel drawing: in the isometric view it sits on the top face of the block, in 3D it becomes the lid.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>B · From above</h3><p>The opener. Your whole desk in isometric view, the blocks with the panel on the lid and the cables falling between them. For looking and picking a device.</p><button type="button" data-view="B" id="s-b">Open view B</button></li>
+    <li><span class="n">2</span><h3>A · Panels</h3><p>Tap a device and the view zooms to its panel. This is where you read each jack, patch cables and, later, take the lessons.</p><button type="button" data-view="A" id="s-a">Open view A</button></li>
+    <li><span class="n">3</span><h3>C · 3D</h3><p>The same desk in Three.js, to turn with a finger. It loads only when you tap the button, so phones stay light. Tapping a device goes back to its panel.</p><button type="button" data-view="C" id="s-c">Open view C</button></li>
+  </ol>
+  <p class="hint">The patch sheet in the <a href="../../research/guide-v0.html">v0 guide</a> stays as the version for reading and printing.</p>
+</section>
+
+<section aria-labelledby="colours">
+  <div class="head">
+    <span class="mono">Colour</span>
+    <h2 id="colours">Colours are signals</h2>
+    <p class="lead">Four colours say what kind of signal is in the cable, two give the verdict, and nothing else on the page uses those six. Everything else is neutral, and the devices keep the body colour they really have.</p>
+  </div>
+  <div class="groupname">Signals</div>
+  <div class="sws">
+    <div class="sw"><i style="background:var(--audio)"></i><div><b>Audio</b><span>sound, headphones, filter in</span></div></div>
+    <div class="sw"><i style="background:var(--midi)"></i><div><b>MIDI and USB</b><span>notes, digital clock</span></div></div>
+    <div class="sw"><i style="background:var(--sync)"></i><div><b>Sync</b><span>analog pulse</span></div></div>
+    <div class="sw"><i style="background:var(--cv)"></i><div><b>CV and gate</b><span>1 V/oct, +12 V</span></div></div>
+  </div>
+  <div class="groupname">Verdict</div>
+  <div class="sws">
+    <div class="sw"><i style="background:var(--care)"></i><div><b>Care</b><span>works, on a condition</span></div></div>
+    <div class="sw"><i style="background:var(--no)"></i><div><b>Does not work</b><span>always with the reason</span></div></div>
+    <div class="sw"><i style="background:var(--paper2)"></i><div><b>Desk</b><span>cool neutral ground</span></div></div>
+    <div class="sw"><i style="background:var(--ink)"></i><div><b>Ink</b><span>text, outlines</span></div></div>
+  </div>
+  <div class="groupname">Bodies (to check against your photos)</div>
+  <div class="sws" id="bodies"></div>
+</section>
+
+<section aria-labelledby="type">
+  <div class="head">
+    <span class="mono">Type</span>
+    <h2 id="type">Silkscreen, text and values</h2>
+  </div>
+  <div class="type">
+    <div><span class="mono">Archivo, narrow · names</span><span class="t-disp">volca fm2</span><span class="t-silk">Cutoff · Res · Env Mod · Decay</span></div>
+    <div><span class="mono">IBM Plex Sans · text</span><p class="t-body">The FM-1's sound takes the place of the TD-3's oscillator, and the TD-3's envelope chops it to the pattern's rhythm.</p></div>
+    <div><span class="mono">IBM Plex Mono · jacks and values</span><p class="t-mono">SYNC OUT 5 V → SYNC IN 20 V max<br>MIDI TRS type A · USB-C · 3.5 mm</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="rules">
+  <div class="head">
+    <span class="mono">Drawing rules</span>
+    <h2 id="rules">What holds on every screen</h2>
+  </div>
+  <ul class="rules">
+    <li><b>The jack is the hero</b><span>A thick ring in the signal colour, its name in mono beside it, a 44 px touch area. Knobs and decoration come after.</span></li>
+    <li><b>Cables with weight</b><span>A curve that sags between the two jacks, like a real cable. Dashed when the verdict is care.</span></li>
+    <li><b>The drawing comes from the data</b><span>Body, knobs and jacks come from the device's JSON. New device, new drawing, nothing drawn by hand.</span></li>
+    <li><b>Motion only with meaning</b><span>Dots travel along the sync cable in time with the beat. Nothing moves just to decorate.</span></li>
+    <li class="no"><b>No logos, no maker photos</b><span>Names set in the project's typeface. Photos, when there are any, are yours.</span></li>
+    <li class="no"><b>No texture on the panel</b><span>Grain, gloss and reflections get in the way of reading the silkscreen. They are for cover art, if any.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <span>SYNTH DESK, phase 0 mood board. Plan in <code>PLAN.md</code>. No connection with M-VAVE, Behringer, Korg or Dubreq; product names appear only to say which device is which.</span>
+</footer>
+</main>
+
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a){var t=el('text',Object.assign({x:x,y:y},a||{}),p);t.textContent=s;return t}
+
+/* ---------- device data (phase 1 moves it to data/devices/*.json) ---------- */
+/* side: t b l r ; kind: audio midi usb sync cv ; dir: in out io */
+var DEV=[
+ {id:'fm1',name:'FM-1',sub:'M-VAVE · 6-op FM · firmware',x:30,y:30,w:310,h:180,body:'#F1F2EF',ink:'#141B22',decor:'fm1',
+  jacks:[{id:'usb',l:'USB-C',kind:'usb',dir:'io',side:'r',x:310,y:44},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'r',x:310,y:84},{id:'midiin',l:'MIDI IN',kind:'midi',dir:'in',side:'r',x:310,y:124,conn:'TRS?'}]},
+ {id:'pc',name:'Computer',sub:'DAW or MIDI router',x:450,y:30,w:260,h:150,body:'#2C3138',ink:'#E8ECEF',decor:'pc',host:true,
+  jacks:[{id:'usb1',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:80},{id:'usb2',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:125},{id:'usb3',l:'USB',kind:'usb',dir:'io',side:'r',x:260,y:80}]},
+ {id:'ifc',name:'MIDI interface',sub:'USB → DIN and TRS-A',x:790,y:30,w:200,h:120,body:'#3A4048',ink:'#E8ECEF',decor:'ifc',
+  jacks:[{id:'usb',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:74},{id:'trs',l:'OUT TRS-A',kind:'midi',dir:'out',side:'b',x:60,y:120,conn:'TRS-A'},{id:'din',l:'OUT DIN',kind:'midi',dir:'out',side:'b',x:150,y:120,conn:'DIN'}]},
+ {id:'phones',name:'Headphones',sub:'or speaker',x:1040,y:30,w:130,h:130,body:'#1F252C',ink:'#E8ECEF',decor:'phones',
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'l',x:0,y:84}]},
+ {id:'td3',name:'TD-3',sub:'Behringer · acid bass',x:30,y:300,w:350,h:200,body:'#D5DADF',ink:'#141B22',decor:'td3',
+  jacks:[{id:'usb',l:'USB',kind:'usb',dir:'io',side:'t',x:36,y:0},{id:'midiin',l:'MIDI IN',kind:'midi',dir:'in',side:'t',x:92,y:0,conn:'DIN'},{id:'sync',l:'SYNC IN',kind:'sync',dir:'in',side:'t',x:152,y:0,maxv:12},{id:'filter',l:'FILTER IN',kind:'audio',dir:'in',side:'t',x:214,y:0},{id:'gate',l:'GATE',kind:'cv',dir:'out',side:'t',x:270,y:0,v:12},{id:'cv',l:'CV',kind:'cv',dir:'out',side:'t',x:318,y:0,v:5},{id:'out',l:'OUTPUT',kind:'audio',dir:'out',side:'r',x:350,y:150}]},
+ {id:'mix',name:'Mixer',sub:'6 channels',x:460,y:300,w:250,h:180,body:'#2E343B',ink:'#E8ECEF',decor:'mix',
+  jacks:[{id:'in1',l:'1',kind:'audio',dir:'in',side:'l',x:0,y:60},{id:'in2',l:'2',kind:'audio',dir:'in',side:'l',x:0,y:130},{id:'in3',l:'3',kind:'audio',dir:'in',side:'b',x:60,y:180},{id:'in4',l:'4',kind:'audio',dir:'in',side:'b',x:125,y:180},{id:'in5',l:'5',kind:'audio',dir:'in',side:'b',x:190,y:180},{id:'in6',l:'6',kind:'audio',dir:'in',side:'r',x:250,y:130},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:200,y:0}]},
+ {id:'volca',name:'volca fm2',sub:'Korg · DX7-style FM',x:800,y:300,w:370,h:200,body:'#262A31',ink:'#E8ECEF',decor:'volca',
+  jacks:[{id:'midiin',l:'MIDI IN',kind:'midi',dir:'in',side:'t',x:70,y:0,conn:'TRS-A'},{id:'midiout',l:'MIDI OUT',kind:'midi',dir:'out',side:'t',x:140,y:0,conn:'TRS-A'},{id:'syncin',l:'SYNC IN',kind:'sync',dir:'in',side:'t',x:230,y:0,maxv:20},{id:'syncout',l:'SYNC OUT',kind:'sync',dir:'out',side:'t',x:300,y:0},{id:'phones',l:'PHONES',kind:'audio',dir:'out',side:'l',x:0,y:150}]},
+ {id:'mono',name:'monotron',sub:'Korg · ribbon · MS-20',x:30,y:590,w:270,h:140,body:'#3A3E45',ink:'#E8ECEF',decor:'mono',
+  jacks:[{id:'aux',l:'AUX IN',kind:'audio',dir:'in',side:'t',x:70,y:0},{id:'phones',l:'PHONES',kind:'audio',dir:'out',side:'t',x:210,y:0}]},
+ {id:'pink',name:'Stylophone pink',sub:'S-1 · stylus',x:340,y:590,w:250,h:140,body:'#F2A9C4',ink:'#2A1420',decor:'pink',
+  jacks:[{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:190,y:0}]},
+ {id:'beat',name:'Stylophone BEAT',sub:'drums · loops',x:630,y:590,w:250,h:140,body:'#ECECE6',ink:'#141B22',decor:'beat',
+  jacks:[{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:190,y:0}]}
+];
+var D={};DEV.forEach(function(d){D[d.id]=d;d.J={};d.jacks.forEach(function(j){j.dev=d;j.key=d.id+'.'+j.id;d.J[j.id]=j})});
+function J(key){var p=key.split('.');return D[p[0]].J[p[1]]}
+
+/* ---------- panel drawing ---------- */
+function knob(g,x,y,r,ink,label,rot){
+  el('circle',{cx:x,cy:y,r:r,fill:ink,'fill-opacity':.14,stroke:ink,'stroke-opacity':.55,'stroke-width':1.4},g);
+  var a=(rot==null?-40:rot)*Math.PI/180;
+  el('line',{x1:x,y1:y,x2:x+Math.sin(a)*r*.8,y2:y-Math.cos(a)*r*.8,stroke:ink,'stroke-width':2,'stroke-linecap':'round'},g);
+  if(label)txt(g,x,y+r+12,label,{'class':'jl','text-anchor':'middle',fill:ink,'fill-opacity':.75});
+}
+function decor(g,d){
+  var w=d.w,h=d.h,k=d.ink,i;
+  switch(d.decor){
+  case 'fm1':
+    el('rect',{x:18,y:66,width:64,height:64,rx:3,fill:'#0D1116'},g);
+    for(i=0;i<5;i++)el('rect',{x:26,y:76+i*10,width:20+((i*17)%30),height:4,fill:['#DE5524','#2B67CF','#13916A','#F2B536','#9A3E8E'][i]},g);
+    for(i=0;i<7;i++)knob(g,104+(i%4)*42,84+Math.floor(i/4)*36,11,k,null,-60+i*25);
+    for(i=0;i<12;i++)el('rect',{x:18+i*19.5,y:h-38,width:18,height:28,rx:2,fill:'#FFFFFF',stroke:k,'stroke-opacity':.35},g);
+    [0,1,3,4,5,7,8,10].forEach(function(n){el('rect',{x:30+n*19.5,y:h-38,width:11,height:16,rx:1.5,fill:'#1A1F25'},g)});
+    break;
+  case 'pc':
+    el('rect',{x:50,y:58,width:w-100,height:58,rx:4,fill:'#4B5561'},g);
+    txt(g,60,80,'FM-1 → TD-3',{'class':'jl',fill:'#9FD0FF'});txt(g,60,98,'FM-1 → interface',{'class':'jl',fill:'#9FD0FF'});
+    break;
+  case 'ifc':
+    for(i=0;i<3;i++)el('circle',{cx:70+i*16,cy:76,r:4,fill:i?'#4B5561':'#3BCB8D'},g);
+    break;
+  case 'phones':
+    el('path',{d:'M40 96 C40 60 90 60 90 96',fill:'none',stroke:k,'stroke-width':5,'stroke-linecap':'round'},g);
+    el('rect',{x:32,y:92,width:16,height:26,rx:6,fill:k},g);el('rect',{x:82,y:92,width:16,height:26,rx:6,fill:k},g);
+    break;
+  case 'td3':
+    ['TUNE','CUTOFF','RES','ENV MOD','DECAY','ACCENT'].forEach(function(l,n){knob(g,36+n*55,96,15,k,l,-90+n*33)});
+    for(i=0;i<16;i++)el('rect',{x:18+i*17,y:h-46,width:13,height:22,rx:2,fill:i%4?k:'#DE5524','fill-opacity':i%4?.2:.85},g);
+    break;
+  case 'mix':
+    for(i=0;i<6;i++){var fx=58+i*27;el('line',{x1:fx,y1:72,x2:fx,y2:140,stroke:k,'stroke-opacity':.35,'stroke-width':3},g);el('rect',{x:fx-8,y:84+((i*23)%40),width:16,height:9,rx:2,fill:k},g)}
+    break;
+  case 'volca':
+    for(i=0;i<10;i++)knob(g,36+(i%5)*44,84+Math.floor(i/5)*30,10,k,null,-80+i*30);
+    txt(g,w-128,80,'ALGORITHM',{'class':'jl',fill:k,'fill-opacity':.7});txt(g,w-128,98,'MODULATOR',{'class':'jl',fill:k,'fill-opacity':.7});txt(g,w-128,116,'CARRIER',{'class':'jl',fill:k,'fill-opacity':.7});
+    for(i=0;i<16;i++)el('rect',{x:18+i*21.2,y:h-40,width:17,height:24,rx:2,fill:k,'fill-opacity':.16,stroke:k,'stroke-opacity':.35},g);
+    break;
+  case 'mono':
+    knob(g,w-118,72,9,k,'PITCH');knob(g,w-82,72,9,k,'RATE');knob(g,w-46,72,9,k,'CUTOFF');
+    el('rect',{x:18,y:h-38,width:w-36,height:24,rx:3,fill:'#0D1116'},g);
+    for(i=0;i<12;i++)el('line',{x1:28+i*19.5,y1:h-38,x2:28+i*19.5,y2:h-28,stroke:'#E8ECEF','stroke-opacity':.5},g);
+    break;
+  case 'pink':
+    el('rect',{x:18,y:72,width:w-36,height:40,rx:3,fill:'#C9CCD1',stroke:k,'stroke-opacity':.35},g);
+    for(i=0;i<20;i++)el('line',{x1:24+i*10.6,y1:74,x2:24+i*10.6,y2:110,stroke:'#7F858D','stroke-width':1.2},g);
+    el('line',{x1:w-40,y1:h-14,x2:w-90,y2:h-44,stroke:'#1A1F25','stroke-width':4,'stroke-linecap':'round'},g);
+    break;
+  case 'beat':
+    for(i=0;i<12;i++)el('rect',{x:18+(i%6)*30,y:78+Math.floor(i/6)*28,width:24,height:24,rx:4,fill:i<4?'#DE5524':k,'fill-opacity':i<4?.8:.16},g);
+    break;
+  }
+}
+function drawDevice(layer,d){
+  var g=el('g',{'class':'dev',transform:'translate('+d.x+' '+d.y+')'},layer);
+  el('rect',{'class':'body',x:0,y:0,width:d.w,height:d.h,rx:12,fill:d.body},g);
+  var top=d.jacks.some(function(j){return j.side==='t'});
+  var ny=top?54:30;
+  if(d.id==='mix'){txt(g,d.w/2-60,ny,d.name,{'class':'name',fill:d.ink});}
+  else{txt(g,18,ny,d.name,{'class':'name',fill:d.ink});txt(g,18,ny+14,d.sub,{'class':'sub',fill:d.ink});}
+  decor(g,d);
+  d.jacks.forEach(function(j){
+    var lx=j.x,ly=j.y,a='middle';
+    if(j.side==='t')ly=26;else if(j.side==='b')ly=j.y-18;else if(j.side==='l'){lx=16;ly=j.y+4;a='start'}else{lx=d.w-16;ly=j.y+4;a='end'}
+    txt(g,lx,ly,j.l,{'class':'jl',fill:d.ink,'text-anchor':a});
+  });
+  return g;
+}
+
+/* ---------- the judge ---------- */
+var KIND={audio:'audio',midi:'MIDI',usb:'USB',sync:'sync',cv:'CV/gate'};
+function judge(a,b){
+  if(a.dev===b.dev)return{v:'no',m:'Both jacks are on the same device. A cable connects one device to another.'};
+  if(a.kind==='usb'||b.kind==='usb'){
+    if(a.kind!==b.kind)return{v:'no',m:'USB only connects to USB. The '+KIND[a.kind==='usb'?b.kind:a.kind]+' signal needs its own jack.'};
+    var ha=!!a.dev.host,hb=!!b.dev.host;
+    if(ha&&hb)return{v:'no',m:'Two computers do not talk MIDI over a USB cable.'};
+    if(!ha&&!hb)return{v:'no',m:'Both are USB devices and neither is a host. You need a computer, or a USB MIDI host, in between.'};
+    var dv=ha?b.dev:a.dev;
+    return{v:'ok',m:'MIDI both ways'+(dv.id==='fm1'?', and the FM-1 audio reaches the computer too.':'.')+' The computer passes it on to whichever device you choose.'};
+  }
+  var o=a,i=b;
+  if(a.dir==='in'&&b.dir==='out'){o=b;i=a}
+  if(o.dir===i.dir)return{v:'no',m:o.dir==='out'?'Two outputs: the signals fight and nothing is received.':'Two inputs: both wait for a signal that never comes.'};
+  if(o.kind==='cv'){
+    if(i.kind==='sync'){
+      if((i.maxv||0)>=(o.v||12))return{v:'care',m:'GATE gives +12 V and this input takes up to '+i.maxv+' V, so nothing breaks. But it advances one step per note played, not per beat.'};
+      return{v:'no',m:'+12 V into an input that was not made for it.'};
+    }
+    return{v:'no',m:'No device on this desk has a CV input. CV and GATE are for modular or semi-modular synths.'};
+  }
+  if(o.kind!==i.kind){
+    var why={'audio>midi':'Sound is not a MIDI message: the device cannot read it.','audio>sync':'Sound is not a clock pulse: it may trigger, but not in time.','midi>audio':'MIDI is not sound: you get a data buzz in the headphones, or nothing.','sync>audio':'A sync pulse is a click, not an instrument.','midi>sync':'MIDI is a digital message, sync is an analog pulse: they do not understand each other.','sync>midi':'Sync is an analog pulse, MIDI is a digital message: they do not understand each other.'};
+    return{v:'no',m:why[o.kind+'>'+i.kind]||'The signals are of different kinds.'};
+  }
+  if(o.kind==='audio'){
+    if(i.dev.id==='td3')return{v:'ok',m:'The sound replaces the TD-3 oscillator and goes through its filter and envelope: it gets chopped to the pattern. Turn the volume down first.'};
+    if(i.dev.id==='mono')return{v:'ok',m:'The sound goes through the monotron filter. Turn CUTOFF and PEAK. Turn the volume down first.'};
+    if(i.dev.id==='mix')return{v:'ok',m:'One mixer channel for this device.'};
+    return{v:'ok',m:'Straight into the headphones. Start with the volume low.'};
+  }
+  if(o.kind==='sync')return{v:'ok',m:'One pulse per step carries the tempo from one device to the other. If it runs double or half, the two count different pulses.'};
+  if(o.kind==='midi'){
+    var c1=o.conn,c2=i.conn;
+    if(c1==='DIN'&&c2==='DIN')return{v:'ok',m:'Classic 5-pin MIDI. Notes and clock get through.'};
+    if((c1==='DIN')!==(c2==='DIN'))return{v:'care',m:'One side is DIN and the other TRS: you need the right adapter.'};
+    if(c1==='TRS-A'&&c2==='TRS-A')return{v:'ok',m:'TRS type A on both sides.'};
+    return{v:'care',m:'TRS on both sides, but the FM-1 may use the other type (A or B). If nothing arrives, an A↔B adapter fixes it. Nothing breaks.'};
+  }
+  return{v:'ok',m:''};
+}
+
+/* ---------- the desk ---------- */
+var svg=document.getElementById('desk');
+var LD=el('g',null,svg),LC=el('g',null,svg),LJ=el('g',null,svg);
+DEV.forEach(function(d){var g=drawDevice(LD,d);g.style.cursor='zoom-in';g.addEventListener('click',function(){focusDev(d.id)})});
+var cables=[];var pending=null;
+var NORM={t:[0,-1],b:[0,1],l:[-1,0],r:[1,0]};
+function abs(j){return[j.dev.x+j.x,j.dev.y+j.y]}
+function pathFor(a,b){
+  var p=abs(a),q=abs(b),na=NORM[a.side],nb=NORM[b.side];
+  var dist=Math.hypot(q[0]-p[0],q[1]-p[1]),k=Math.min(140,40+dist*.25),sag=Math.min(90,dist*.18);
+  return 'M'+p[0]+' '+p[1]+' C'+(p[0]+na[0]*k)+' '+(p[1]+na[1]*k+sag)+' '+(q[0]+nb[0]*k)+' '+(q[1]+nb[1]*k+sag)+' '+q[0]+' '+q[1];
+}
+var jackEls={};
+DEV.forEach(function(d){d.jacks.forEach(function(j){
+  var p=abs(j);
+  var g=el('g',{'class':'jack '+j.kind,tabindex:0,role:'button','aria-label':d.name+', '+j.l+' ('+(j.dir==='in'?'input':j.dir==='out'?'output':'input and output')+')'},LJ);
+  el('circle',{'class':'hit',cx:p[0],cy:p[1],r:22},g);
+  el('circle',{'class':'ring',cx:p[0],cy:p[1],r:9},g);
+  g.addEventListener('click',function(){pick(j)});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(j)}});
+  jackEls[j.key]=g;
+})});
+var vEl=document.getElementById('verdict');
+function say(v,title,msg){vEl.className='verdict '+(v||'');vEl.querySelector('.v').textContent=title;vEl.querySelector('.msg').textContent=msg}
+var VT={ok:'✓ Works',care:'! Works, with care',no:'✕ Does not work'};
+function pick(j){
+  if(!pending){pending=j;jackEls[j.key].classList.add('pending');say('',j.dev.name+' · '+j.l,'Now tap the jack at the other end of the cable.');return}
+  var a=pending;jackEls[a.key].classList.remove('pending');pending=null;
+  if(a===j){say('','Pick a jack','Selection cleared.');return}
+  var r=judge(a,j);
+  say(r.v,VT[r.v],a.dev.name+' '+a.l+' → '+j.dev.name+' '+j.l+'. '+r.m);
+  if(r.v!=='no')connect(a,j,r.v);
+}
+function connect(a,b,v,quiet){
+  cables=cables.filter(function(c){var hit=c.a===a||c.b===a||c.a===b||c.b===b;if(hit)c.g.remove();return !hit});
+  var kind=a.kind==='usb'?'usb':(a.kind===b.kind?a.kind:(a.kind==='cv'?'cv':b.kind));
+  var g=el('g',null,LC),d=pathFor(a,b);
+  var hit=el('path',{'class':'chit',d:d},g);
+  el('path',{'class':'cable '+kind+(v==='care'?' care':''),d:d},g);
+  if(kind==='sync'||kind==='midi'||kind==='usb')el('path',{'class':'flow',d:d},g);
+  var c={a:a,b:b,kind:kind,v:v,g:g};
+  hit.addEventListener('click',function(){c.g.remove();cables.splice(cables.indexOf(c),1);say('','Cable removed',a.dev.name+' '+a.l+' ↔ '+b.dev.name+' '+b.l+'.');update()});
+  cables.push(c);
+  if(!quiet)update();
+}
+function linked(k1,k2){return cables.some(function(c){return(c.a.key===k1&&c.b.key===k2)||(c.a.key===k2&&c.b.key===k1)})}
+function usbToPc(dev){return['usb1','usb2','usb3'].some(function(u){return linked(dev+'.usb','pc.'+u)})}
+
+/* ---------- clocks and paths ---------- */
+var SEQ={fm1:{bpm:120,own:120},td3:{bpm:114,own:114},volca:{bpm:126,own:126},pink:{bpm:120,own:120},beat:{bpm:120,own:120}};
+function masters(){
+  var m={td3:null,volca:null};
+  var fmPc=usbToPc('fm1');
+  if(linked('volca.syncout','td3.sync'))m.td3={by:'volca',how:'sync'};
+  if(!m.td3&&fmPc&&(usbToPc('td3')||(usbToPc('ifc')&&linked('ifc.din','td3.midiin'))))m.td3={by:'fm1',how:'MIDI'};
+  if(fmPc&&usbToPc('ifc')&&linked('ifc.trs','volca.midiin'))m.volca={by:'fm1',how:'MIDI'};
+  if(linked('td3.gate','volca.syncin')&&!m.volca)m.volca={by:'td3',how:'gate',odd:true};
+  return m;
+}
+/* where each output's sound goes: follows audio cables through the mixer, the monotron (AUX) and the TD-3 (FILTER IN) */
+var PASS={'mix':['mix.out'],'mono':['mono.phones'],'td3':['td3.out']};
+var PASS_IN={'mix.in1':1,'mix.in2':1,'mix.in3':1,'mix.in4':1,'mix.in5':1,'mix.in6':1,'mono.aux':1,'td3.filter':1};
+function reach(outKey,seen){
+  seen=seen||{};if(seen[outKey])return null;seen[outKey]=1;
+  var r=null;
+  cables.forEach(function(c){
+    if(c.kind!=='audio')return;
+    var o=c.a.key===outKey?c.b:(c.b.key===outKey?c.a:null);if(!o)return;
+    if(o.key==='phones.in'){r=r||[];return}
+    if(PASS_IN[o.key]){var nx=PASS[o.dev.id][0];var via=reach(nx,seen);if(via){var step=o.dev.id==='mix'?[]:[o.dev.id];r=step.concat(via)}}
+  });
+  return r;
+}
+var NAMES={fm1:'FM-1',td3:'TD-3',volca:'volca fm2',mono:'monotron',pink:'Stylophone pink',beat:'Stylophone BEAT'};
+function update(){
+  var m=masters(),st=document.getElementById('status'),out=[];
+  ['fm1','td3','volca'].forEach(function(id){
+    var s=SEQ[id],mm=m[id];
+    if(mm&&!mm.odd){var M=SEQ[mm.by];s.bpm=M.bpm;s.lockTo=mm.by;out.push('<li><span class="dot lock"></span><b>'+NAMES[id]+'</b> follows the '+NAMES[mm.by]+' via '+mm.how+'</li>')}
+    else if(mm&&mm.odd){s.bpm=s.own;s.lockTo=null;out.push('<li><span class="dot"></span><b>'+NAMES[id]+'</b> advances one step per TD-3 note (GATE into SYNC IN)</li>')}
+    else{s.bpm=s.own;s.lockTo=null;out.push('<li><span class="dot"></span><b>'+NAMES[id]+'</b> runs on its own, '+s.own+' BPM</li>')}
+  });
+  var heard=[];
+  [['fm1','fm1.out'],['td3','td3.out'],['volca','volca.phones'],['mono','mono.phones'],['pink','pink.out'],['beat','beat.out']].forEach(function(p){
+    var via=reach(p[1]);if(via){heard.push(p[0]);var f=via.filter(function(x){return x!==p[0]}).map(function(x){return 'through the '+NAMES[x]+' filter'});out.push('<li><span class="dot on"></span><b>'+NAMES[p[0]]+'</b> reaches the headphones'+(f.length?' '+f.join(', '):'')+'</li>')}
+  });
+  if(!heard.length)out.push('<li><span class="dot"></span>Nothing reaches the headphones yet</li>');
+  if(linked('volca.midiout','fm1.midiin'))out.push('<li><span class="dot lock"></span>The volca fm2 plays notes on the FM-1 (if the TRS types match)</li>');
+  st.innerHTML=out.join('');
+  var beat=60/SEQ.volca.bpm;
+  cables.forEach(function(c){var f=c.g.querySelector('.flow');if(f){var src=c.kind==='sync'?SEQ.volca.bpm:SEQ.fm1.bpm;f.style.setProperty('--beat',(60/src/2).toFixed(3)+'s')}});
+  if(A.ctx)A.route(heard);
+  if(VIEW==='B')drawIso();
+  if(T3&&VIEW==='C')T3.cables();
+}
+
+/* ---------- recipes ---------- */
+var R={
+ pc:[['fm1.usb','pc.usb1'],['pc.usb2','td3.usb'],['pc.usb3','ifc.usb'],['ifc.trs','volca.midiin'],['fm1.out','mix.in1'],['td3.out','mix.in2'],['volca.phones','mix.in6'],['mix.out','phones.in']],
+ sync:[['volca.syncout','td3.sync'],['volca.midiout','fm1.midiin'],['fm1.out','mix.in1'],['td3.out','mix.in2'],['volca.phones','mix.in6'],['mix.out','phones.in']],
+ filter:[['pink.out','mono.aux'],['mono.phones','mix.in3'],['fm1.out','td3.filter'],['td3.out','mix.in2'],['beat.out','mix.in5'],['mix.out','phones.in']],
+ none:[]
+};
+var RT={pc:'With a computer: the FM-1 sets the tempo and the computer passes it on to the TD-3 and the volca.',sync:'Without a computer: the volca fm2 sends sync to the TD-3.',filter:'Borrowed filter: the Stylophone through the monotron, the FM-1 through the TD-3.',none:'Empty desk.'};
+function applyRecipe(k){
+  cables.forEach(function(c){c.g.remove()});cables=[];
+  var worst='ok';
+  R[k].forEach(function(p){var a=J(p[0]),c=J(p[1]),r=judge(a,c);if(r.v==='care')worst='care';connect(a,c,r.v,true)});
+  update();
+  say(k==='none'?'':worst,k==='none'?'Pick a jack':VT[worst],RT[k]+(worst==='care'?' One cable is dashed: tap its two jacks to read why.':''));
+}
+document.querySelectorAll('[data-recipe]').forEach(function(b){b.addEventListener('click',function(){applyRecipe(b.getAttribute('data-recipe'))})});
+
+/* ---------- sound (WebAudio, approximations) ---------- */
+var A={ctx:null};
+function mtof(n){return 440*Math.pow(2,(n-69)/12)}
+A.start=function(){
+  var C=A.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  var master=C.createGain();master.gain.value=.5;var comp=C.createDynamicsCompressor();master.connect(comp);comp.connect(C.destination);
+  A.bus={};
+  ['fm1','td3','volca','mono','pink','beat'].forEach(function(id){var g=C.createGain();g.gain.value=0;g.connect(master);A.bus[id]=g});
+  /* monotron: saw VCO with the LFO on pitch, through the filter along with AUX */
+  var mo=C.createOscillator();mo.type='sawtooth';mo.frequency.value=220;
+  var lfo=C.createOscillator();lfo.frequency.value=.35;var lg=C.createGain();lg.gain.value=180;lfo.connect(lg);lg.connect(mo.frequency);
+  A.monoVco=C.createGain();A.monoVco.gain.value=0;mo.connect(A.monoVco);
+  A.monoAux=C.createGain();A.monoAux.gain.value=0;
+  var mf=C.createBiquadFilter();mf.type='lowpass';mf.frequency.value=1100;mf.Q.value=11;
+  var lfo2=C.createOscillator();lfo2.frequency.value=.21;var lg2=C.createGain();lg2.gain.value=600;lfo2.connect(lg2);lg2.connect(mf.frequency);
+  A.monoVco.connect(mf);A.monoAux.connect(mf);var mOut=C.createGain();mOut.gain.value=.35;mf.connect(mOut);mOut.connect(A.bus.mono);
+  mo.start();lfo.start();lfo2.start();
+  /* TD-3: saw or FILTER IN → resonant filter → VCA per step */
+  var to=C.createOscillator();to.type='sawtooth';A.tdOsc=to;
+  A.tdSaw=C.createGain();A.tdSaw.gain.value=1;to.connect(A.tdSaw);
+  A.tdExt=C.createGain();A.tdExt.gain.value=0;
+  A.tdF=C.createBiquadFilter();A.tdF.type='lowpass';A.tdF.Q.value=14;A.tdF.frequency.value=400;
+  A.tdV=C.createGain();A.tdV.gain.value=0;
+  A.tdSaw.connect(A.tdF);A.tdExt.connect(A.tdF);A.tdF.connect(A.tdV);
+  var tdOut=C.createGain();tdOut.gain.value=.5;A.tdV.connect(tdOut);A.tdOut=tdOut;to.start();
+  /* sources that can go into filters get their own send */
+  A.send={};
+  A.noise=C.createBuffer(1,C.sampleRate*.3,C.sampleRate);var nd=A.noise.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  A.dest={fm1:C.createGain(),pink:C.createGain(),volca:C.createGain(),beat:C.createGain()};
+  A.t0=C.currentTime+.1;
+  Object.keys(SEQ).forEach(function(id){SEQ[id].next=A.t0;SEQ[id].step=0});
+  A.timer=setInterval(A.tick,25);
+  update();
+};
+/* route each source by the cables: straight to the headphones, or into a filter input */
+A.route=function(heard){
+  var C=A.ctx,t=C.currentTime;
+  ['fm1','td3','volca','mono','pink','beat'].forEach(function(id){A.bus[id].gain.setTargetAtTime(heard.indexOf(id)>=0?1:0,t,.03)});
+  var filterSrc=null,auxSrc=null;
+  cables.forEach(function(c){if(c.kind!=='audio')return;
+    [[c.a,c.b],[c.b,c.a]].forEach(function(p){if(p[1].key==='td3.filter')filterSrc=p[0].dev.id;if(p[1].key==='mono.aux')auxSrc=p[0].dev.id})});
+  ['fm1','pink','volca','beat'].forEach(function(id){var d=A.dest[id];try{d.disconnect()}catch(e){}
+    if(filterSrc===id)d.connect(A.tdExt);else if(auxSrc===id)d.connect(A.monoAux);else d.connect(A.bus[id])});
+  /* a source that goes into a filter stops sounding on its own: the filter carries it to the headphones */
+  if(filterSrc&&A.bus[filterSrc])A.bus[filterSrc].gain.setTargetAtTime(0,t,.03);
+  if(auxSrc&&A.bus[auxSrc])A.bus[auxSrc].gain.setTargetAtTime(0,t,.03);
+  A.tdSaw.gain.setTargetAtTime(filterSrc?0:1,t,.02);
+  A.tdExt.gain.setTargetAtTime(filterSrc?1.6:0,t,.02);
+  A.monoAux.gain.setTargetAtTime(auxSrc?1.3:0,t,.02);
+  var fita=document.getElementById('b-ribbon').getAttribute('aria-pressed')==='true';
+  A.monoVco.gain.setTargetAtTime(fita?.6:0,t,.05);
+  try{A.tdOut.disconnect()}catch(e){}A.tdOut.connect(A.bus.td3);
+  if(filterSrc)A.bus.td3.gain.setTargetAtTime(heard.indexOf('td3')>=0?1:0,t,.03);
+};
+function fmNote(dest,t,f,ratio,index,dur,amp,type){
+  var C=A.ctx,car=C.createOscillator(),mod=C.createOscillator(),mg=C.createGain(),vg=C.createGain();
+  car.type=type||'sine';car.frequency.value=f;mod.frequency.value=f*ratio;
+  mg.gain.setValueAtTime(f*index,t);mg.gain.exponentialRampToValueAtTime(f*index*.08+1,t+dur);
+  vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(amp,t+.008);vg.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  mod.connect(mg);mg.connect(car.frequency);car.connect(vg);vg.connect(dest);
+  car.start(t);mod.start(t);car.stop(t+dur+.05);mod.stop(t+dur+.05);
+}
+var PAT={
+  td3:[45,45,57,45,48,45,52,45,45,57,45,55,45,48,57,52],acc:[1,0,0,0,1,0,0,1,0,0,1,0,0,0,1,0],slide:[0,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0],
+  pink:[69,null,72,74,76,null,74,72,69,null,67,69,null,null,64,null],
+  volca:[81,76,72,76,81,84,79,76]
+};
+A.tick=function(){
+  var C=A.ctx,ahead=C.currentTime+.12;
+  Object.keys(SEQ).forEach(function(id){
+    var s=SEQ[id];
+    if(s.lockTo){var M=SEQ[s.lockTo];if(Math.abs(s.next-M.next)>.002||s.step%16!==M.step%16){s.next=M.next;s.step=M.step}}
+    while(s.next<ahead){play(id,s.step,s.next,60/s.bpm/4);s.step++;s.next+=60/s.bpm/4}
+  });
+};
+function play(id,step,t,dur){
+  var C=A.ctx,n=step%16;
+  if(id==='fm1'){if(n===0){[57,60,64,67].forEach(function(m,i){fmNote(A.dest.fm1,t+i*.012,mtof(m),1.0,1.2,dur*15,.07,'triangle')})}
+    if(n===8)fmNote(A.dest.fm1,t,mtof(76),2.0,2.5,dur*6,.05);}
+  else if(id==='volca'){if(n%2===0)fmNote(A.dest.volca,t,mtof(PAT.volca[(n/2)%8]),3.5,3.2,dur*3,.09);}
+  else if(id==='pink'){var p=PAT.pink[n];if(p){var o=C.createOscillator(),g=C.createGain();o.type='square';o.frequency.value=mtof(p);
+    var v=C.createOscillator(),vg=C.createGain();v.frequency.value=5.5;vg.gain.value=mtof(p)*.012;v.connect(vg);vg.connect(o.frequency);
+    g.gain.setValueAtTime(.06,t);g.gain.setValueAtTime(.06,t+dur*1.6);g.gain.linearRampToValueAtTime(0,t+dur*1.8);o.connect(g);g.connect(A.dest.pink);o.start(t);v.start(t);o.stop(t+dur*2);v.stop(t+dur*2)}}
+  else if(id==='beat'){
+    if(n%4===0){var k=C.createOscillator(),kg=C.createGain();k.frequency.setValueAtTime(140,t);k.frequency.exponentialRampToValueAtTime(45,t+.12);kg.gain.setValueAtTime(.55,t);kg.gain.exponentialRampToValueAtTime(.001,t+.25);k.connect(kg);kg.connect(A.dest.beat);k.start(t);k.stop(t+.3)}
+    if(n%2===1||n===6){var s=C.createBufferSource();s.buffer=A.noise;var hp=C.createBiquadFilter();hp.type='highpass';hp.frequency.value=n===6?1200:7000;var hg=C.createGain();hg.gain.setValueAtTime(n===6?.25:.09,t);hg.gain.exponentialRampToValueAtTime(.001,t+(n===6?.16:.05));s.connect(hp);hp.connect(hg);hg.connect(A.dest.beat);s.start(t);s.stop(t+.2)}}
+  else if(id==='td3'){
+    var f=mtof(PAT.td3[n]),acc=PAT.acc[n],sl=PAT.slide[(n+15)%16];
+    if(sl)A.tdOsc.frequency.setTargetAtTime(f,t,.03);else A.tdOsc.frequency.setValueAtTime(f,t);
+    var peak=acc?2600:1300;A.tdF.frequency.cancelScheduledValues(t);A.tdF.frequency.setValueAtTime(peak,t);A.tdF.frequency.exponentialRampToValueAtTime(260,t+dur*(acc?1.4:2.2));
+    A.tdV.gain.cancelScheduledValues(t);A.tdV.gain.setValueAtTime(acc?.55:.33,t);A.tdV.gain.setTargetAtTime(0,t+dur*(PAT.slide[n]?1:.6),.03);
+  }
+}
+document.getElementById('b-audio').addEventListener('click',function(){
+  var b=this,on=b.getAttribute('aria-pressed')==='true';
+  if(!A.ctx){A.start();b.setAttribute('aria-pressed','true');b.textContent='■ Stop';return}
+  if(on){A.ctx.suspend();b.setAttribute('aria-pressed','false');b.textContent='▶ Listen'}
+  else{A.ctx.resume();b.setAttribute('aria-pressed','true');b.textContent='■ Stop'}
+});
+document.getElementById('b-ribbon').addEventListener('click',function(){
+  var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on?'true':'false');
+  if(A.ctx)update();
+  say('',on?'monotron ribbon held':'Ribbon released',on?'The monotron oscillator plays with the LFO on pitch: the siren. Patch its PHONES into the mixer to hear it.':'The monotron only lets through what comes into AUX IN.');
+});
+
+/* ---------- the three views: B (isometric), A (panels), C (3D), same data and same cables ---------- */
+var VIEW='B',T3=null;
+var isoSvg=document.getElementById('iso'),tri=document.getElementById('tri'),triMsg=document.getElementById('trimsg');
+var REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* height of each device, in the desk's units */
+var HZ={fm1:30,pc:12,ifc:28,phones:50,td3:45,mix:38,volca:42,mono:20,pink:24,beat:28};
+var ISO={sc:.62,cx:482,cy:72};
+function isoP(x,y,z){var s=ISO.sc;return[ISO.cx+(x-y)*s*.866,ISO.cy+(x+y)*s*.5-z*s]}
+function shade(hex,f){var n=parseInt(hex.slice(1),16);return 'rgb('+[(n>>16)*f,(n>>8&255)*f,(n&255)*f].map(Math.round).join(',')+')'}
+function sigVar(kind){return 'var(--'+(kind==='usb'?'midi':kind)+')'}
+function drawIso(){
+  var s=isoSvg;while(s.firstChild)s.removeChild(s.firstChild);
+  function poly(pts,fill){return el('polygon',{points:pts.map(function(p){return p.join(',')}).join(' '),fill:fill,stroke:'var(--edge)','stroke-width':1.2,'stroke-linejoin':'round'},s)}
+  poly([isoP(-40,-40,0),isoP(1240,-40,0),isoP(1240,800,0),isoP(-40,800,0)],'var(--card)');
+  var sc=ISO.sc;
+  DEV.slice().sort(function(a,b){return(a.x+a.y)-(b.x+b.y)}).forEach(function(d){
+    var z=HZ[d.id],x0=d.x,y0=d.y,x1=d.x+d.w,y1=d.y+d.h;
+    var g=el('g',{tabindex:0,role:'button','aria-label':'Open the panel: '+d.name,style:'cursor:zoom-in'},s);
+    function face(pts,fill){el('polygon',{points:pts.map(function(p){return p.join(',')}).join(' '),fill:fill,stroke:'var(--edge)','stroke-width':1.2,'stroke-linejoin':'round'},g)}
+    face([isoP(x0,y1,0),isoP(x1,y1,0),isoP(x1,y1,z),isoP(x0,y1,z)],shade(d.body,.6));
+    face([isoP(x1,y0,0),isoP(x1,y1,0),isoP(x1,y1,z),isoP(x1,y0,z)],shade(d.body,.78));
+    /* the lid is view A's own panel, mapped onto the isometric plane */
+    var top=el('g',{transform:'matrix('+[.866*sc,.5*sc,-.866*sc,.5*sc,ISO.cx,ISO.cy-z*sc].join(',')+')'},g);
+    drawDevice(top,d);
+    d.jacks.forEach(function(j){el('circle',{cx:d.x+j.x,cy:d.y+j.y,r:9,fill:'#0B0F13',stroke:sigVar(j.kind),'stroke-width':3.2},top)});
+    function go(){setView('A');focusDev(d.id)}
+    g.addEventListener('click',go);
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+  cables.forEach(function(c){
+    var a=isoP(c.a.dev.x+c.a.x,c.a.dev.y+c.a.y,HZ[c.a.dev.id]),b=isoP(c.b.dev.x+c.b.x,c.b.dev.y+c.b.y,HZ[c.b.dev.id]);
+    var mx=(a[0]+b[0])/2,my=Math.max(a[1],b[1])+30+Math.hypot(b[0]-a[0],b[1]-a[1])*.12;
+    var at={d:'M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1],fill:'none',stroke:sigVar(c.kind),'stroke-width':4.5,'stroke-linecap':'round','pointer-events':'none'};
+    if(c.v==='care')at['stroke-dasharray']='10 6';
+    el('path',at,s);
+  });
+}
+
+/* view A: zoom to a device */
+var VB0=[0,0,1200,760],ZOOM=false,whole=document.getElementById('b-whole');
+function setVB(v){svg.setAttribute('viewBox',v.map(function(n){return n.toFixed(1)}).join(' '))}
+function animVB(to){
+  var from=svg.getAttribute('viewBox').split(/\s+/).map(Number),t0=performance.now(),dur=REDUCED?0:420;
+  function f(now){var k=dur?Math.min(1,(now-t0)/dur):1;k=1-Math.pow(1-k,3);setVB(from.map(function(v,i){return v+(to[i]-v)*k}));if(k<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+}
+function focusDev(id){
+  var d=D[id],pad=80,w=d.w+pad*2,h=d.h+pad*2,r=1200/760;
+  if(w/h<r)w=h*r;else h=w/r;
+  animVB([d.x+d.w/2-w/2,d.y+d.h/2-h/2,w,h]);ZOOM=true;
+  whole.hidden=VIEW!=='A';
+  say('',d.name,'Tap a jack on this panel, then another, here or on another device ("Whole desk" shows them all).');
+}
+whole.addEventListener('click',function(){animVB(VB0);ZOOM=false;whole.hidden=true});
+
+function setView(v,quiet){
+  VIEW=v;
+  svg.hidden=v!=='A';isoSvg.hidden=v!=='B';tri.hidden=v!=='C';
+  whole.hidden=v!=='A'||!ZOOM;
+  ['v-a','v-b','v-c'].forEach(function(id){var b=document.getElementById(id);b.setAttribute('aria-pressed',b.getAttribute('data-view')===v?'true':'false')});
+  if(v==='B')drawIso();
+  if(v==='C')init3D();
+  if(!quiet){
+    var T={A:['A · Panels','Tap a device to zoom to its panel. Cables are patched here.'],B:['B · From above','The whole desk. Tap a device to open its panel.'],C:['C · 3D','Drag to turn. Tap a device to open its panel.']};
+    say('',T[v][0],T[v][1]);
+    if(window.innerWidth<760)document.querySelector('.board').scrollIntoView({block:'nearest'});
+  }
+}
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.getAttribute('data-view'))})});
+
+/* view C: 3D, loaded only on the first tap */
+function triSay(t){triMsg.hidden=!t;triMsg.textContent=t||''}
+function init3D(){
+  if(T3){T3.size();T3.cables();return}
+  if(window.THREE){build3D();return}
+  triSay('Loading the 3D…');
+  var sc=document.createElement('script');
+  sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  sc.onload=build3D;
+  sc.onerror=function(){triSay('The 3D needs Three.js from the internet. Offline, use views A and B.')};
+  document.head.appendChild(sc);
+}
+var KC={audio:'#DE5524',midi:'#2B67CF',usb:'#2B67CF',sync:'#13916A',cv:'#9A3E8E'};
+/* view A's panel becomes an image for the block's lid (system fonts inside the image) */
+function panelTexture(d,cb){
+  var s=document.createElementNS(NS,'svg');
+  s.setAttribute('xmlns',NS);s.setAttribute('viewBox',[d.x,d.y,d.w,d.h].join(' '));s.setAttribute('width',d.w*2);s.setAttribute('height',d.h*2);
+  var st=el('style',null,s);st.textContent='.name{font:800 21px "Arial Narrow",Arial,sans-serif}.sub{font:10px Menlo,monospace;opacity:.7}.jl{font:9.5px Menlo,monospace}.body{stroke:#06090C;stroke-width:3}';
+  drawDevice(s,d);
+  d.jacks.forEach(function(j){el('circle',{cx:d.x+j.x,cy:d.y+j.y,r:9,fill:'#0B0F13',stroke:KC[j.kind],'stroke-width':3.2},s)});
+  var img=new Image();
+  img.onload=function(){var c=document.createElement('canvas');c.width=d.w*2;c.height=d.h*2;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c)};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s));
+}
+function build3D(){
+  var T=window.THREE,cv=document.getElementById('tric'),r;
+  try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){triSay('This browser could not open WebGL. Use views A and B.');return}
+  triSay(null);
+  r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  var scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1200/760,.1,200);
+  scene.add(new T.HemisphereLight(0xe6eeff,0x40362c,.95));
+  var dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(-4,10,6);scene.add(dl);
+  var U=.01,OX=-6,OZ=-3.8;
+  var table=new T.Mesh(new T.BoxGeometry(13.2,.2,8.8),new T.MeshStandardMaterial({color:0x7f8f9b,roughness:.95}));
+  table.position.set(0,-.1,0);scene.add(table);
+  var pick=[];
+  DEV.forEach(function(d){
+    var H=HZ[d.id]*U;
+    var side=new T.MeshStandardMaterial({color:new T.Color(d.body).multiplyScalar(.72),roughness:.7});
+    var top=new T.MeshStandardMaterial({color:new T.Color(d.body),roughness:.6});
+    var m=new T.Mesh(new T.BoxGeometry(d.w*U,H,d.h*U),[side,side,top,side,side,side]);
+    m.position.set((d.x+d.w/2)*U+OX,H/2,(d.y+d.h/2)*U+OZ);m.userData.id=d.id;scene.add(m);pick.push(m);
+    panelTexture(d,function(c){var tx=new T.CanvasTexture(c);tx.anisotropy=4;top.map=tx;top.color.set(0xffffff);top.needsUpdate=true;render()});
+  });
+  var cg=new T.Group();scene.add(cg);
+  function jp(j){return new T.Vector3((j.dev.x+j.x)*U+OX,HZ[j.dev.id]*U+.02,(j.dev.y+j.y)*U+OZ)}
+  function cables3(){
+    while(cg.children.length){var o=cg.children.pop();o.geometry.dispose();o.material.dispose()}
+    var css=getComputedStyle(document.documentElement);
+    cables.forEach(function(c){
+      var a=jp(c.a),b=jp(c.b),n1=NORM[c.a.side],n2=NORM[c.b.side],dist=a.distanceTo(b),k=Math.min(1.1,.3+dist*.2);
+      var p1=new T.Vector3(a.x+n1[0]*k,a.y+.22,a.z+n1[1]*k),p2=new T.Vector3(b.x+n2[0]*k,b.y+.22,b.z+n2[1]*k);
+      var mid=a.clone().add(b).multiplyScalar(.5);mid.y=Math.max(.08,Math.min(a.y,b.y)-.15);
+      var col=(css.getPropertyValue('--'+(c.kind==='usb'?'midi':c.kind))||'').trim()||KC[c.kind];
+      cg.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([a,p1,mid,p2,b]),72,.045,10,false),new T.MeshStandardMaterial({color:new T.Color(col),roughness:.55})));
+    });
+    render();
+  }
+  var az=-.45,elv=.9,dist=22,drag=null,moved=0;
+  function place(){cam.position.set(Math.sin(az)*Math.cos(elv)*dist,Math.sin(elv)*dist,Math.cos(az)*Math.cos(elv)*dist);cam.lookAt(0,0,.2)}
+  function render(){r.render(scene,cam)}
+  function size(){var w=tri.clientWidth,h=tri.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();render()}
+  cv.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,az,elv];moved=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));az=drag[2]-dx*.008;elv=Math.max(.3,Math.min(1.45,drag[3]+dy*.006));place();render()});
+  cv.addEventListener('pointerup',function(e){
+    var was=drag;drag=null;if(!was||moved>6)return;
+    var rect=cv.getBoundingClientRect(),v=new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
+    var rc=new T.Raycaster();rc.setFromCamera(v,cam);var hit=rc.intersectObjects(pick)[0];
+    if(hit){setView('A');focusDev(hit.object.userData.id)}
+  });
+  window.addEventListener('resize',size);
+  if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(VIEW==='C')cables3()});
+  function loop(){if(VIEW==='C'&&!drag&&!REDUCED&&!document.hidden){az+=.0012;place();render()}requestAnimationFrame(loop)}
+  place();size();cables3();requestAnimationFrame(loop);
+  T3={cables:cables3,size:size};
+}
+
+/* ---------- bodies in the palette ---------- */
+(function(){var b=document.getElementById('bodies');['fm1','td3','volca','mono','pink','beat'].forEach(function(id){var d=D[id];b.insertAdjacentHTML('beforeend','<div class="sw"><i style="background:'+d.body+'"></i><div><b>'+d.name+'</b><span>'+d.body+'</span></div></div>')})})();
+
+var VIEW_INIT=true;applyRecipe('pc');setView('B',true);
+})();
+</script>
+</body>
+</html>

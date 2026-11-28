@@ -1,0 +1,40 @@
+# SYNTH DESK
+
+A browser tool for learning and setting up a synth desk. Each device is drawn with its jacks. You patch cables with a
+finger or the mouse, and a judge tells you whether the connection works and why. You only hear what reaches the
+headphones. The same desk can be seen from above, from the front and in 3D.
+
+The first version covers the M-VAVE FM-1, Behringer TD-3, Korg volca fm2, Korg monotron, Stylophone BEAT and
+Stylophone S-1.
+
+> **Phase 0, in progress.** The tool itself doesn't exist yet: for now there is the plan, a playable mood board and a
+> MIDI monitor for testing on the devices.
+
+## What you can open now
+
+| Page | What it is |
+| --- | --- |
+| [`docs/moodboard/`](docs/moodboard/) | Mood board and prototype: the three views (from above, panels, 3D), cables, judge and simulated sound |
+| [`tools/midi-monitor/`](tools/midi-monitor/) | MIDI monitor (Chrome, Edge, Opera). Measures a USB device's clock, counts stuck notes and shows the channels. Listen-only |
+| [`research/guide-v0.html`](research/guide-v0.html) | The first content draft: diagram, device cards, jack table, recipes and firmwares |
+
+To open it on your computer, serve the folder over HTTP, because Web MIDI needs `localhost` or HTTPS:
+
+```bash
+python3 -m http.server 8851
+```
+
+Then open `http://localhost:8851/`.
+
+## Plan
+
+- [`PLAN.md`](PLAN.md): what the tool does, the art direction, the decisions and the phases.
+- [`PHASE-0.md`](PHASE-0.md): what to check on the devices, the tests and the photos.
+
+## Notes
+
+- The prototype's sounds are approximations made in the browser, not recordings of the devices.
+- The jack data comes from maker and retailer pages, cited in the v0 guide. Anything unconfirmed is marked in
+  PHASE-0.md.
+- This project has no connection with M-VAVE, Behringer, Korg or Dubreq. Product names appear only to say which
+  device is which. There are no logos or manufacturer photos.
