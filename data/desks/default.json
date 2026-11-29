@@ -1,0 +1,157 @@
+{
+  "name": "The user's desk",
+  "width": 1200,
+  "height": 760,
+  "devices": [
+    {
+      "id": "fm1",
+      "x": 30,
+      "y": 30
+    },
+    {
+      "id": "computer",
+      "x": 450,
+      "y": 30
+    },
+    {
+      "id": "midi-interface",
+      "x": 790,
+      "y": 30
+    },
+    {
+      "id": "headphones",
+      "x": 1040,
+      "y": 30
+    },
+    {
+      "id": "td3",
+      "x": 30,
+      "y": 300
+    },
+    {
+      "id": "mixer",
+      "x": 460,
+      "y": 300
+    },
+    {
+      "id": "volca-fm2",
+      "x": 800,
+      "y": 300
+    },
+    {
+      "id": "monotron",
+      "x": 30,
+      "y": 590
+    },
+    {
+      "id": "stylophone-s1",
+      "x": 340,
+      "y": 590
+    },
+    {
+      "id": "stylophone-beat",
+      "x": 630,
+      "y": 590
+    }
+  ],
+  "recipes": {
+    "computer": {
+      "title": "With a computer",
+      "text": "The FM-1 sets the tempo and the computer passes it on to the TD-3 and the volca fm2.",
+      "cables": [
+        [
+          "fm1.usb",
+          "computer.usb1"
+        ],
+        [
+          "computer.usb2",
+          "td3.usb"
+        ],
+        [
+          "computer.usb3",
+          "midi-interface.usb"
+        ],
+        [
+          "midi-interface.trs",
+          "volca-fm2.midiin"
+        ],
+        [
+          "fm1.out",
+          "mixer.in1"
+        ],
+        [
+          "td3.out",
+          "mixer.in2"
+        ],
+        [
+          "volca-fm2.phones",
+          "mixer.in6"
+        ],
+        [
+          "mixer.out",
+          "headphones.in"
+        ]
+      ]
+    },
+    "sync": {
+      "title": "Without a computer",
+      "text": "The volca fm2 sends sync to the TD-3.",
+      "cables": [
+        [
+          "volca-fm2.syncout",
+          "td3.sync"
+        ],
+        [
+          "volca-fm2.midiout",
+          "fm1.midiin"
+        ],
+        [
+          "fm1.out",
+          "mixer.in1"
+        ],
+        [
+          "td3.out",
+          "mixer.in2"
+        ],
+        [
+          "volca-fm2.phones",
+          "mixer.in6"
+        ],
+        [
+          "mixer.out",
+          "headphones.in"
+        ]
+      ]
+    },
+    "filter": {
+      "title": "Borrowed filter",
+      "text": "The Stylophone through the monotron, the FM-1 through the TD-3.",
+      "cables": [
+        [
+          "stylophone-s1.out",
+          "monotron.aux"
+        ],
+        [
+          "monotron.phones",
+          "mixer.in3"
+        ],
+        [
+          "fm1.out",
+          "td3.filter"
+        ],
+        [
+          "td3.out",
+          "mixer.in2"
+        ],
+        [
+          "stylophone-beat.out",
+          "mixer.in5"
+        ],
+        [
+          "mixer.out",
+          "headphones.in"
+        ]
+      ]
+    }
+  }
+}

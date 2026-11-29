@@ -1,0 +1,119 @@
+{
+  "id": "volca-fm2",
+  "name": "volca fm2",
+  "maker": "Korg",
+  "kind": "synth",
+  "teaches": "FM synthesis: operators modulating other operators in 32 algorithms, the DX7 family. Loads DX7 patches.",
+  "body": "#262A31",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 370,
+    "h": 200,
+    "height": 42
+  },
+  "power": {
+    "text": "6 × AA, or 9 V DC adapter",
+    "status": "confirmed",
+    "source": "korg-volca-fm2"
+  },
+  "jacks": [
+    {
+      "id": "midiin",
+      "label": "MIDI IN",
+      "signal": "midi",
+      "dir": "in",
+      "connector": "TRS-A",
+      "side": "t",
+      "x": 70,
+      "y": 0,
+      "note": "3.5 mm stereo mini jack, type A adapter needed. Other sources disagree.",
+      "check": "PHASE-0 2.8",
+      "status": "confirmed",
+      "source": "korg-volca-fm2"
+    },
+    {
+      "id": "midiout",
+      "label": "MIDI OUT",
+      "signal": "midi",
+      "dir": "out",
+      "connector": "TRS-A",
+      "side": "t",
+      "x": 140,
+      "y": 0,
+      "check": "PHASE-0 2.8",
+      "status": "confirmed",
+      "source": "korg-volca-fm2"
+    },
+    {
+      "id": "syncin",
+      "label": "SYNC IN",
+      "signal": "sync",
+      "dir": "in",
+      "connector": "3.5mm-TS",
+      "side": "t",
+      "x": 230,
+      "y": 0,
+      "maxVolts": 20,
+      "status": "confirmed",
+      "source": "korg-volca-fm2"
+    },
+    {
+      "id": "syncout",
+      "label": "SYNC OUT",
+      "signal": "sync",
+      "dir": "out",
+      "connector": "3.5mm-TS",
+      "side": "t",
+      "x": 300,
+      "y": 0,
+      "volts": 5,
+      "status": "confirmed",
+      "source": "korg-volca-fm2"
+    },
+    {
+      "id": "phones",
+      "label": "PHONES",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "3.5mm-TRS",
+      "side": "l",
+      "x": 0,
+      "y": 150,
+      "note": "The only audio output.",
+      "status": "confirmed",
+      "source": "korg-volca-fm2"
+    }
+  ],
+  "controls": [
+    {
+      "id": "algorithm",
+      "label": "ALGORITHM",
+      "does": "Picks how the six operators are wired.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "modulator",
+      "label": "MODULATOR",
+      "does": "Shapes the modulators: brightness over time.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "carrier",
+      "label": "CARRIER",
+      "does": "Shapes the carriers: volume over time.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "keys",
+      "label": "Keys",
+      "does": "16 touch keys that play and program steps.",
+      "status": "unconfirmed"
+    }
+  ],
+  "lessons": [
+    "Pick a preset and turn only MODULATOR: the tone gets brighter or darker.",
+    "Now CARRIER: it changes the volume over time, not the brightness. That is the difference between modulator and carrier.",
+    "Change the ALGORITHM on the same preset and hear the sound change family.",
+    "Record a 16-step sequence and move a knob with motion on."
+  ]
+}

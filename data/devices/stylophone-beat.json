@@ -1,0 +1,57 @@
+{
+  "id": "stylophone-beat",
+  "name": "Stylophone BEAT",
+  "maker": "Dubreq",
+  "kind": "synth",
+  "teaches": "Rhythm in layers: record drums, then bass, and mute parts to arrange.",
+  "body": "#ECECE6",
+  "ink": "#141B22",
+  "size": {
+    "w": 250,
+    "h": 140,
+    "height": 28
+  },
+  "power": {
+    "text": "3 × AA",
+    "status": "unconfirmed",
+    "check": "PHASE-0 2.14"
+  },
+  "jacks": [
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "3.5mm-TRS",
+      "side": "t",
+      "x": 190,
+      "y": 0,
+      "note": "Retailers list no MIDI, no sync and no USB.",
+      "check": "PHASE-0 2.14",
+      "status": "confirmed",
+      "source": "muziker-beat"
+    }
+  ],
+  "controls": [
+    {
+      "id": "kits",
+      "label": "Kits",
+      "does": "Four drum kits and four bass sounds.",
+      "status": "confirmed",
+      "source": "perfectcircuit-beat"
+    },
+    {
+      "id": "loop",
+      "label": "Loop",
+      "does": "Twelve one-bar patterns with adjustable speed.",
+      "status": "confirmed",
+      "source": "perfectcircuit-beat"
+    }
+  ],
+  "lessons": [
+    "Pick a kit and record just the kick in a one-bar loop.",
+    "Record the snare on top, then the hi-hat.",
+    "Switch to a bass sound and record a simple line.",
+    "Mute and unmute layers in time: that is arranging live."
+  ]
+}

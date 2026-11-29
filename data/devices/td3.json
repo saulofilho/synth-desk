@@ -1,0 +1,167 @@
+{
+  "id": "td3",
+  "name": "TD-3",
+  "maker": "Behringer",
+  "kind": "synth",
+  "teaches": "Sequencer, envelope and resonant filter. Accent and slide make the bass talk.",
+  "body": "#D5DADF",
+  "ink": "#141B22",
+  "size": {
+    "w": 350,
+    "h": 200,
+    "height": 45
+  },
+  "power": {
+    "text": "Not in the sources read",
+    "status": "unconfirmed",
+    "check": "PHASE-0 2.7"
+  },
+  "jacks": [
+    {
+      "id": "usb",
+      "label": "USB",
+      "signal": "usb",
+      "dir": "io",
+      "connector": "USB",
+      "side": "t",
+      "x": 36,
+      "y": 0,
+      "carries": [
+        "midi"
+      ],
+      "note": "Transmits and receives MIDI. Connector shape not confirmed.",
+      "status": "confirmed",
+      "source": "sweetwater-td3"
+    },
+    {
+      "id": "midiin",
+      "label": "MIDI IN",
+      "signal": "midi",
+      "dir": "in",
+      "connector": "DIN",
+      "side": "t",
+      "x": 92,
+      "y": 0,
+      "status": "confirmed",
+      "source": "sweetwater-td3"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC IN",
+      "signal": "sync",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "t",
+      "x": 152,
+      "y": 0,
+      "minVolts": 2.5,
+      "note": "External clock and start/stop, more than 2.5 V.",
+      "status": "confirmed",
+      "source": "sweetwater-td3"
+    },
+    {
+      "id": "filter",
+      "label": "FILTER IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "t",
+      "x": 214,
+      "y": 0,
+      "through": "filter",
+      "level": "+12 dBu",
+      "note": "External audio instead of the VCO, through the filter and envelope.",
+      "status": "confirmed",
+      "source": "sweetwater-td3"
+    },
+    {
+      "id": "gate",
+      "label": "GATE OUT",
+      "signal": "gate",
+      "dir": "out",
+      "connector": "3.5mm",
+      "side": "t",
+      "x": 270,
+      "y": 0,
+      "volts": 12,
+      "note": "0 V off, +12 V on.",
+      "status": "confirmed",
+      "source": "sweetwater-td3"
+    },
+    {
+      "id": "cv",
+      "label": "CV OUT",
+      "signal": "cv",
+      "dir": "out",
+      "connector": "3.5mm",
+      "side": "t",
+      "x": 318,
+      "y": 0,
+      "note": "1 V per octave, +1 V to +5 V.",
+      "status": "confirmed",
+      "source": "sweetwater-td3"
+    },
+    {
+      "id": "out",
+      "label": "OUTPUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "3.5mm",
+      "side": "r",
+      "x": 350,
+      "y": 150,
+      "note": "Not listed in the sources read; confirm on the photo.",
+      "check": "PHASE-0 2.5",
+      "status": "unconfirmed"
+    }
+  ],
+  "variants": {
+    "note": "Some versions have SYNC OUT and MIDI OUT/THRU; the TD-3-MO adds ACCENT and SLIDE jacks and another MIDI OUT/THRU.",
+    "source": "thomann-td3mo",
+    "check": "PHASE-0 2.4, 2.5"
+  },
+  "controls": [
+    {
+      "id": "tune",
+      "label": "TUNE",
+      "does": "Pitch of the oscillator.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "does": "Where the filter starts to cut the highs.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "res",
+      "label": "RESONANCE",
+      "does": "How much the filter rings at the cutoff.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "envmod",
+      "label": "ENV MOD",
+      "does": "How far the envelope opens the filter on each note.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "does": "How long the envelope takes to close.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "accent",
+      "label": "ACCENT",
+      "does": "How much harder accented steps hit.",
+      "status": "unconfirmed"
+    }
+  ],
+  "lessons": [
+    "Play a preset. Turn CUTOFF, then RESONANCE, then ENV MOD with a short DECAY.",
+    "Make a 16-step pattern with a single note. The sequencer records pitches and rhythm in separate passes: follow your model's guide.",
+    "Put accent on two steps and slide on one. Listen to the difference.",
+    "Bring DISTORTION up slowly."
+  ]
+}

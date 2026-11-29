@@ -1,0 +1,106 @@
+// Checks the device data: shape, ids, positions and sources.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadDevices, loadSources, loadDesk, deviceFiles } from './load.js';
+import { findJack, judge, NO } from '../js/judge.js';
+
+const SIGNALS = ['audio', 'midi', 'usb', 'sync', 'cv', 'gate'];
+const DIRS = ['in', 'out', 'io'];
+const SIDES = ['t', 'b', 'l', 'r'];
+const STATUS = ['confirmed', 'unconfirmed', 'generic'];
+const OWNED = ['fm1', 'td3', 'volca-fm2', 'monotron', 'stylophone-s1', 'stylophone-beat'];
+
+const devices = loadDevices();
+const sources = loadSources();
+const desk = loadDesk();
+
+test('every device file is named after its id', () => {
+  for (const [file, device] of deviceFiles()) assert.equal(file, `${device.id}.json`);
+});
+
+test('the six owned synths are all there', () => {
+  for (const id of OWNED) {
+    assert.ok(devices[id], `missing ${id}`);
+    assert.equal(devices[id].kind, 'synth');
+  }
+});
+
+test('devices have the fields the views need', () => {
+  for (const d of Object.values(devices)) {
+    assert.ok(d.name, `${d.id} name`);
+    assert.match(d.body, /^#[0-9A-F]{6}$/i, `${d.id} body colour`);
+    assert.match(d.ink, /^#[0-9A-F]{6}$/i, `${d.id} ink colour`);
+    for (const k of ['w', 'h', 'height']) assert.ok(d.size[k] > 0, `${d.id} size.${k}`);
+    assert.ok(Array.isArray(d.jacks) && d.jacks.length > 0, `${d.id} has jacks`);
+  }
+});
+
+test('jacks are well formed and sit on the side they claim', () => {
+  for (const d of Object.values(devices)) {
+    const ids = new Set();
+    for (const j of d.jacks) {
+      const where = `${d.id}.${j.id}`;
+      assert.ok(!ids.has(j.id), `${where} duplicated`);
+      ids.add(j.id);
+      assert.ok(SIGNALS.includes(j.signal), `${where} signal ${j.signal}`);
+      assert.ok(DIRS.includes(j.dir), `${where} dir ${j.dir}`);
+      assert.ok(SIDES.includes(j.side), `${where} side ${j.side}`);
+      assert.ok(STATUS.includes(j.status), `${where} status ${j.status}`);
+      assert.ok(j.x >= 0 && j.x <= d.size.w && j.y >= 0 && j.y <= d.size.h, `${where} inside the panel`);
+      const edge = { t: j.y === 0, b: j.y === d.size.h, l: j.x === 0, r: j.x === d.size.w }[j.side];
+      assert.ok(edge, `${where} is on side ${j.side}`);
+      if (j.signal === 'usb') assert.equal(j.dir, 'io', `${where} USB goes both ways`);
+    }
+  }
+});
+
+test('every confirmed fact points to a known source, every unconfirmed one to a check', () => {
+  const facts = [];
+  for (const d of Object.values(devices)) {
+    for (const j of d.jacks) facts.push([`${d.id}.${j.id}`, j, d.kind]);
+    for (const c of d.controls || []) facts.push([`${d.id} control ${c.id}`, c, d.kind]);
+    if (d.power) facts.push([`${d.id} power`, d.power, d.kind]);
+    for (const w of d.wireless || []) facts.push([`${d.id} wireless`, w, d.kind]);
+  }
+  for (const [where, f, kind] of facts) {
+    if (f.status === 'confirmed') assert.ok(sources[f.source], `${where} source "${f.source}" is not in sources.json`);
+    if (f.status === 'generic') assert.equal(kind, 'helper', `${where}: only helpers can be generic`);
+    if (f.status === 'unconfirmed' && kind === 'synth' && where.includes('.')) {
+      assert.ok(f.check, `${where} is unconfirmed and needs a PHASE-0 check`);
+    }
+  }
+});
+
+test('the desk places every device inside its bounds', () => {
+  for (const p of desk.devices) {
+    const d = devices[p.id];
+    assert.ok(d, `desk lists unknown device ${p.id}`);
+    assert.ok(p.x >= 0 && p.y >= 0 && p.x + d.size.w <= desk.width && p.y + d.size.h <= desk.height, `${p.id} fits on the desk`);
+  }
+});
+
+test('devices on the desk do not overlap', () => {
+  const boxes = desk.devices.map((p) => ({ id: p.id, x: p.x, y: p.y, w: devices[p.id].size.w, h: devices[p.id].size.h }));
+  for (let i = 0; i < boxes.length; i++) {
+    for (let k = i + 1; k < boxes.length; k++) {
+      const a = boxes[i];
+      const b = boxes[k];
+      const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
+      assert.ok(apart, `${a.id} overlaps ${b.id}`);
+    }
+  }
+});
+
+test('every recipe cable resolves and the judge lets it through', () => {
+  for (const [name, recipe] of Object.entries(desk.recipes)) {
+    const used = new Set();
+    for (const [k1, k2] of recipe.cables) {
+      const r = judge(findJack(devices, k1), findJack(devices, k2));
+      assert.notEqual(r.verdict, NO, `${name}: ${k1} → ${k2}: ${r.reason}`);
+      for (const k of [k1, k2]) {
+        assert.ok(!used.has(k), `${name}: ${k} takes two cables`);
+        used.add(k);
+      }
+    }
+  }
+});

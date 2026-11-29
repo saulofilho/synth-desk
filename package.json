@@ -1,0 +1,9 @@
+{
+  "name": "synth-desk",
+  "private": true,
+  "type": "module",
+  "description": "Learn and set up a synth desk in the browser.",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

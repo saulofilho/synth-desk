@@ -111,6 +111,19 @@ Soft light (a window, no direct sun), plain dark or light background, no cables 
 | **6. Web MIDI bench** | FM-1 monitor (BPM, jitter in ms, start/stop, stuck notes, channels) and router to the TD-3 | Tested with BAILE and RIDDIM on a real FM-1 |
 | **7. Firmwares and publishing** | Firmware page with recipes, README, Pages workflow | Site live, after your push |
 
+### Status
+
+- **Phase 0** is waiting on you: no answers in PHASE-0.md and no photos yet (2026-11-29).
+- **Phase 1** started anyway on 2026-11-29, on the parts that don't depend on phase 0:
+  - `data/sources.json`, ten `data/devices/*.json` files (six synths plus computer, MIDI interface, mixer and
+    headphones) and `data/desks/default.json` (positions and the three recipes).
+  - Every fact is `confirmed` (with a source), `unconfirmed` (with the PHASE-0 item that settles it) or `generic` (the
+    helpers).
+  - `js/judge.js` is the judge as a pure ES module.
+  - `npm test` runs 23 Node tests (no dependencies). They check the data and every row of the rules table below, and
+    judge all 528 pairs of jacks both ways.
+- **Phase 1 is done** once the PHASE-0 answers have replaced the unconfirmed facts and the tests still pass.
+
 The mood board already sketches the three views together (phases 2 to 5 in miniature). The phases redo each part with
 data in files, tests and finished detail.
 

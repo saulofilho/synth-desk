@@ -1,0 +1,109 @@
+{
+  "id": "fm1",
+  "name": "FM-1",
+  "maker": "M-VAVE",
+  "kind": "synth",
+  "teaches": "FM and building an instrument: a 6-operator, 32-algorithm FM synth out of the box, and a platform for your own firmware.",
+  "body": "#F1F2EF",
+  "ink": "#141B22",
+  "size": {
+    "w": 310,
+    "h": 180,
+    "height": 30
+  },
+  "power": {
+    "text": "2000 mAh battery, USB-C",
+    "status": "confirmed",
+    "source": "synthtopia-fm1"
+  },
+  "wireless": [
+    {
+      "text": "Bluetooth MIDI",
+      "status": "confirmed",
+      "source": "synthtopia-fm1"
+    }
+  ],
+  "jacks": [
+    {
+      "id": "usb",
+      "label": "USB-C",
+      "signal": "usb",
+      "dir": "io",
+      "connector": "USB-C",
+      "side": "r",
+      "x": 310,
+      "y": 44,
+      "carries": [
+        "midi",
+        "audio",
+        "power"
+      ],
+      "note": "USB audio and USB MIDI composite device.",
+      "status": "confirmed",
+      "source": "synthtopia-fm1"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "3.5mm-TRS",
+      "side": "r",
+      "x": 310,
+      "y": 84,
+      "note": "Stereo output; the engine is mono.",
+      "status": "confirmed",
+      "source": "synthtopia-fm1"
+    },
+    {
+      "id": "midiin",
+      "label": "MIDI IN",
+      "signal": "midi",
+      "dir": "in",
+      "connector": "TRS-?",
+      "side": "r",
+      "x": 310,
+      "y": 124,
+      "note": "3.5 mm TRS MIDI input. Type A or B is not known yet.",
+      "check": "PHASE-0 2.3, 4.2",
+      "status": "confirmed",
+      "source": "synthtopia-fm1"
+    }
+  ],
+  "controls": [
+    {
+      "id": "keys",
+      "label": "Keyboard",
+      "does": "27 keys that play the engine or the firmware.",
+      "status": "confirmed",
+      "source": "synthtopia-fm1"
+    },
+    {
+      "id": "knobs",
+      "label": "Knobs",
+      "does": "Seven rotary knobs; what they do depends on the firmware.",
+      "status": "confirmed",
+      "source": "synthtopia-fm1"
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "does": "Master volume.",
+      "status": "confirmed",
+      "source": "synthtopia-fm1"
+    },
+    {
+      "id": "screen",
+      "label": "Screen",
+      "does": "Colour TFT display.",
+      "status": "confirmed",
+      "source": "synthtopia-fm1"
+    }
+  ],
+  "lessons": [
+    "Play the same kind of sound on the FM-1 and the volca fm2. Both speak the DX7's language.",
+    "Connect it to the computer over USB and check that it shows up as a MIDI and audio device.",
+    "In the firmware you are using, find where it sends MIDI clock: that is what drives the others.",
+    "Learn the firmware's rescue mode before testing new builds (in BAILE: hold OCT- at power-on)."
+  ]
+}

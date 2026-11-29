@@ -1,0 +1,49 @@
+{
+  "id": "computer",
+  "name": "Computer",
+  "kind": "helper",
+  "role": "host",
+  "teaches": "Passes MIDI between USB devices (a DAW or a MIDI routing app).",
+  "body": "#2C3138",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 260,
+    "h": 150,
+    "height": 12
+  },
+  "jacks": [
+    {
+      "id": "usb1",
+      "label": "USB",
+      "signal": "usb",
+      "dir": "io",
+      "connector": "USB",
+      "side": "l",
+      "x": 0,
+      "y": 80,
+      "status": "generic"
+    },
+    {
+      "id": "usb2",
+      "label": "USB",
+      "signal": "usb",
+      "dir": "io",
+      "connector": "USB",
+      "side": "l",
+      "x": 0,
+      "y": 125,
+      "status": "generic"
+    },
+    {
+      "id": "usb3",
+      "label": "USB",
+      "signal": "usb",
+      "dir": "io",
+      "connector": "USB",
+      "side": "r",
+      "x": 260,
+      "y": 80,
+      "status": "generic"
+    }
+  ]
+}

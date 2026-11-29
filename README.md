@@ -26,6 +26,24 @@ python3 -m http.server 8851
 
 Then open `http://localhost:8851/`.
 
+## Data and tests
+
+| Path | What it holds |
+| --- | --- |
+| `data/devices/*.json` | One file per device: jacks (signal, direction, connector, levels, position), controls, lessons |
+| `data/desks/default.json` | Where each device sits on the desk, and the ready-made recipes |
+| `data/sources.json` | Where each confirmed fact comes from |
+| `js/judge.js` | The cable judge: works, care or no, always with the reason |
+
+Every jack is `confirmed` (with a source), `unconfirmed` (with the PHASE-0 item that settles it) or `generic` (helper
+devices like the mixer). To add a device, write its JSON file and run the tests:
+
+```bash
+npm test
+```
+
+The tests use Node's built-in runner, with no dependencies.
+
 ## Plan
 
 - [`PLAN.md`](PLAN.md): what the tool does, the art direction, the decisions and the phases.

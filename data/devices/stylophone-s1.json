@@ -1,0 +1,71 @@
+{
+  "id": "stylophone-s1",
+  "name": "Stylophone pink",
+  "maker": "Dubreq",
+  "kind": "synth",
+  "teaches": "Pitch and timbre: one oscillator, one note at a time, played with the stylus.",
+  "body": "#F2A9C4",
+  "ink": "#2A1420",
+  "size": {
+    "w": 250,
+    "h": 140,
+    "height": 24
+  },
+  "power": {
+    "text": "3 × AA",
+    "status": "unconfirmed",
+    "check": "PHASE-0 2.12"
+  },
+  "jacks": [
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "3.5mm",
+      "side": "t",
+      "x": 190,
+      "y": 0,
+      "note": "Line out and headphone jack; whether they are one jack or two is not clear.",
+      "check": "PHASE-0 2.12",
+      "status": "confirmed",
+      "source": "moma-s1"
+    }
+  ],
+  "controls": [
+    {
+      "id": "stylus",
+      "label": "Stylus keyboard",
+      "does": "Touch the metal keys with the stylus to play.",
+      "status": "confirmed",
+      "source": "moma-s1"
+    },
+    {
+      "id": "octave",
+      "label": "Octave",
+      "does": "Three octave ranges.",
+      "status": "confirmed",
+      "source": "lm-s1-pink"
+    },
+    {
+      "id": "vibrato",
+      "label": "Vibrato",
+      "does": "An LFO on the pitch.",
+      "status": "confirmed",
+      "source": "moma-s1"
+    },
+    {
+      "id": "tune",
+      "label": "Tuning",
+      "does": "Fine pitch, to match another device.",
+      "status": "confirmed",
+      "source": "moma-s1"
+    }
+  ],
+  "lessons": [
+    "Play a scale by sliding the stylus. Notice there are never two notes at once: it is monophonic.",
+    "Flip the octave switch and play it again. The whole scale moves up or down.",
+    "Turn on vibrato: the pitch wobbles. That is an LFO moving the tuning, the same idea as on the monotron.",
+    "Adjust the tuning to match another device playing the same note."
+  ]
+}

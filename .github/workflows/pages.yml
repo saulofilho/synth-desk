@@ -1,6 +1,6 @@
 # SYNTH DESK on GitHub Pages: https://saulofilho.github.io/synth-desk/
 # Turn it on once: Settings > Pages > Source: GitHub Actions.
-# No build: publishes the repository as it is (index.html, docs/, tools/, research/).
+# No build: publishes the repository as it is (index.html, docs/, tools/, research/, data/, js/).
 name: pages
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
       - name: Put the site together
         run: |
           mkdir _site
-          cp -R index.html docs tools research _site/
+          cp -R index.html docs tools research data js _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

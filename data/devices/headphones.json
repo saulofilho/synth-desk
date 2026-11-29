@@ -1,0 +1,27 @@
+{
+  "id": "headphones",
+  "name": "Headphones",
+  "kind": "helper",
+  "role": "listener",
+  "teaches": "Where you hear the desk.",
+  "body": "#1F252C",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 130,
+    "h": 130,
+    "height": 50
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "l",
+      "x": 0,
+      "y": 84,
+      "status": "generic"
+    }
+  ]
+}

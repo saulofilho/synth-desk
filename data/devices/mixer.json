@@ -1,0 +1,94 @@
+{
+  "id": "mixer",
+  "name": "Mixer",
+  "kind": "helper",
+  "role": "mixer",
+  "teaches": "One channel per device, one output to listen to.",
+  "body": "#2E343B",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 250,
+    "h": 180,
+    "height": 38
+  },
+  "check": "PHASE-0 1.1",
+  "jacks": [
+    {
+      "id": "in1",
+      "label": "1",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "l",
+      "x": 0,
+      "y": 60,
+      "status": "generic"
+    },
+    {
+      "id": "in2",
+      "label": "2",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "l",
+      "x": 0,
+      "y": 130,
+      "status": "generic"
+    },
+    {
+      "id": "in3",
+      "label": "3",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "b",
+      "x": 60,
+      "y": 180,
+      "status": "generic"
+    },
+    {
+      "id": "in4",
+      "label": "4",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "b",
+      "x": 125,
+      "y": 180,
+      "status": "generic"
+    },
+    {
+      "id": "in5",
+      "label": "5",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "b",
+      "x": 190,
+      "y": 180,
+      "status": "generic"
+    },
+    {
+      "id": "in6",
+      "label": "6",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "r",
+      "x": 250,
+      "y": 130,
+      "status": "generic"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "3.5mm",
+      "side": "t",
+      "x": 200,
+      "y": 0,
+      "status": "generic"
+    }
+  ]
+}

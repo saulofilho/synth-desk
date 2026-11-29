@@ -1,0 +1,97 @@
+{
+  "id": "monotron",
+  "name": "monotron",
+  "maker": "Korg",
+  "kind": "synth",
+  "teaches": "Oscillator, filter and LFO: the path of subtractive synthesis, with the MS-20 filter.",
+  "body": "#3A3E45",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 270,
+    "h": 140,
+    "height": 20
+  },
+  "power": {
+    "text": "2 × AAA",
+    "status": "unconfirmed",
+    "check": "PHASE-0 2.10"
+  },
+  "jacks": [
+    {
+      "id": "aux",
+      "label": "AUX IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "t",
+      "x": 70,
+      "y": 0,
+      "through": "filter",
+      "note": "Outside sound through the filter.",
+      "check": "PHASE-0 2.11, 4.4",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "phones",
+      "label": "PHONES",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "3.5mm",
+      "side": "t",
+      "x": 210,
+      "y": 0,
+      "check": "PHASE-0 2.11",
+      "status": "unconfirmed"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ribbon",
+      "label": "Ribbon",
+      "does": "Touch strip that plays the oscillator.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH",
+      "does": "Oscillator pitch.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "does": "LFO speed.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "int",
+      "label": "INT",
+      "does": "LFO depth.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "cutoff",
+      "label": "CUTOFF",
+      "does": "Filter cutoff.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "peak",
+      "label": "PEAK",
+      "does": "Filter resonance.",
+      "status": "unconfirmed"
+    },
+    {
+      "id": "mode",
+      "label": "LFO mode",
+      "does": "Sends the LFO to pitch or to the filter cutoff.",
+      "status": "unconfirmed"
+    }
+  ],
+  "lessons": [
+    "PEAK all the way up, hold a note on the ribbon and turn CUTOFF slowly: the resonance sings.",
+    "LFO mode on PITCH, RATE slow, INT halfway: the dub siren.",
+    "CUTOFF mode with RATE fast: the filter opens and closes, a gurgle.",
+    "Plug the Stylophone into AUX IN and run its sound through this filter."
+  ]
+}
