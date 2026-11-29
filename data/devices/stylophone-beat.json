@@ -4,8 +4,8 @@
   "maker": "Dubreq",
   "kind": "synth",
   "teaches": "Rhythm in layers: record drums, then bass, and mute parts to arrange.",
-  "body": "#ECECE6",
-  "ink": "#141B22",
+  "body": "#1D1E21",
+  "ink": "#F2F2F2",
   "size": {
     "w": 250,
     "h": 140,
@@ -19,39 +19,87 @@
   "jacks": [
     {
       "id": "out",
-      "label": "OUT",
+      "label": "PHONES",
       "signal": "audio",
       "dir": "out",
-      "connector": "3.5mm-TRS",
+      "connector": "3.5mm",
       "side": "t",
       "x": 190,
       "y": 0,
-      "note": "Retailers list no MIDI, no sync and no USB.",
-      "check": "PHASE-0 2.14",
+      "note": "3.5 mm jack with the headphone icon, on the side with the volume wheel and the power switch. No MIDI, sync or USB on that side (and none listed by retailers).",
       "status": "confirmed",
-      "source": "muziker-beat"
+      "source": "photo-beat-side"
     }
   ],
   "controls": [
     {
-      "id": "kits",
-      "label": "Kits",
-      "does": "Four drum kits and four bass sounds.",
+      "id": "transport",
+      "label": "CLICK · PLAY · REC",
+      "does": "Metronome, play and record.",
       "status": "confirmed",
-      "source": "perfectcircuit-beat"
+      "source": "photo-beat-front"
     },
     {
-      "id": "loop",
-      "label": "Loop",
-      "does": "Twelve one-bar patterns with adjustable speed.",
+      "id": "tempo",
+      "label": "TEMPO",
+      "does": "Loop speed; no BPM printed.",
       "status": "confirmed",
-      "source": "perfectcircuit-beat"
+      "source": "photo-beat-front"
+    },
+    {
+      "id": "drums",
+      "label": "DRUMS",
+      "does": "Four kits: BOX, HIP, TEC, ROK.",
+      "status": "confirmed",
+      "source": "photo-beat-front"
+    },
+    {
+      "id": "bass",
+      "label": "BASS",
+      "does": "Bass sound switch.",
+      "status": "confirmed",
+      "source": "photo-beat-front"
+    },
+    {
+      "id": "mode",
+      "label": "PATRN / TRNSP",
+      "does": "Pick the pattern, or transpose with the pad.",
+      "status": "confirmed",
+      "source": "photo-beat-front"
+    },
+    {
+      "id": "pad",
+      "label": "Round pad",
+      "does": "Stylus pad with steps 1 to 7 and halves between them.",
+      "status": "confirmed",
+      "source": "photo-beat-front"
+    },
+    {
+      "id": "stylus",
+      "label": "Stylus",
+      "does": "Plays the pad.",
+      "status": "confirmed",
+      "source": "photo-beat-front"
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "does": "Thumb wheel on the side.",
+      "status": "confirmed",
+      "source": "photo-beat-side"
+    },
+    {
+      "id": "power",
+      "label": "Power",
+      "does": "Switch on the side, with a red LED.",
+      "status": "confirmed",
+      "source": "photo-beat-side"
     }
   ],
   "lessons": [
-    "Pick a kit and record just the kick in a one-bar loop.",
+    "Pick a kit (BOX, HIP, TEC or ROK), turn CLICK on and record just the kick in a loop.",
     "Record the snare on top, then the hi-hat.",
-    "Switch to a bass sound and record a simple line.",
-    "Mute and unmute layers in time: that is arranging live."
+    "Switch to BASS and record a simple line on the pad.",
+    "Use PATRN / TRNSP to move between patterns or transpose while it plays."
   ]
 }

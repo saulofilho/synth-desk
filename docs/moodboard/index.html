@@ -249,7 +249,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);paddin
     <div class="sw"><i style="background:var(--paper2)"></i><div><b>Desk</b><span>cool neutral ground</span></div></div>
     <div class="sw"><i style="background:var(--ink)"></i><div><b>Ink</b><span>text, outlines</span></div></div>
   </div>
-  <div class="groupname">Bodies (to check against your photos)</div>
+  <div class="groupname">Bodies (from your photos, 2026-11-29)</div>
   <div class="sws" id="bodies"></div>
 </section>
 
@@ -296,7 +296,7 @@ function txt(p,x,y,s,a){var t=el('text',Object.assign({x:x,y:y},a||{}),p);t.text
 /* ---------- device data (phase 1 moves it to data/devices/*.json) ---------- */
 /* side: t b l r ; kind: audio midi usb sync cv ; dir: in out io */
 var DEV=[
- {id:'fm1',name:'FM-1',sub:'M-VAVE · 6-op FM · firmware',x:30,y:30,w:310,h:180,body:'#F1F2EF',ink:'#141B22',decor:'fm1',
+ {id:'fm1',name:'FM-1',sub:'M-VAVE · 6-op FM · firmware',x:30,y:30,w:310,h:180,body:'#E687DF',ink:'#2D1440',decor:'fm1',
   jacks:[{id:'usb',l:'USB-C',kind:'usb',dir:'io',side:'r',x:310,y:44},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'r',x:310,y:84},{id:'midiin',l:'MIDI IN',kind:'midi',dir:'in',side:'r',x:310,y:124,conn:'TRS?'}]},
  {id:'pc',name:'Computer',sub:'DAW or MIDI router',x:450,y:30,w:260,h:150,body:'#2C3138',ink:'#E8ECEF',decor:'pc',host:true,
   jacks:[{id:'usb1',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:80},{id:'usb2',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:125},{id:'usb3',l:'USB',kind:'usb',dir:'io',side:'r',x:260,y:80}]},
@@ -304,17 +304,17 @@ var DEV=[
   jacks:[{id:'usb',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:74},{id:'trs',l:'OUT TRS-A',kind:'midi',dir:'out',side:'b',x:60,y:120,conn:'TRS-A'},{id:'din',l:'OUT DIN',kind:'midi',dir:'out',side:'b',x:150,y:120,conn:'DIN'}]},
  {id:'phones',name:'Headphones',sub:'or speaker',x:1040,y:30,w:130,h:130,body:'#1F252C',ink:'#E8ECEF',decor:'phones',
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'l',x:0,y:84}]},
- {id:'td3',name:'TD-3',sub:'Behringer · acid bass',x:30,y:300,w:350,h:200,body:'#D5DADF',ink:'#141B22',decor:'td3',
+ {id:'td3',name:'TD-3',sub:'Behringer · acid bass',x:30,y:300,w:350,h:200,body:'#F5B21B',ink:'#1A1A1A',decor:'td3',
   jacks:[{id:'usb',l:'USB',kind:'usb',dir:'io',side:'t',x:36,y:0},{id:'midiin',l:'MIDI IN',kind:'midi',dir:'in',side:'t',x:92,y:0,conn:'DIN'},{id:'sync',l:'SYNC IN',kind:'sync',dir:'in',side:'t',x:152,y:0,maxv:12},{id:'filter',l:'FILTER IN',kind:'audio',dir:'in',side:'t',x:214,y:0},{id:'gate',l:'GATE',kind:'cv',dir:'out',side:'t',x:270,y:0,v:12},{id:'cv',l:'CV',kind:'cv',dir:'out',side:'t',x:318,y:0,v:5},{id:'out',l:'OUTPUT',kind:'audio',dir:'out',side:'r',x:350,y:150}]},
  {id:'mix',name:'Mixer',sub:'6 channels',x:460,y:300,w:250,h:180,body:'#2E343B',ink:'#E8ECEF',decor:'mix',
   jacks:[{id:'in1',l:'1',kind:'audio',dir:'in',side:'l',x:0,y:60},{id:'in2',l:'2',kind:'audio',dir:'in',side:'l',x:0,y:130},{id:'in3',l:'3',kind:'audio',dir:'in',side:'b',x:60,y:180},{id:'in4',l:'4',kind:'audio',dir:'in',side:'b',x:125,y:180},{id:'in5',l:'5',kind:'audio',dir:'in',side:'b',x:190,y:180},{id:'in6',l:'6',kind:'audio',dir:'in',side:'r',x:250,y:130},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:200,y:0}]},
- {id:'volca',name:'volca fm2',sub:'Korg · DX7-style FM',x:800,y:300,w:370,h:200,body:'#262A31',ink:'#E8ECEF',decor:'volca',
+ {id:'volca',name:'volca fm2',sub:'Korg · DX7-style FM',x:800,y:300,w:370,h:200,body:'#2B2421',ink:'#D9BF8F',decor:'volca',
   jacks:[{id:'midiin',l:'MIDI IN',kind:'midi',dir:'in',side:'t',x:70,y:0,conn:'TRS-A'},{id:'midiout',l:'MIDI OUT',kind:'midi',dir:'out',side:'t',x:140,y:0,conn:'TRS-A'},{id:'syncin',l:'SYNC IN',kind:'sync',dir:'in',side:'t',x:230,y:0,maxv:20},{id:'syncout',l:'SYNC OUT',kind:'sync',dir:'out',side:'t',x:300,y:0},{id:'phones',l:'PHONES',kind:'audio',dir:'out',side:'l',x:0,y:150}]},
- {id:'mono',name:'monotron',sub:'Korg · ribbon · MS-20',x:30,y:590,w:270,h:140,body:'#3A3E45',ink:'#E8ECEF',decor:'mono',
+ {id:'mono',name:'monotron DELAY',sub:'Korg · ribbon · delay',x:30,y:590,w:270,h:140,body:'#25272B',ink:'#C8E89A',decor:'mono',
   jacks:[{id:'aux',l:'AUX IN',kind:'audio',dir:'in',side:'t',x:70,y:0},{id:'phones',l:'PHONES',kind:'audio',dir:'out',side:'t',x:210,y:0}]},
- {id:'pink',name:'Stylophone pink',sub:'S-1 · stylus',x:340,y:590,w:250,h:140,body:'#F2A9C4',ink:'#2A1420',decor:'pink',
+ {id:'pink',name:'Stylophone pink',sub:'S-1 · stylus',x:340,y:590,w:250,h:140,body:'#EE4A93',ink:'#FFFFFF',decor:'pink',
   jacks:[{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:190,y:0}]},
- {id:'beat',name:'Stylophone BEAT',sub:'drums · loops',x:630,y:590,w:250,h:140,body:'#ECECE6',ink:'#141B22',decor:'beat',
+ {id:'beat',name:'Stylophone BEAT',sub:'drums · loops',x:630,y:590,w:250,h:140,body:'#1D1E21',ink:'#F2F2F2',decor:'beat',
   jacks:[{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:190,y:0}]}
 ];
 var D={};DEV.forEach(function(d){D[d.id]=d;d.J={};d.jacks.forEach(function(j){j.dev=d;j.key=d.id+'.'+j.id;d.J[j.id]=j})});
@@ -349,7 +349,7 @@ function decor(g,d){
     el('rect',{x:32,y:92,width:16,height:26,rx:6,fill:k},g);el('rect',{x:82,y:92,width:16,height:26,rx:6,fill:k},g);
     break;
   case 'td3':
-    ['TUNE','CUTOFF','RES','ENV MOD','DECAY','ACCENT'].forEach(function(l,n){knob(g,36+n*55,96,15,k,l,-90+n*33)});
+    ['TUNE','CUTOFF','RES','ENVELOPE','DECAY','ACCENT'].forEach(function(l,n){knob(g,36+n*55,96,15,k,l,-90+n*33)});
     for(i=0;i<16;i++)el('rect',{x:18+i*17,y:h-46,width:13,height:22,rx:2,fill:i%4?k:'#DE5524','fill-opacity':i%4?.2:.85},g);
     break;
   case 'mix':
@@ -361,7 +361,7 @@ function decor(g,d){
     for(i=0;i<16;i++)el('rect',{x:18+i*21.2,y:h-40,width:17,height:24,rx:2,fill:k,'fill-opacity':.16,stroke:k,'stroke-opacity':.35},g);
     break;
   case 'mono':
-    knob(g,w-118,72,9,k,'PITCH');knob(g,w-82,72,9,k,'RATE');knob(g,w-46,72,9,k,'CUTOFF');
+    knob(g,w-118,72,9,k,'RATE');knob(g,w-82,72,9,k,'CUTOFF');knob(g,w-46,72,9,k,'FEEDBACK');
     el('rect',{x:18,y:h-38,width:w-36,height:24,rx:3,fill:'#0D1116'},g);
     for(i=0;i<12;i++)el('line',{x1:28+i*19.5,y1:h-38,x2:28+i*19.5,y2:h-28,stroke:'#E8ECEF','stroke-opacity':.5},g);
     break;

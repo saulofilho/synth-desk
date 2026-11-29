@@ -31,36 +31,36 @@ and arrows included.
 ### FM-1
 
 - [ ] **2.1** Firmware installed now (name and version on the boot screen). Answer:
-- [ ] **2.2** Names of every jack, as printed. Answer:
-- [ ] **2.3** Does the MIDI IN say "TRS", "Type A" or "Type B" anywhere (jack, box, manual)? Answer:
+- [x] **2.2** Names of every jack, as printed. Answer: Power button with an LED, USB-C, a 3.5 mm jack labelled MIDI, and a 3.5 mm jack with the headphone icon (side photo).
+- [ ] **2.3** Does the MIDI IN say "TRS", "Type A" or "Type B" anywhere (jack, box, manual)? Answer: No Type A or B marking on the case. Test 4.2 settles it.
 
 ### TD-3
 
-- [ ] **2.4** Exact model on the bottom label (TD-3, TD-3-MO, TD-3-AM, TD-3-SR…) and the colour. Answer:
-- [ ] **2.5** Names of every jack, top and back. Look especially for **SYNC OUT**, **MIDI OUT/THRU**, **MIX IN**,
-      **ACCENT** and **SLIDE** (MO only). Answer:
-- [ ] **2.6** Are the SYNC, CV, GATE and FILTER jacks 3.5 mm? Answer:
-- [ ] **2.7** How is it powered: DC adapter (which voltage) or USB? Answer:
+- [ ] **2.4** Exact model on the bottom label (TD-3, TD-3-MO, TD-3-AM, TD-3-SR…) and the colour. Answer: Yellow "Computer Controlled" TD-3 with the smiley (photo). The model name is still needed from the bottom label.
+- [x] **2.5** Names of every jack, top and back. Look especially for **SYNC OUT**, **MIDI OUT/THRU**, **MIX IN**,
+      **ACCENT** and **SLIDE** (MO only). Answer: Top: FILTER IN, SYNC IN, CV OUT, GATE OUT, PHONES. Rear: POWER, DC INPUT 9V 300 mA, USB, MIDI IN, MIDI OUT/THRU, OUTPUT. No SYNC OUT, MIX IN, ACCENT or SLIDE jacks (photos, 2026-11-29).
+- [x] **2.6** Are the SYNC, CV, GATE and FILTER jacks 3.5 mm? Answer: The five top jacks are 3.5 mm. On the rear, OUTPUT looks like a 1/4-inch (6.35 mm) jack and USB is a square USB-B (rear photo).
+- [x] **2.7** How is it powered: DC adapter (which voltage) or USB? Answer: DC INPUT 9V, 300 mA, with a POWER switch (photo).
 
 ### volca fm2
 
-- [ ] **2.8** Is the MIDI IN a 5-pin DIN or 3.5 mm? Is there a MIDI OUT? The sources disagree here. Answer:
-- [ ] **2.9** Names of the back jacks (SYNC IN, SYNC OUT, PHONES, DC 9V…). Answer:
+- [x] **2.8** Is the MIDI IN a 5-pin DIN or 3.5 mm? Is there a MIDI OUT? The sources disagree here. Answer: MIDI IN and MIDI OUT are 3.5 mm jacks side by side (photo).
+- [x] **2.9** Names of the back jacks (SYNC IN, SYNC OUT, PHONES, DC 9V…). Answer: IN–MIDI–OUT, IN–SYNC–OUT, headphones, DC 9V, power button (photo).
 
 ### monotron
 
-- [ ] **2.10** Which one: monotron (original), monotron DUO or monotron DELAY? Answer:
-- [ ] **2.11** Names of the jacks (AUX IN, PHONES…) and the knobs. Answer:
+- [x] **2.10** Which one: monotron (original), monotron DUO or monotron DELAY? Answer: monotron DELAY (photo).
+- [x] **2.11** Names of the jacks (AUX IN, PHONES…) and the knobs. Answer: Side labels: vol, aux, headphones. Controls: LFO switch (standby, triangle, square), RATE, INT., CUTOFF, TIME, FEEDBACK, ribbon (photo).
 
 ### Stylophone pink
 
-- [ ] **2.12** Model name on the back (S-1? Retro Pocket?) and the jacks. Is there an input (AUX, LINE IN)? Answer:
-- [ ] **2.13** Names of the switches and knobs (octave, vibrato, tuning, volume…). Answer:
+- [ ] **2.12** Model name on the back (S-1? Retro Pocket?) and the jacks. Is there an input (AUX, LINE IN)? Answer: "Audio Out" (3.5 mm) on one end, and next to it a port under a rubber flap. What is under the flap?
+- [x] **2.13** Names of the switches and knobs (octave, vibrato, tuning, volume…). Answer: Octave switch 1, 2, 3 on one side, volume wheel on the other, POWER and VIBRATO on top. Tuning is probably the screwdriver hole in the round recess on the bottom (side and bottom photos).
 
 ### Stylophone BEAT
 
-- [ ] **2.14** Names of every jack. Is there SYNC, MIDI or USB? Answer:
-- [ ] **2.15** How do you change the tempo (knob, button, is BPM printed)? Answer:
+- [x] **2.14** Names of every jack. Is there SYNC, MIDI or USB? Answer: One 3.5 mm headphone jack, a volume wheel and a power switch with a red LED. No MIDI, sync or USB (side photo).
+- [x] **2.15** How do you change the tempo (knob, button, is BPM printed)? Answer: A TEMPO knob, no BPM printed; CLICK, PLAY, REC; DRUMS (BOX, HIP, TEC, ROK), BASS, PATRN/TRNSP (photo).
 
 ## 3. Tests with the computer (MIDI monitor)
 
@@ -76,6 +76,8 @@ Plug one device at a time into the Mac over USB and open the monitor.
 - [ ] **3.6** Repeat 3.1 to 3.4 with another FM-1 firmware if you have time (BAILE and RIDDIM are the most useful).
       Answer:
 
+- [ ] **3.7** The **nanoKEY2** in the monitor: notes, channel, and what MOD, SUSTAIN and PITCH send. Answer:
+
 Paste the monitor's **Copy summary** here after each device:
 
 ```
@@ -86,7 +88,8 @@ Paste the monitor's **Copy summary** here after each device:
 
 Always start with the volumes low.
 
-- [ ] **4.1 Sync volca → TD-3.** Set the volca to 120 BPM. A **mono** 3.5 mm cable from the volca's SYNC OUT to the
+- [ ] **4.1 Sync volca → TD-3.** The TD-3's keys show its clock settings: source INT, MIDI, USB or TRIG, and sync
+      rate 1PPS, 2PPQ, 24PPQ or 48PPQ. Choose TRIG and start with 2PPQ. Set the volca to 120 BPM. A **mono** 3.5 mm cable from the volca's SYNC OUT to the
       TD-3's SYNC IN. On the TD-3, choose external clock by sync (see its guide for how; write down the steps). Press
       play on both. Does the TD-3 run at the **same** tempo, **double** or **half**? Answer:
 - [ ] **4.2 MIDI volca → FM-1.** A **stereo** 3.5 mm cable from the volca's MIDI OUT to the FM-1's MIDI IN. Play the
@@ -116,6 +119,15 @@ cables in the front and back photos. Save them in `synth-desk/photos/` with thes
 
 With the photos in the folder, I read the silkscreen and check the answers to sections 2 and 4.
 
+**Received 2026-11-29:** top-panel photos of the BEAT, TD-3, FM-1, Stylophone pink, monotron DELAY and volca fm2,
+plus a nanoKEY2 and a Hercules DJControl Starlight (saved in `photos/` as `*-front.jpg`; `photos/` is not committed).
+They fixed the FM-1's colour (lilac, not white), showed that the monotron is a DELAY and that the TD-3 has MIDI OUT/THRU
+and no SYNC OUT, and confirmed the volca's MIDI and sync jacks. **Then, the same day:** the sides with the jacks of the FM-1,
+the BEAT, the monotron and the Stylophone pink (with its bottom), and the TD-3's rear. All photos are cropped to the
+device (no hands or feet); the uncropped ones are in `photos/originals/`. **Still needed:** the TD-3's bottom label,
+what is under the Stylophone pink's rubber flap, and a photo of the whole desk. The nanoKEY2 photo shows your feet: it stays
+out of the site.
+
 ## 6. Decisions still open
 
 D1 (name: SYNTH DESK), D2 (English), D3 and D4 (A, B and C together) are settled. These remain, each with a proposal:
@@ -126,6 +138,12 @@ D1 (name: SYNTH DESK), D2 (English), D3 and D4 (A, B and C together) are settled
 | D6 | Repository | `saulofilho/synth-desk`, public, Pages via GitHub Actions. You create it and push | |
 | D7 | Web MIDI bench | Read and route only: clock, notes, channels. No SysEx, no firmware install | |
 | D8 | Stack | HTML, CSS and JS with no framework and no build; Three.js r128 only in the 3D view | |
+
+## 7. Devices that showed up in the photos
+
+- [ ] **7.1** The **Korg nanoKEY2**: which USB connector does it use, and should it be on the desk in the tool? Answer:
+- [ ] **7.2** The **Hercules DJControl Starlight**: does it have audio outputs (speakers, headphones) on its edges, and
+      should it be on the desk? Answer:
 
 ## When phase 0 is done
 

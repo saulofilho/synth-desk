@@ -1,0 +1,61 @@
+{
+  "id": "djcontrol-starlight",
+  "name": "DJControl Starlight",
+  "maker": "Hercules",
+  "kind": "controller",
+  "teaches": "A two-deck USB DJ controller for Serato: decks, crossfader, pads and filters.",
+  "body": "#16171A",
+  "ink": "#E6E6E6",
+  "size": {
+    "w": 360,
+    "h": 130,
+    "height": 20
+  },
+  "jacks": [
+    {
+      "id": "usb",
+      "label": "USB",
+      "signal": "usb",
+      "dir": "io",
+      "connector": "USB",
+      "side": "l",
+      "x": 0,
+      "y": 30,
+      "carries": [
+        "midi",
+        "audio",
+        "power"
+      ],
+      "note": "USB is printed on the panel. Whether it has a sound card with its own outputs is not confirmed.",
+      "status": "confirmed",
+      "source": "photo-djcontrol-front",
+      "check": "PHASE-0 7.2"
+    }
+  ],
+  "controls": [
+    {
+      "id": "decks",
+      "label": "Decks 1 and 2",
+      "does": "Jog wheels, TEMPO sliders, SYNC, CUE and play/pause.",
+      "status": "confirmed",
+      "source": "photo-djcontrol-front"
+    },
+    {
+      "id": "mixer",
+      "label": "Mixer",
+      "does": "VOLUME and BASS/FILTER per deck, crossfader, MASTER and HEADPHONES.",
+      "status": "confirmed",
+      "source": "photo-djcontrol-front"
+    },
+    {
+      "id": "pads",
+      "label": "Pads",
+      "does": "Four pads per deck: HOT CUE, LOOP, FX, SAMPLER.",
+      "status": "confirmed",
+      "source": "photo-djcontrol-front"
+    }
+  ],
+  "lessons": [
+    "Play two recordings of your desk on the two decks and mix them with the crossfader."
+  ]
+}

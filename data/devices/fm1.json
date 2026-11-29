@@ -4,17 +4,17 @@
   "maker": "M-VAVE",
   "kind": "synth",
   "teaches": "FM and building an instrument: a 6-operator, 32-algorithm FM synth out of the box, and a platform for your own firmware.",
-  "body": "#F1F2EF",
-  "ink": "#141B22",
+  "body": "#E687DF",
+  "ink": "#2D1440",
   "size": {
     "w": 310,
     "h": 180,
     "height": 30
   },
   "power": {
-    "text": "2000 mAh battery, USB-C",
+    "text": "2000 mAh battery, USB-C; power button with an LED on the jack side",
     "status": "confirmed",
-    "source": "synthtopia-fm1"
+    "source": "photo-fm1-side"
   },
   "wireless": [
     {
@@ -38,66 +38,108 @@
         "audio",
         "power"
       ],
-      "note": "USB audio and USB MIDI composite device.",
+      "note": "USB-C on the jack side. USB audio and USB MIDI composite device (Synthtopia).",
       "status": "confirmed",
-      "source": "synthtopia-fm1"
+      "source": "photo-fm1-side"
     },
     {
       "id": "out",
-      "label": "OUT",
+      "label": "PHONES",
       "signal": "audio",
       "dir": "out",
       "connector": "3.5mm-TRS",
       "side": "r",
       "x": 310,
       "y": 84,
-      "note": "Stereo output; the engine is mono.",
+      "note": "3.5 mm jack with the headphone icon; stereo output (Synthtopia).",
       "status": "confirmed",
-      "source": "synthtopia-fm1"
+      "source": "photo-fm1-side"
     },
     {
       "id": "midiin",
-      "label": "MIDI IN",
+      "label": "MIDI",
       "signal": "midi",
       "dir": "in",
       "connector": "TRS-?",
       "side": "r",
       "x": 310,
       "y": 124,
-      "note": "3.5 mm TRS MIDI input. Type A or B is not known yet.",
-      "check": "PHASE-0 2.3, 4.2",
+      "note": "3.5 mm jack labelled MIDI, input only (Synthtopia). No Type A or B marking on the case.",
+      "check": "PHASE-0 4.2",
       "status": "confirmed",
-      "source": "synthtopia-fm1"
+      "source": "photo-fm1-side"
     }
   ],
   "controls": [
     {
       "id": "keys",
       "label": "Keyboard",
-      "does": "27 keys that play the engine or the firmware.",
+      "does": "27 keys: 16 long ones and 11 short ones, the short ones labelled OP1–OP6, PIT, GLO, MONO and POLY.",
       "status": "confirmed",
-      "source": "synthtopia-fm1"
+      "source": "photo-fm1-front"
+    },
+    {
+      "id": "oct",
+      "label": "OCT− / OCT+",
+      "does": "Octave down and up. Some firmwares use OCT− at power-on for rescue.",
+      "status": "confirmed",
+      "source": "photo-fm1-front"
+    },
+    {
+      "id": "master",
+      "label": "MASTER",
+      "does": "Master volume.",
+      "status": "confirmed",
+      "source": "photo-fm1-front"
+    },
+    {
+      "id": "select",
+      "label": "SELECT",
+      "does": "Selects the parameter on the screen.",
+      "status": "confirmed",
+      "source": "photo-fm1-front"
+    },
+    {
+      "id": "presets",
+      "label": "PRESETS",
+      "does": "Picks the preset.",
+      "status": "confirmed",
+      "source": "photo-fm1-front"
+    },
+    {
+      "id": "algorithm",
+      "label": "ALGORITHM",
+      "does": "Picks how the six operators are wired.",
+      "status": "confirmed",
+      "source": "photo-fm1-front"
     },
     {
       "id": "knobs",
-      "label": "Knobs",
-      "does": "Seven rotary knobs; what they do depends on the firmware.",
+      "label": "KNOB1–KNOB4",
+      "does": "Four knobs whose job depends on the page and the firmware.",
       "status": "confirmed",
-      "source": "synthtopia-fm1"
-    },
-    {
-      "id": "volume",
-      "label": "Volume",
-      "does": "Master volume.",
-      "status": "confirmed",
-      "source": "synthtopia-fm1"
+      "source": "photo-fm1-front"
     },
     {
       "id": "screen",
       "label": "Screen",
-      "does": "Colour TFT display.",
+      "does": "Colour display, 240×240.",
       "status": "confirmed",
-      "source": "synthtopia-fm1"
+      "source": "photo-fm1-front"
+    },
+    {
+      "id": "pages",
+      "label": "FX · SEL · ENV · LFO · EDIT · GLO",
+      "does": "Page buttons.",
+      "status": "confirmed",
+      "source": "photo-fm1-front"
+    },
+    {
+      "id": "transport",
+      "label": "HOME · SAVE · ARP · SEQ · PLAY/STOP · REC",
+      "does": "Home, save, arpeggiator, sequencer and transport.",
+      "status": "confirmed",
+      "source": "photo-fm1-front"
     }
   ],
   "lessons": [
@@ -105,5 +147,6 @@
     "Connect it to the computer over USB and check that it shows up as a MIDI and audio device.",
     "In the firmware you are using, find where it sends MIDI clock: that is what drives the others.",
     "Learn the firmware's rescue mode before testing new builds (in BAILE: hold OCT- at power-on)."
-  ]
+  ],
+  "keys": "#8E5BE8"
 }

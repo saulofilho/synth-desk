@@ -146,9 +146,11 @@ function core(a, b) {
 
   if (s1 === 'audio') return judgeAudio(from, to);
   if (s1 === 'sync') {
+    const rates = to.device.clock && to.device.clock.syncRates;
     return judgeVoltage(from, to) || {
       verdict: WORKS,
-      reason: 'One pulse per step carries the tempo from one device to the other. If it runs double or half, the two count different pulses.',
+      reason: 'One pulse per step carries the tempo from one device to the other. If it runs double or half, the two count different pulses.'
+        + (rates ? ` Set the ${to.device.name} sync rate to match (it offers ${rates.join(', ')}).` : ''),
     };
   }
   if (s1 === 'midi') return judgeMidi(from, to);

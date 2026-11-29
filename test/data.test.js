@@ -6,9 +6,11 @@ import { findJack, judge, NO } from '../js/judge.js';
 
 const SIGNALS = ['audio', 'midi', 'usb', 'sync', 'cv', 'gate'];
 const DIRS = ['in', 'out', 'io'];
-const SIDES = ['t', 'b', 'l', 'r'];
+const SIDES = ['t', 'b', 'l', 'r', 'f']; // f: on the panel face, not an edge
 const STATUS = ['confirmed', 'unconfirmed', 'generic'];
 const OWNED = ['fm1', 'td3', 'volca-fm2', 'monotron', 'stylophone-s1', 'stylophone-beat'];
+const CONTROLLERS = ['nanokey2', 'djcontrol-starlight'];
+const KINDS = ['synth', 'controller', 'helper'];
 
 const devices = loadDevices();
 const sources = loadSources();
@@ -25,8 +27,13 @@ test('the six owned synths are all there', () => {
   }
 });
 
+test('the controllers from the photos are there', () => {
+  for (const id of CONTROLLERS) assert.equal(devices[id]?.kind, 'controller', id);
+});
+
 test('devices have the fields the views need', () => {
   for (const d of Object.values(devices)) {
+    assert.ok(KINDS.includes(d.kind), `${d.id} kind ${d.kind}`);
     assert.ok(d.name, `${d.id} name`);
     assert.match(d.body, /^#[0-9A-F]{6}$/i, `${d.id} body colour`);
     assert.match(d.ink, /^#[0-9A-F]{6}$/i, `${d.id} ink colour`);
@@ -47,7 +54,7 @@ test('jacks are well formed and sit on the side they claim', () => {
       assert.ok(SIDES.includes(j.side), `${where} side ${j.side}`);
       assert.ok(STATUS.includes(j.status), `${where} status ${j.status}`);
       assert.ok(j.x >= 0 && j.x <= d.size.w && j.y >= 0 && j.y <= d.size.h, `${where} inside the panel`);
-      const edge = { t: j.y === 0, b: j.y === d.size.h, l: j.x === 0, r: j.x === d.size.w }[j.side];
+      const edge = { t: j.y === 0, b: j.y === d.size.h, l: j.x === 0, r: j.x === d.size.w, f: j.x > 0 && j.x < d.size.w && j.y > 0 && j.y < d.size.h }[j.side];
       assert.ok(edge, `${where} is on side ${j.side}`);
       if (j.signal === 'usb') assert.equal(j.dir, 'io', `${where} USB goes both ways`);
     }
@@ -61,11 +68,12 @@ test('every confirmed fact points to a known source, every unconfirmed one to a 
     for (const c of d.controls || []) facts.push([`${d.id} control ${c.id}`, c, d.kind]);
     if (d.power) facts.push([`${d.id} power`, d.power, d.kind]);
     for (const w of d.wireless || []) facts.push([`${d.id} wireless`, w, d.kind]);
+    if (d.clock) facts.push([`${d.id} clock`, d.clock, d.kind]);
   }
   for (const [where, f, kind] of facts) {
     if (f.status === 'confirmed') assert.ok(sources[f.source], `${where} source "${f.source}" is not in sources.json`);
     if (f.status === 'generic') assert.equal(kind, 'helper', `${where}: only helpers can be generic`);
-    if (f.status === 'unconfirmed' && kind === 'synth' && where.includes('.')) {
+    if (f.status === 'unconfirmed' && kind !== 'helper' && where.includes('.')) {
       assert.ok(f.check, `${where} is unconfirmed and needs a PHASE-0 check`);
     }
   }

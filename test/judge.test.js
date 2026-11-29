@@ -22,7 +22,7 @@ test('audio out into audio in works', () => {
 
 test('audio into a filter input works and warns about the level', () => {
   expect('fm1.out', 'td3.filter', WORKS, /TD-3 filter.*volume down/);
-  expect('stylophone-s1.out', 'monotron.aux', WORKS, /monotron filter/);
+  expect('stylophone-s1.out', 'monotron.aux', WORKS, /monotron DELAY filter/);
 });
 
 test('two outputs or two inputs do not work', () => {
@@ -40,6 +40,19 @@ test('sound into MIDI or sync does not work', () => {
 
 test('sync out into sync in works, with the pulse caveat', () => {
   expect('volca-fm2.syncout', 'td3.sync', WORKS, /double or half/);
+});
+
+test('what the photos showed: TD-3 rates, MIDI OUT/THRU, no SYNC OUT, PHONES on the face', () => {
+  expect('volca-fm2.syncout', 'td3.sync', WORKS, /2PPQ/);
+  expect('td3.midiout', 'volca-fm2.midiin', CARE, /adapter/);
+  expect('td3.phones', 'mixer.in1', WORKS);
+  assert.ok(!devices.td3.jacks.some((j) => j.signal === 'sync' && j.dir === 'out'), 'TD-3 has no SYNC OUT');
+  assert.equal(devices.monotron.name, 'monotron DELAY');
+});
+
+test('the nanoKEY2 reaches the synths only through the computer', () => {
+  expect('nanokey2.usb', 'computer.usb1', WORKS);
+  expect('nanokey2.usb', 'fm1.usb', NO, /neither is a host/);
 });
 
 test('the TD-3 gate into the volca sync is care, not danger', () => {
@@ -87,8 +100,8 @@ test('levels decide when they are known', () => {
 });
 
 test('unconfirmed jacks are named in the result', () => {
-  const r = verdict('fm1.out', 'monotron.aux');
-  assert.deepEqual(r.unconfirmed, ['monotron AUX IN']);
+  const r = verdict('nanokey2.usb', 'computer.usb1');
+  assert.deepEqual(r.unconfirmed, ['nanoKEY2 USB']);
   assert.deepEqual(verdict('volca-fm2.syncout', 'td3.sync').unconfirmed, []);
 });
 

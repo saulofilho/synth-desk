@@ -1,0 +1,73 @@
+{
+  "id": "nanokey2",
+  "name": "nanoKEY2",
+  "maker": "Korg",
+  "kind": "controller",
+  "teaches": "A USB MIDI keyboard: plays the FM-1, the TD-3 or the volca through the computer.",
+  "body": "#1B1C1F",
+  "ink": "#E6E6E6",
+  "size": {
+    "w": 330,
+    "h": 90,
+    "height": 15
+  },
+  "jacks": [
+    {
+      "id": "usb",
+      "label": "USB",
+      "signal": "usb",
+      "dir": "io",
+      "connector": "USB",
+      "side": "t",
+      "x": 300,
+      "y": 0,
+      "carries": [
+        "midi",
+        "power"
+      ],
+      "note": "USB MIDI, powered by the bus. Connector not in the photo.",
+      "status": "unconfirmed",
+      "check": "PHASE-0 7.1"
+    }
+  ],
+  "controls": [
+    {
+      "id": "keys",
+      "label": "Keys",
+      "does": "25 keys.",
+      "status": "confirmed",
+      "source": "photo-nanokey2-front"
+    },
+    {
+      "id": "oct",
+      "label": "OCT− / OCT+",
+      "does": "Octave down and up.",
+      "status": "confirmed",
+      "source": "photo-nanokey2-front"
+    },
+    {
+      "id": "pitch",
+      "label": "PITCH− / PITCH+",
+      "does": "Pitch bend down and up.",
+      "status": "confirmed",
+      "source": "photo-nanokey2-front"
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "does": "Modulation.",
+      "status": "confirmed",
+      "source": "photo-nanokey2-front"
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "does": "Holds the notes.",
+      "status": "confirmed",
+      "source": "photo-nanokey2-front"
+    }
+  ],
+  "lessons": [
+    "Plug it into the computer and send its notes to the FM-1: a second keyboard for the same firmware."
+  ]
+}

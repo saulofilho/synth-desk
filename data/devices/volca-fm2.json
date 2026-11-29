@@ -4,17 +4,17 @@
   "maker": "Korg",
   "kind": "synth",
   "teaches": "FM synthesis: operators modulating other operators in 32 algorithms, the DX7 family. Loads DX7 patches.",
-  "body": "#262A31",
-  "ink": "#E8ECEF",
+  "body": "#2B2421",
+  "ink": "#D9BF8F",
   "size": {
     "w": 370,
     "h": 200,
     "height": 42
   },
   "power": {
-    "text": "6 × AA, or 9 V DC adapter",
+    "text": "DC 9 V jack and power button (or 6 × AA)",
     "status": "confirmed",
-    "source": "korg-volca-fm2"
+    "source": "photo-volca-front"
   },
   "jacks": [
     {
@@ -26,8 +26,7 @@
       "side": "t",
       "x": 70,
       "y": 0,
-      "note": "3.5 mm stereo mini jack, type A adapter needed. Other sources disagree.",
-      "check": "PHASE-0 2.8",
+      "note": "3.5 mm jack; the photo shows IN and OUT side by side. Type A adapter for DIN (Korg).",
       "status": "confirmed",
       "source": "korg-volca-fm2"
     },
@@ -40,9 +39,9 @@
       "side": "t",
       "x": 140,
       "y": 0,
-      "check": "PHASE-0 2.8",
       "status": "confirmed",
-      "source": "korg-volca-fm2"
+      "source": "korg-volca-fm2",
+      "note": "3.5 mm jack; the photo shows IN and OUT side by side. Type A adapter for DIN (Korg)."
     },
     {
       "id": "syncin",
@@ -86,34 +85,80 @@
   ],
   "controls": [
     {
-      "id": "algorithm",
-      "label": "ALGORITHM",
-      "does": "Picks how the six operators are wired.",
-      "status": "unconfirmed"
-    },
-    {
       "id": "modulator",
-      "label": "MODULATOR",
-      "does": "Shapes the modulators: brightness over time.",
-      "status": "unconfirmed"
+      "label": "MODULATOR ATTACK / DECAY",
+      "does": "Shape the modulators: brightness over time.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
     },
     {
       "id": "carrier",
-      "label": "CARRIER",
-      "does": "Shapes the carriers: volume over time.",
-      "status": "unconfirmed"
+      "label": "CARRIER ATTACK / DECAY",
+      "does": "Shape the carriers: volume over time.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
+    },
+    {
+      "id": "lfo",
+      "label": "LFO RATE / P.DEPTH",
+      "does": "LFO speed and how much it moves the pitch.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
+    },
+    {
+      "id": "program",
+      "label": "PROGRAM / PARAM",
+      "does": "Picks the program, or a parameter in edit mode.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
+    },
+    {
+      "id": "algorithm",
+      "label": "ALGRTM",
+      "does": "Picks how the six operators are wired.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
+    },
+    {
+      "id": "arp",
+      "label": "ARP TYPE / DIV",
+      "does": "Arpeggiator pattern and note length.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
+    },
+    {
+      "id": "tempo",
+      "label": "TEMPO",
+      "does": "Sequencer speed.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
+    },
+    {
+      "id": "value",
+      "label": "TRANSPOSE / VELOCITY slider",
+      "does": "Transpose, velocity, or a value while editing.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
     },
     {
       "id": "keys",
-      "label": "Keys",
-      "does": "16 touch keys that play and program steps.",
-      "status": "unconfirmed"
+      "label": "Keys 1–16",
+      "does": "Play notes and steps; with FUNC: voice mode (MONO, UNISON, CHORUS), REVERB, ARP, tempo division, motion sequence.",
+      "status": "confirmed",
+      "source": "photo-volca-front"
     }
   ],
   "lessons": [
-    "Pick a preset and turn only MODULATOR: the tone gets brighter or darker.",
-    "Now CARRIER: it changes the volume over time, not the brightness. That is the difference between modulator and carrier.",
-    "Change the ALGORITHM on the same preset and hear the sound change family.",
-    "Record a 16-step sequence and move a knob with motion on."
+    "Pick a program and turn only MODULATOR DECAY: the tone gets brighter or darker as the note goes on.",
+    "Now CARRIER DECAY: it changes how long the note lasts, not the brightness. That is the difference between modulator and carrier.",
+    "Change ALGRTM on the same program and hear the sound change family.",
+    "Record a 16-step sequence and move a knob with motion sequence on."
   ]
 }

@@ -34,5 +34,69 @@
   "moma-s1": {
     "title": "MoMA Design Store, Stylophone S1",
     "url": "https://store.moma.org/en-za/products/stylophone-s1-pocket-synthesizer"
+  },
+  "photo-beat-front": {
+    "title": "User photo: Stylophone BEAT top panel",
+    "file": "photos/beat-front.jpg"
+  },
+  "photo-td3-front": {
+    "title": "User photo: TD-3 top panel",
+    "file": "photos/td3-front.jpg"
+  },
+  "photo-td3-rear": {
+    "title": "User photo: TD-3 rear panel",
+    "file": "photos/td3-rear.jpg"
+  },
+  "photo-fm1-front": {
+    "title": "User photo: FM-1 top panel",
+    "file": "photos/fm1-front.jpg"
+  },
+  "photo-pink-front": {
+    "title": "User photo: Stylophone pink top panel",
+    "file": "photos/pink-front.jpg"
+  },
+  "photo-nanokey2-front": {
+    "title": "User photo: Korg nanoKEY2 top panel",
+    "file": "photos/nanokey2-front.jpg"
+  },
+  "photo-monotron-front": {
+    "title": "User photo: Korg monotron DELAY top panel",
+    "file": "photos/monotron-front.jpg"
+  },
+  "photo-volca-front": {
+    "title": "User photo: Korg volca fm2 top panel",
+    "file": "photos/volca-front.jpg"
+  },
+  "photo-djcontrol-front": {
+    "title": "User photo: Hercules DJControl Starlight top panel",
+    "file": "photos/djcontrol-front.jpg"
+  },
+  "photo-fm1-side": {
+    "title": "User photo: FM-1 jack side",
+    "file": "photos/fm1-side.jpg"
+  },
+  "photo-beat-side": {
+    "title": "User photo: Stylophone BEAT jack side",
+    "file": "photos/beat-side.jpg"
+  },
+  "photo-monotron-side": {
+    "title": "User photo: monotron DELAY jack side",
+    "file": "photos/monotron-side.jpg"
+  },
+  "photo-pink-octave": {
+    "title": "User photo: Stylophone pink side with the octave switch",
+    "file": "photos/pink-side-octave.jpg"
+  },
+  "photo-pink-end": {
+    "title": "User photo: Stylophone pink end with Audio Out",
+    "file": "photos/pink-end-audio-out.jpg"
+  },
+  "photo-pink-volume": {
+    "title": "User photo: Stylophone pink side with the volume wheel",
+    "file": "photos/pink-side-volume.jpg"
+  },
+  "photo-pink-bottom": {
+    "title": "User photo: Stylophone pink bottom",
+    "file": "photos/pink-bottom.jpg"
   }
 }
