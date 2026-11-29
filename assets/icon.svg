@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>SYNTH DESK</title>
+  <rect width="64" height="64" rx="14" fill="#141B22"/>
+  <path d="M8 20 C22 20 24 30 36 28 S50 18 56 20" fill="none" stroke="#FF7843" stroke-width="6" stroke-linecap="round"/>
+  <path d="M8 33 C20 33 28 41 40 38 S52 32 56 33" fill="none" stroke="#6F9DFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M8 46 C18 46 32 52 44 49 S54 45 56 46" fill="none" stroke="#3BCB8D" stroke-width="6" stroke-linecap="round"/>
+</svg>

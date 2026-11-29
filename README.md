@@ -42,7 +42,19 @@ devices like the mixer). To add a device, write its JSON file and run the tests:
 npm test
 ```
 
-The tests use Node's built-in runner, with no dependencies.
+The tests use Node's built-in runner, with no dependencies. They also check that every published page has its icon
+and its share preview.
+
+## Icon and share image
+
+`assets/icon.svg` is the icon and `tools/share-card.html` is the share image's source. Both are rendered to PNG by:
+
+```bash
+./tools/render-assets.sh
+```
+
+It needs `rsvg-convert` (Homebrew `librsvg`) and Google Chrome. Every page links the icon, and points `og:image` and
+`twitter:image` at `assets/share.png`, so a shared link shows the card.
 
 ## Plan
 
