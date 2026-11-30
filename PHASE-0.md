@@ -36,7 +36,7 @@ and arrows included.
 
 ### TD-3
 
-- [ ] **2.4** Exact model on the bottom label (TD-3, TD-3-MO, TD-3-AM, TD-3-SR…) and the colour. Answer: Yellow "Computer Controlled" TD-3 with the smiley (photo). The model name is still needed from the bottom label.
+- [x] **2.4** Exact model on the bottom label (TD-3, TD-3-MO, TD-3-AM, TD-3-SR…) and the colour. Answer: TD-3, the plain model: the bottom label says "型号 (model): TD-3". The yellow is a colour edition (photo, 2026-11-30).
 - [x] **2.5** Names of every jack, top and back. Look especially for **SYNC OUT**, **MIDI OUT/THRU**, **MIX IN**,
       **ACCENT** and **SLIDE** (MO only). Answer: Top: FILTER IN, SYNC IN, CV OUT, GATE OUT, PHONES. Rear: POWER, DC INPUT 9V 300 mA, USB, MIDI IN, MIDI OUT/THRU, OUTPUT. No SYNC OUT, MIX IN, ACCENT or SLIDE jacks (photos, 2026-11-29).
 - [x] **2.6** Are the SYNC, CV, GATE and FILTER jacks 3.5 mm? Answer: The five top jacks are 3.5 mm. On the rear, OUTPUT looks like a 1/4-inch (6.35 mm) jack and USB is a square USB-B (rear photo).
@@ -54,7 +54,7 @@ and arrows included.
 
 ### Stylophone pink
 
-- [ ] **2.12** Model name on the back (S-1? Retro Pocket?) and the jacks. Is there an input (AUX, LINE IN)? Answer: "Audio Out" (3.5 mm) on one end, and next to it a port under a rubber flap. What is under the flap?
+- [x] **2.12** Model name on the back (S-1? Retro Pocket?) and the jacks. Is there an input (AUX, LINE IN)? Answer: "Audio Out" (3.5 mm) on one end, the only jack. The rubber piece next to it is the grommet that holds the stylus cable (you, 2026-11-30). No input.
 - [x] **2.13** Names of the switches and knobs (octave, vibrato, tuning, volume…). Answer: Octave switch 1, 2, 3 on one side, volume wheel on the other, POWER and VIBRATO on top. Tuning is probably the screwdriver hole in the round recess on the bottom (side and bottom photos).
 
 ### Stylophone BEAT
@@ -115,7 +115,7 @@ cables in the front and back photos. Save them in `synth-desk/photos/` with thes
 | monotron | [ ] `monotron-front.jpg` | [ ] `monotron-back.jpg` | [ ] `monotron-jacks.jpg` |
 | Stylophone pink | [ ] `pink-front.jpg` | [ ] `pink-back.jpg` | [ ] `pink-jacks.jpg` |
 | Stylophone BEAT | [ ] `beat-front.jpg` | [ ] `beat-back.jpg` | [ ] `beat-jacks.jpg` |
-| The whole desk | [ ] `desk.jpg` (the way you set it up) | | |
+| The whole desk | not needed (you, 2026-11-30) | | |
 
 With the photos in the folder, I read the silkscreen and check the answers to sections 2 and 4.
 
@@ -124,8 +124,9 @@ plus a nanoKEY2 and a Hercules DJControl Starlight (saved in `photos/` as `*-fro
 They fixed the FM-1's colour (lilac, not white), showed that the monotron is a DELAY and that the TD-3 has MIDI OUT/THRU
 and no SYNC OUT, and confirmed the volca's MIDI and sync jacks. **Then, the same day:** the sides with the jacks of the FM-1,
 the BEAT, the monotron and the Stylophone pink (with its bottom), and the TD-3's rear. All photos are cropped to the
-device (no hands or feet); the uncropped ones are in `photos/originals/`. **Still needed:** the TD-3's bottom label,
-what is under the Stylophone pink's rubber flap, and a photo of the whole desk. The nanoKEY2 photo shows your feet: it stays
+device (no hands or feet); the uncropped ones are in `photos/originals/`. The TD-3's bottom label came on
+2026-11-30. The rubber flap on the Stylophone pink is the stylus cable grommet, and the whole-desk photo is not needed (both
+your answers, 2026-11-30). **Photos are done.** The nanoKEY2 photo shows your feet: it stays
 out of the site.
 
 ## 6. Decisions still open
@@ -134,7 +135,7 @@ D1 (name: SYNTH DESK), D2 (English), D3 and D4 (A, B and C together) are settled
 
 | Code | What | Proposal | Your answer |
 | --- | --- | --- | --- |
-| D5 | Photos on the site | Only yours. They are the reference for the drawings; on the site, only the whole-desk photo | |
+| D5 | Photos on the site | **Decided 2026-11-30:** none. Your photos are only the reference for the drawings and stay out of the repository | done |
 | D6 | Repository | `saulofilho/synth-desk`, public, Pages via GitHub Actions. You create it and push | |
 | D7 | Web MIDI bench | Read and route only: clock, notes, channels. No SysEx, no firmware install | |
 | D8 | Stack | HTML, CSS and JS with no framework and no build; Three.js r128 only in the 3D view | |

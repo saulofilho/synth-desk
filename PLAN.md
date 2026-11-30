@@ -93,7 +93,7 @@ Soft light (a window, no direct sun), plain dark or light background, no cables 
 | D2 | Language | **Decided 2026-11-28:** English, the whole project |
 | D3 | Art direction | **Decided 2026-11-28:** A, B and C together, as three views of the same desk (see above) |
 | D4 | 3D | **Decided 2026-11-28:** in the plan (phase 4), loaded only on tap |
-| D5 | Photos on the site | Only yours. Proposal: use them as reference for the drawings and show only the whole-desk photo |
+| D5 | Photos on the site | **Decided 2026-11-30:** no photos on the site. Your photos are the reference for the drawings and stay local (`photos/` is gitignored) |
 | D6 | Repository | `saulofilho/synth-desk`, public, Pages via GitHub Actions. You create it and push |
 | D7 | Web MIDI bench | Read and route only (clock, notes, channels). No SysEx, no firmware install from the page |
 | D8 | Stack | HTML, CSS and JS with no framework and no build; ES modules; Three.js r128 from cdnjs, loaded only in the 3D view |

@@ -140,8 +140,8 @@
     }
   ],
   "variants": {
-    "note": "The photo shows no SYNC OUT; this unit has MIDI OUT/THRU on the rear. The exact model name is on the bottom label.",
-    "check": "PHASE-0 2.4"
+    "note": "Other TD-3 models (TD-3-MO, TD-3-AM) add jacks this unit does not have. This one has MIDI OUT/THRU and no SYNC OUT.",
+    "source": "thomann-td3mo"
   },
   "controls": [
     {
@@ -251,5 +251,10 @@
     "status": "confirmed",
     "source": "photo-td3-front",
     "note": "Printed on the pitch-mode keys. TRIG is the SYNC IN jack; 1PPS is read as one pulse per step."
+  },
+  "model": {
+    "text": "TD-3 (model printed on the bottom label; the yellow body is a colour edition)",
+    "status": "confirmed",
+    "source": "photo-td3-bottom"
   }
 }

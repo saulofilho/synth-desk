@@ -69,6 +69,7 @@ test('every confirmed fact points to a known source, every unconfirmed one to a 
     if (d.power) facts.push([`${d.id} power`, d.power, d.kind]);
     for (const w of d.wireless || []) facts.push([`${d.id} wireless`, w, d.kind]);
     if (d.clock) facts.push([`${d.id} clock`, d.clock, d.kind]);
+    if (d.model) facts.push([`${d.id} model`, d.model, d.kind]);
   }
   for (const [where, f, kind] of facts) {
     if (f.status === 'confirmed') assert.ok(sources[f.source], `${where} source "${f.source}" is not in sources.json`);

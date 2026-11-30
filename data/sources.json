@@ -98,5 +98,12 @@
   "photo-pink-bottom": {
     "title": "User photo: Stylophone pink bottom",
     "file": "photos/pink-bottom.jpg"
+  },
+  "photo-td3-bottom": {
+    "title": "User photo: TD-3 bottom label",
+    "file": "photos/td3-bottom.jpg"
+  },
+  "user-2026-11-30": {
+    "title": "The owner, in chat: the rubber piece on the Stylophone pink is the stylus cable grommet"
   }
 }

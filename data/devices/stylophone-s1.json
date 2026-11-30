@@ -26,7 +26,7 @@
       "side": "t",
       "x": 190,
       "y": 0,
-      "note": "3.5 mm jack labelled Audio Out on one end. Next to it is a port under a rubber flap.",
+      "note": "3.5 mm jack labelled Audio Out on one end, the only jack. The rubber piece next to it is the stylus cable grommet.",
       "status": "confirmed",
       "source": "photo-pink-end"
     }
@@ -76,11 +76,11 @@
       "check": "PHASE-0 2.13"
     },
     {
-      "id": "flap",
-      "label": "Covered port",
-      "does": "A port under a rubber flap next to Audio Out; what it is (charging, USB, input) is not known.",
-      "status": "unconfirmed",
-      "check": "PHASE-0 2.12"
+      "id": "grommet",
+      "label": "Stylus grommet",
+      "does": "Rubber grommet next to Audio Out that protects the stylus cable and holds it to the case. Not a port.",
+      "status": "confirmed",
+      "source": "user-2026-11-30"
     }
   ],
   "lessons": [
