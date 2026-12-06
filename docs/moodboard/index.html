@@ -9,7 +9,7 @@
 <link rel="icon" href="../../assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
 <link rel="canonical" href="https://saulofilho.github.io/synth-desk/docs/moodboard/">
-<meta name="theme-color" content="#0E1419">
+<meta name="theme-color" content="#3A2DB8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SYNTH DESK">
 <meta property="og:title" content="SYNTH DESK — mood board">
@@ -18,81 +18,55 @@
 <meta property="og:image" content="https://saulofilho.github.io/synth-desk/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SYNTH DESK: six synths drawn as blocks, patched with orange, blue and green cables">
+<meta property="og:image:alt" content="SYNTH DESK: an embossed title on ultramarine, with six synths drawn as labels and patched with cables">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SYNTH DESK — mood board">
 <meta name="twitter:description" content="The prototype: the desk from above, the panels and 3D, with cables, a judge and simulated sound.">
 <meta name="twitter:image" content="https://saulofilho.github.io/synth-desk/assets/share.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Yellowtail&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/label.css">
 <style>
-/* Layout: mood board for a tool. The name in giant silkscreen at the top, the desk prototype right below
-   (it is the thesis), then the three views, signal colours, type and rules. */
-:root{
-  --paper:#E8ECEE; --paper2:#DCE2E6; --card:#F7F9FA; --ink:#141B22; --muted:#55626E; --edge:#1B232B; --rule:#C3CCD3;
-  --audio:#DE5524; --midi:#2B67CF; --sync:#13916A; --cv:#9A3E8E; --care:#C08A00; --no:#C5303C;
-  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0E1419; --paper2:#141C23; --card:#18212A; --ink:#E3E9ED; --muted:#95A3AF; --edge:#06090C; --rule:#2A3640;
-  --audio:#FF7843; --midi:#6F9DFF; --sync:#3BCB8D; --cv:#D77BC9; --care:#F2B536; --no:#FF5E68; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#0E1419; --paper2:#141C23; --card:#18212A; --ink:#E3E9ED; --muted:#95A3AF; --edge:#06090C; --rule:#2A3640;
-  --audio:#FF7843; --midi:#6F9DFF; --sync:#3BCB8D; --cv:#D77BC9; --care:#F2B536; --no:#FF5E68; color-scheme:dark}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-main{max-width:1200px;margin:0 auto;padding-block:36px 96px;display:grid;gap:80px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1;text-wrap:balance}
-h1{font-size:clamp(64px,13vw,170px);font-weight:900;font-stretch:62%;letter-spacing:-.01em;line-height:.8}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800;font-stretch:72%}
-h3{font-size:22px;font-weight:750;font-stretch:78%}
-p{margin:0}
-.mono{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.lead{max-width:64ch;color:var(--muted)}
+/* Layout: the mood board as catalogue spreads. A title label, the desk prototype framed like a plate (it is the
+   thesis), then the three views, the signal colours, the type and the drawing rules, each as a set of labels. */
+main{padding-block:28px 72px;display:grid;gap:72px}
 section{display:grid;gap:22px}
-.head{display:grid;gap:10px}
-a{color:var(--midi)}
-button{font:500 14px/1 var(--mono);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:11px 15px;cursor:pointer}
-button:hover{border-color:var(--ink)}
-button[aria-pressed="true"],button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-:focus-visible{outline:2px solid var(--midi);outline-offset:2px}
 
 /* top */
-header{display:grid;gap:18px}
+header.top{display:grid;gap:18px}
 .title{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.title .wire{flex:1;min-width:180px;height:clamp(60px,10vw,120px)}
+.title h1{font:900 clamp(64px,12vw,160px)/.82 var(--display);text-transform:uppercase}
+.title .wire{flex:1;min-width:180px;height:clamp(60px,10vw,120px);filter:drop-shadow(2px 2px 0 var(--edge))}
 .sub{font-size:clamp(18px,2.2vw,22px);max-width:56ch}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
-.pillars div{border-top:3px solid var(--ink);padding-top:12px;display:grid;gap:6px}
-.pillars div:nth-child(1){border-color:var(--audio)} .pillars div:nth-child(2){border-color:var(--midi)} .pillars div:nth-child(3){border-color:var(--sync)}
-.pillars p{color:var(--muted);font-size:15px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:8px}
+.pillars .label{display:grid;gap:6px}
+.pillars p{font-size:15px}
 
 /* prototype */
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.toolbar .sep{width:1px;height:28px;background:var(--rule);margin:0 4px}
-.board{background:var(--paper2);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar .sep{width:2px;height:30px;background:var(--edge);margin:0 4px}
+.board{background:var(--paper2);border:2px solid var(--edge);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  box-shadow:inset 0 0 0 6px var(--paper2),inset 0 0 0 8px var(--edge),5px 5px 0 var(--edge)}
 .board svg{display:block;width:100%;min-width:920px;height:auto;touch-action:manipulation}
-.readout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.readout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
 @media (max-width:760px){.readout{grid-template-columns:1fr}}
-.verdict,.status{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;display:grid;gap:8px;align-content:start;min-width:0}
-.verdict .v{font:800 26px/1 var(--display);font-stretch:72%}
-.verdict.ok .v{color:var(--ink)} .verdict.care .v{color:var(--care)} .verdict.no .v{color:var(--no)}
+.verdict,.status{display:grid;gap:10px;align-content:start}
+.verdict .v{justify-self:start;font:900 26px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border:3px solid currentColor;border-radius:6px;transform:rotate(-2deg)}
+.verdict:not(.ok):not(.care):not(.no) .v{border-color:transparent;padding-inline:0;transform:none}
+.verdict.ok .v{border-radius:999px;color:var(--jade)}
+.verdict.care .v{border-style:dashed;color:var(--ink)}
+.verdict.no .v{border-style:double;border-width:6px;color:var(--vermilion)}
 .verdict .msg{color:var(--muted)}
 .status ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
 .status li b{font-weight:600}
-.status .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--muted)}
+.status .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0;background:var(--muted);border:2px solid var(--edge)}
 .status .dot.on{background:var(--audio)} .status .dot.lock{background:var(--sync)}
-.hint{font-size:14px;color:var(--muted)}
 
+/* drawings */
 svg text{font-family:var(--mono)}
 .dev .body{stroke:var(--edge);stroke-width:2}
-.dev .name{font-family:var(--display);font-weight:800;font-stretch:72%;font-size:21px}
-.dev .sub{font-size:10px;opacity:.7}
+.dev .name{font-family:var(--display);font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.dev .sub{font-size:10px;opacity:.75}
 .jl{font-size:9.5px;letter-spacing:.04em}
 .jack{cursor:pointer}
 .jack .ring{fill:#0B0F13;stroke-width:3.2}
@@ -102,70 +76,72 @@ svg text{font-family:var(--mono)}
 .jack.pending .ring{stroke-width:6;animation:blink .8s steps(2) infinite}
 .jack:focus{outline:none}
 @keyframes blink{50%{stroke-opacity:.35}}
-.cable{fill:none;stroke-width:5;stroke-linecap:round;pointer-events:none}
+.cable,.isocable{fill:none;stroke-width:5;stroke-linecap:round;pointer-events:none;filter:drop-shadow(1.5px 1.5px 0 var(--edge))}
 .cable.audio{stroke:var(--audio)} .cable.midi,.cable.usb{stroke:var(--midi)} .cable.sync{stroke:var(--sync)} .cable.cv{stroke:var(--cv)}
 .cable.care{stroke-dasharray:12 7}
-.flow{fill:none;stroke-width:2.2;stroke-linecap:round;stroke:var(--card);stroke-dasharray:2 16;pointer-events:none;animation:flow var(--beat,.5s) linear infinite}
+.flow{fill:none;stroke-width:2.2;stroke-linecap:round;stroke:var(--edge);stroke-dasharray:2 16;pointer-events:none;animation:flow var(--beat,.5s) linear infinite}
 @keyframes flow{to{stroke-dashoffset:-18}}
 .chit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
 .chit:hover + .cable{stroke-width:7}
-
-/* views */
-.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
-.dir{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.dir .art{background:var(--paper2);aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;position:relative;border-bottom:1px solid var(--rule)}
-.dir .art svg,.dir .art canvas{width:100%;height:100%;display:block}
-.dir .txt{padding:18px 20px;display:grid;gap:8px;align-content:start}
-.dir .txt p{color:var(--muted);font-size:15px}
-.badge{justify-self:start;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:4px;background:var(--ink);color:var(--paper)}
-.badge.alt{background:transparent;color:var(--muted);border:1px solid var(--rule)}
-.dir dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 0;font-size:14px}
-.dir dt{font:500 11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.dir dd{margin:0}
-.fallback{font:500 13px var(--mono);color:var(--muted);padding:20px;text-align:center}
-
-/* palette */
-.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.sw{background:var(--card);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
-.sw i{display:block;height:74px}
-.sw div{padding:10px 12px;display:grid;gap:2px;font-size:13px}
-.sw b{font:750 16px/1.1 var(--display);font-stretch:78%}
-.sw span{font:400 11px var(--mono);color:var(--muted)}
-.groupname{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
-
-/* type */
-.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.type div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}
-.t-disp{font:900 64px/.9 var(--display);font-stretch:62%}
-.t-silk{font:700 15px/1.2 var(--display);font-stretch:85%;letter-spacing:.14em;text-transform:uppercase}
-.t-body{font:400 17px/1.55 var(--body)}
-.t-mono{font:500 14px/1.5 var(--mono)}
-
-/* rules */
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;list-style:none;margin:0;padding:0}
-.rules li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px;display:grid;gap:6px;align-content:start;font-size:15px}
-.rules li b{font:750 19px/1.1 var(--display);font-stretch:78%}
-.rules li span{color:var(--muted)}
-.rules li.no b{color:var(--no)}
-footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);padding-top:18px;display:grid;gap:6px}
 #tri{width:100%;aspect-ratio:1200/760;max-width:100%;position:relative}
 #tri canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #tri canvas:active{cursor:grabbing}
 #tri .fallback{position:absolute;inset:0;display:grid;place-items:center;margin:0}
-.views{padding-bottom:4px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;list-style:none;margin:0;padding:0}
-.steps li{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px;display:grid;gap:10px;align-content:start}
-.steps .n{font:900 44px/.8 var(--display);font-stretch:62%;color:var(--muted)}
-.steps p{color:var(--muted);font-size:15px}
+.fallback{font:500 13px var(--mono);color:var(--muted);padding:20px;text-align:center}
+
+/* the three views */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.steps li{display:grid;gap:10px;align-content:start}
+.steps .n{font:900 52px/.8 var(--display);color:var(--vermilion)}
+.steps .label.ultra .n{color:var(--chrome)}
+.steps p{font-size:15px}
 .steps button{justify-self:start}
+
+/* colour */
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sw{padding:0;overflow:hidden}
+.sw i{display:block;height:74px;border-bottom:2px solid var(--edge)}
+.sw div{padding:10px 12px;display:grid;gap:2px;font-size:13px}
+.sw b{font:800 18px/1.1 var(--display);text-transform:uppercase}
+.sw span{font:400 11px var(--mono);color:var(--muted)}
+.groupname{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.stamps{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.stamp{font:900 22px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border:3px solid currentColor;border-radius:6px;transform:rotate(-2deg)}
+.stamp.ok{border-radius:999px;color:var(--jade)} .stamp.care{border-style:dashed} .stamp.no{border-style:double;border-width:6px;color:var(--vermilion)}
+
+/* type */
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.type .label{display:grid;gap:10px;align-content:start}
+.t-disp{font:900 72px/.85 var(--display);text-transform:uppercase}
+.t-script{font:400 44px/1 var(--script);color:var(--vermilion)}
+.t-body{font:400 17px/1.55 var(--body)}
+.t-mono{font:500 14px/1.5 var(--mono)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.rules li{display:grid;gap:6px;align-content:start;font-size:15px}
+.rules li b{font:800 22px/1.05 var(--display);text-transform:uppercase}
+.rules li span{opacity:.85}
 @media (prefers-reduced-motion:reduce){.flow,.jack.pending .ring{animation:none}}
 </style>
 </head>
 <body>
-<main>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../assets/icon.svg" alt="">SYNTH DESK</a>
+    <nav aria-label="Pages">
+      <a href="../../">Cover</a>
+      <a href="./" aria-current="page">The desk</a>
+      <a href="../../tools/midi-monitor/">MIDI monitor</a>
+      <a href="../../research/guide-v0.html">Guide v0</a>
+      <a href="https://github.com/saulofilho/synth-desk">Code</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
 
-<header>
-  <span class="mono">Mood board · 2026-11-28 · synth-desk</span>
+<header class="top">
+  <span class="script" style="font-size:clamp(28px,3.4vw,40px)">the mood board</span>
   <div class="title">
     <h1>SYNTH DESK</h1>
     <svg class="wire" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
@@ -176,15 +152,15 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);paddin
   </div>
   <p class="sub">A tool for setting up your synth desk: each device drawn with its jacks, cables you patch with a finger, a judge that tells you whether the connection works, and the sound of whatever reaches the headphones.</p>
   <div class="pillars">
-    <div><h3>Learn</h3><p>Each device teaches one part of synthesis. The knob lights up on the panel and you hear what it does.</p></div>
-    <div><h3>Patch</h3><p>Connect, get it wrong, read why. The recipes build the patches that work.</p></div>
-    <div><h3>Test firmware</h3><p>With the FM-1 on USB, the page measures the firmware's MIDI clock and passes its notes to the others.</p></div>
+    <div class="label vermilion"><h3>Learn</h3><p>Each device teaches one part of synthesis. The knob lights up on the panel and you hear what it does.</p></div>
+    <div class="label chrome"><h3>Patch</h3><p>Connect, get it wrong, read why. The recipes build the patches that work.</p></div>
+    <div class="label jade"><h3>Test firmware</h3><p>With the FM-1 on USB, the page measures the firmware's MIDI clock and passes its notes to the others.</p></div>
   </div>
 </header>
 
 <section aria-labelledby="proto">
   <div class="head">
-    <span class="mono">Prototype · the three views together</span>
+    <span class="script">the three views together</span>
     <h2 id="proto">The desk: from above, from the front, in 3D</h2>
     <p class="lead">The desk opens from above (B). Tap a device to go to its panel (A), where cables are patched: tap a jack, then another, and the judge answers below. Tap a cable to remove it. The 3D view (C) shows the same cables and turns with a finger. With <b>Listen</b> on, you only hear what reaches the headphones; the FM-1, the TD-3 and the volca each run at their own tempo until you connect a clock between them.</p>
   </div>
@@ -209,45 +185,48 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);paddin
     <div id="tri" hidden><canvas id="tric" aria-label="The desk in 3D. Drag to turn, tap a device to open its panel."></canvas><p class="fallback" id="trimsg" hidden></p></div>
   </div>
   <div class="readout">
-    <div class="verdict" id="verdict" aria-live="polite"><span class="mono">The judge</span><span class="v">Pick a jack</span><span class="msg">The rings are coloured by signal: orange is sound, blue is MIDI and USB, green is sync, violet is CV and gate.</span></div>
-    <div class="status"><span class="mono">On the desk now</span><ul id="status"></ul></div>
+    <div class="label verdict" id="verdict" aria-live="polite"><span class="mono">The judge</span><span class="v">Pick a jack</span><span class="msg">The rings are coloured by signal: vermilion is sound, chrome yellow is MIDI and USB, green is sync, pink is CV and gate.</span></div>
+    <div class="label status"><span class="mono">On the desk now</span><ul id="status"></ul></div>
   </div>
   <p class="hint">A study simulation: the sounds are approximations made in the browser, not recordings of the devices. The jacks follow the sources in the v0 guide; the ones marked "to check" in the plan still depend on your photos.</p>
 </section>
 
 <section aria-labelledby="dir">
   <div class="head">
-    <span class="mono">Art direction · decided 2026-11-28</span>
+    <span class="script">decided 2026-11-28</span>
     <h2 id="dir">Three views, one desk</h2>
     <p class="lead">A, B and C together. All three read the same data and the same cables, and there is only one panel drawing: in the isometric view it sits on the top face of the block, in 3D it becomes the lid.</p>
   </div>
   <ol class="steps">
-    <li><span class="n">1</span><h3>B · From above</h3><p>The opener. Your whole desk in isometric view, the blocks with the panel on the lid and the cables falling between them. For looking and picking a device.</p><button type="button" data-view="B" id="s-b">Open view B</button></li>
-    <li><span class="n">2</span><h3>A · Panels</h3><p>Tap a device and the view zooms to its panel. This is where you read each jack, patch cables and, later, take the lessons.</p><button type="button" data-view="A" id="s-a">Open view A</button></li>
-    <li><span class="n">3</span><h3>C · 3D</h3><p>The same desk in Three.js, to turn with a finger. It loads only when you tap the button, so phones stay light. Tapping a device goes back to its panel.</p><button type="button" data-view="C" id="s-c">Open view C</button></li>
+    <li class="label ultra"><span class="n">1</span><h3>B · From above</h3><p>The opener. Your whole desk in isometric view, the blocks with the panel on the lid and the cables falling between them. For looking and picking a device.</p><button type="button" data-view="B" id="s-b">Open view B</button></li>
+    <li class="label"><span class="n">2</span><h3>A · Panels</h3><p>Tap a device and the view zooms to its panel. This is where you read each jack, patch cables and, later, take the lessons.</p><button type="button" data-view="A" id="s-a">Open view A</button></li>
+    <li class="label"><span class="n">3</span><h3>C · 3D</h3><p>The same desk in Three.js, to turn with a finger. It loads only when you tap the button, so phones stay light. Tapping a device goes back to its panel.</p><button type="button" data-view="C" id="s-c">Open view C</button></li>
   </ol>
   <p class="hint">The patch sheet in the <a href="../../research/guide-v0.html">v0 guide</a> stays as the version for reading and printing.</p>
 </section>
 
 <section aria-labelledby="colours">
   <div class="head">
-    <span class="mono">Colour</span>
+    <span class="script">printed in four inks</span>
     <h2 id="colours">Colours are signals</h2>
-    <p class="lead">Four colours say what kind of signal is in the cable, two give the verdict, and nothing else on the page uses those six. Everything else is neutral, and the devices keep the body colour they really have.</p>
+    <p class="lead">The catalogue prints on cream, or on ultramarine at night. Four inks say what kind of signal is in a cable and nothing else uses them for that. Verdicts are stamps, told apart by their shape and their word. The devices keep the body colour they really have.</p>
   </div>
   <div class="groupname">Signals</div>
   <div class="sws">
-    <div class="sw"><i style="background:var(--audio)"></i><div><b>Audio</b><span>sound, headphones, filter in</span></div></div>
-    <div class="sw"><i style="background:var(--midi)"></i><div><b>MIDI and USB</b><span>notes, digital clock</span></div></div>
-    <div class="sw"><i style="background:var(--sync)"></i><div><b>Sync</b><span>analog pulse</span></div></div>
-    <div class="sw"><i style="background:var(--cv)"></i><div><b>CV and gate</b><span>1 V/oct, +12 V</span></div></div>
+    <div class="label sw"><i style="background:var(--audio)"></i><div><b>Audio</b><span>sound, headphones, filter in</span></div></div>
+    <div class="label sw"><i style="background:var(--midi)"></i><div><b>MIDI and USB</b><span>notes, digital clock</span></div></div>
+    <div class="label sw"><i style="background:var(--sync)"></i><div><b>Sync</b><span>analog pulse</span></div></div>
+    <div class="label sw"><i style="background:var(--cv)"></i><div><b>CV and gate</b><span>1 V/oct, +12 V</span></div></div>
   </div>
-  <div class="groupname">Verdict</div>
+  <div class="groupname">Verdicts, as stamps</div>
+  <div class="stamps" aria-label="The three verdict stamps">
+    <span class="stamp ok">✓ Works</span><span class="stamp care">! Works, with care</span><span class="stamp no">✕ Does not work</span>
+  </div>
+  <div class="groupname">Grounds</div>
   <div class="sws">
-    <div class="sw"><i style="background:var(--care)"></i><div><b>Care</b><span>works, on a condition</span></div></div>
-    <div class="sw"><i style="background:var(--no)"></i><div><b>Does not work</b><span>always with the reason</span></div></div>
-    <div class="sw"><i style="background:var(--paper2)"></i><div><b>Desk</b><span>cool neutral ground</span></div></div>
-    <div class="sw"><i style="background:var(--ink)"></i><div><b>Ink</b><span>text, outlines</span></div></div>
+    <div class="label sw"><i style="background:var(--paper)"></i><div><b>Paper</b><span>cream by day, ultramarine at night</span></div></div>
+    <div class="label sw"><i style="background:var(--ultra)"></i><div><b>Ultramarine</b><span>masthead, cover, plates</span></div></div>
+    <div class="label sw"><i style="background:var(--ink)"></i><div><b>Ink</b><span>text, frames, the print offset</span></div></div>
   </div>
   <div class="groupname">Bodies (from your photos, 2026-11-29)</div>
   <div class="sws" id="bodies"></div>
@@ -255,35 +234,35 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);paddin
 
 <section aria-labelledby="type">
   <div class="head">
-    <span class="mono">Type</span>
+    <span class="script">set in four faces</span>
     <h2 id="type">Silkscreen, text and values</h2>
   </div>
   <div class="type">
-    <div><span class="mono">Archivo, narrow · names</span><span class="t-disp">volca fm2</span><span class="t-silk">Cutoff · Res · Env Mod · Decay</span></div>
-    <div><span class="mono">IBM Plex Sans · text</span><p class="t-body">The FM-1's sound takes the place of the TD-3's oscillator, and the TD-3's envelope chops it to the pattern's rhythm.</p></div>
-    <div><span class="mono">IBM Plex Mono · jacks and values</span><p class="t-mono">SYNC OUT 5 V → SYNC IN 20 V max<br>MIDI TRS type A · USB-C · 3.5 mm</p></div>
+    <div class="label"><span class="mono">Big Shoulders Display · names and labels</span><span class="t-disp">volca fm2</span></div>
+    <div class="label"><span class="mono">Yellowtail · one word, never a sentence</span><span class="t-script">the house</span></div>
+    <div class="label"><span class="mono">IBM Plex Sans · text</span><p class="t-body">The FM-1's sound takes the place of the TD-3's oscillator, and the TD-3's envelope chops it to the pattern's rhythm.</p></div>
+    <div class="label"><span class="mono">IBM Plex Mono · jacks and values</span><p class="t-mono">SYNC OUT 5 V → SYNC IN 20 V max<br>MIDI TRS type A · USB-C · 3.5 mm</p></div>
   </div>
 </section>
 
 <section aria-labelledby="rules">
   <div class="head">
-    <span class="mono">Drawing rules</span>
+    <span class="script">the house</span>
     <h2 id="rules">What holds on every screen</h2>
   </div>
   <ul class="rules">
-    <li><b>The jack is the hero</b><span>A thick ring in the signal colour, its name in mono beside it, a 44 px touch area. Knobs and decoration come after.</span></li>
-    <li><b>Cables with weight</b><span>A curve that sags between the two jacks, like a real cable. Dashed when the verdict is care.</span></li>
-    <li><b>The drawing comes from the data</b><span>Body, knobs and jacks come from the device's JSON. New device, new drawing, nothing drawn by hand.</span></li>
-    <li><b>Motion only with meaning</b><span>Dots travel along the sync cable in time with the beat. Nothing moves just to decorate.</span></li>
-    <li class="no"><b>No logos, no maker photos</b><span>Names set in the project's typeface. Photos, when there are any, are yours.</span></li>
-    <li class="no"><b>No texture on the panel</b><span>Grain, gloss and reflections get in the way of reading the silkscreen. They are for cover art, if any.</span></li>
+    <li class="label"><b>The jack is the hero</b><span>A thick ring in the signal colour, its name in mono beside it, a 44 px touch area. Knobs and decoration come after.</span></li>
+    <li class="label"><b>Cables with weight</b><span>A curve that sags between the two jacks, printed with a small ink offset like a two-colour print. Dashed when the verdict is care.</span></li>
+    <li class="label"><b>The drawing comes from the data</b><span>Body, knobs and jacks come from the device's JSON. New device, new drawing, nothing drawn by hand.</span></li>
+    <li class="label"><b>Motion only with meaning</b><span>Dots travel along the sync cable in time with the beat. Nothing moves just to decorate.</span></li>
+    <li class="label ultra"><b>Every page is a label</b><span>An ink frame with a double rule, a print offset, a stripe band. One script word over condensed caps. One foil title, only on the cover.</span></li>
+    <li class="label vermilion"><b>No logos, no maker photos</b><span>Names set in the project's typeface. Photos, when there are any, are yours.</span></li>
+    <li class="label chrome"><b>No texture on the panel</b><span>Grain, gloss and reflections get in the way of reading the silkscreen. They are for cover art, if any.</span></li>
   </ul>
 </section>
 
-<footer>
-  <span>SYNTH DESK, phase 0 mood board. Plan in <code>PLAN.md</code>. No connection with M-VAVE, Behringer, Korg or Dubreq; product names appear only to say which device is which.</span>
-</footer>
 </main>
+<footer class="site-foot"><div class="wrap"><span>SYNTH DESK, phase 0 mood board. Plan in <code>PLAN.md</code>. No connection with M-VAVE, Behringer, Korg or Dubreq; product names appear only to say which device is which.</span></div></footer>
 
 
 <script>
@@ -684,7 +663,7 @@ function drawIso(){
   cables.forEach(function(c){
     var a=isoP(c.a.dev.x+c.a.x,c.a.dev.y+c.a.y,HZ[c.a.dev.id]),b=isoP(c.b.dev.x+c.b.x,c.b.dev.y+c.b.y,HZ[c.b.dev.id]);
     var mx=(a[0]+b[0])/2,my=Math.max(a[1],b[1])+30+Math.hypot(b[0]-a[0],b[1]-a[1])*.12;
-    var at={d:'M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1],fill:'none',stroke:sigVar(c.kind),'stroke-width':4.5,'stroke-linecap':'round','pointer-events':'none'};
+    var at={'class':'isocable',d:'M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1],fill:'none',stroke:sigVar(c.kind),'stroke-width':4.5,'stroke-linecap':'round','pointer-events':'none'};
     if(c.v==='care')at['stroke-dasharray']='10 6';
     el('path',at,s);
   });
@@ -734,7 +713,7 @@ function init3D(){
   sc.onerror=function(){triSay('The 3D needs Three.js from the internet. Offline, use views A and B.')};
   document.head.appendChild(sc);
 }
-var KC={audio:'#DE5524',midi:'#2B67CF',usb:'#2B67CF',sync:'#13916A',cv:'#9A3E8E'};
+var KC={audio:'#E5432A',midi:'#E8A800',usb:'#E8A800',sync:'#1E8A5F',cv:'#D9518B'};
 /* view A's panel becomes an image for the block's lid (system fonts inside the image) */
 function panelTexture(d,cb){
   var s=document.createElementNS(NS,'svg');
@@ -800,7 +779,7 @@ function build3D(){
 }
 
 /* ---------- bodies in the palette ---------- */
-(function(){var b=document.getElementById('bodies');['fm1','td3','volca','mono','pink','beat'].forEach(function(id){var d=D[id];b.insertAdjacentHTML('beforeend','<div class="sw"><i style="background:'+d.body+'"></i><div><b>'+d.name+'</b><span>'+d.body+'</span></div></div>')})})();
+(function(){var b=document.getElementById('bodies');['fm1','td3','volca','mono','pink','beat'].forEach(function(id){var d=D[id];b.insertAdjacentHTML('beforeend','<div class="label sw"><i style="background:'+d.body+'"></i><div><b>'+d.name+'</b><span>'+d.body+'</span></div></div>')})})();
 
 var VIEW_INIT=true;applyRecipe('pc');setView('B',true);
 })();

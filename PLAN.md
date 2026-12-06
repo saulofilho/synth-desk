@@ -58,16 +58,26 @@ views with nothing but its JSON.
 **Phone rule:** the 3D only loads when you tap the "3D" button (Three.js, about 600 KB). Without a network or WebGL,
 the button says why and the other two views keep working.
 
+**Look, decided 2026-12-05: the label catalogue.** After the kretek label book by Grafis Nusantara and Satu
+Collective (the user's reference): flat printed colour, ink frames with a double rule and a print offset, seals and
+stamps, diagonal stripe bands, condensed caps under one script word, and a single embossed foil title on the cover.
+It is a visual language only: no label, illustration or logo from the book is copied. The shared stylesheet is
+`assets/label.css`; every page has the same masthead and navigation.
+
 Rules for every view:
 
-- **Colours are signals**, always the same: orange = audio, blue = MIDI and USB, green = sync, violet = CV and gate.
-  Amber = care, red = doesn't work. Nothing else on the page uses these colours.
-- **Devices keep their real body colour** (the pink is pink, the volca is dark), but **no logos**: the name is written
-  in the project's typeface. The drawings are ours, made from your photos.
-- **No manufacturer photos.** Product photos belong to someone. Any photo on the site is yours, of your devices.
-- Type: narrow **Archivo** for names and silkscreen, **IBM Plex Sans** for text, **IBM Plex Mono** for jacks and values
-  (V, mm, PPQN).
-- Light and dark both designed, as in the other projects.
+- **Paper and inks.** Cream paper by day, ultramarine at night; ink navy for text, frames and the print offset.
+  Labels come in ultramarine, vermilion, chrome yellow and green.
+- **Colours are signals**, always the same: vermilion = audio, chrome yellow = MIDI and USB, green = sync, pink = CV
+  and gate. Cables carry a small ink offset so the yellow reads on cream.
+- **Verdicts are stamps**, told apart by shape and word: a round stamp for works, a dashed one for care, a double
+  rule for doesn't work.
+- **Devices keep their real body colour** (the FM-1 is lilac, the TD-3 yellow), but **no logos**: the name is set in
+  the project's typeface. The drawings are ours, made from your photos.
+- **No manufacturer photos.** Product photos belong to someone. Your own photos stay local (D5).
+- Type: **Big Shoulders Display** for names, labels and headings; **Yellowtail** for one script word, never a
+  sentence; **IBM Plex Sans** for text; **IBM Plex Mono** for jacks and values (V, mm, PPQN).
+- Light and dark both designed.
 
 The **Alpenglow Neon** style (from the mountain poster) could go on cover art for the README or the opener, if you
 want it. It is not proposed for the tool: the grain gets in the way of reading jacks.

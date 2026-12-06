@@ -45,6 +45,13 @@ npm test
 The tests use Node's built-in runner, with no dependencies. They also check that every published page has its icon
 and its share preview.
 
+## Look
+
+The site looks like an old label catalogue: cream paper (ultramarine at night), ink frames with a double rule,
+stamps and stripes, condensed caps with one script word. The shared stylesheet is `assets/label.css`. The look follows
+a reference the project owner picked, the kretek label book by Grafis Nusantara and Satu Collective, without copying
+any of its artwork.
+
 ## Icon and share image
 
 `assets/icon.svg` is the icon and `tools/share-card.html` is the share image's source. Both are rendered to PNG by:
