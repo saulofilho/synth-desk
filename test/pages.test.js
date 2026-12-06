@@ -26,7 +26,7 @@ test('the share image and icons exist at the right sizes', () => {
   }
 });
 
-for (const page of PAGES.filter((p) => !p.startsWith('research/'))) {
+for (const page of PAGES) {
   test(`${page} uses the shared look and the masthead`, () => {
     const html = readFileSync(join(root, page), 'utf8');
     const css = html.match(/<link rel="stylesheet" href="([^"]*label\.css)">/);
