@@ -1,0 +1,93 @@
+{
+  "id": "boss-ds-2",
+  "name": "DS-2 Turbo Distortion",
+  "maker": "BOSS",
+  "kind": "pedal",
+  "family": "drive",
+  "teaches": "Distortion with two modes; mode II pushes the mids forward.",
+  "body": "#F08A1C",
+  "ink": "#1A0E02",
+  "size": {
+    "w": 88,
+    "h": 155,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 70,
+      "note": "Guitar-level input, 1/4-inch.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "out",
+      "label": "OUTPUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 70,
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "remote",
+      "label": "REMOTE",
+      "signal": "exp",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 40,
+      "note": "A footswitch here changes between modes I and II.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Dark to bright.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "dist",
+      "label": "DIST",
+      "does": "How much distortion.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "turbo",
+      "label": "Mode I / II",
+      "does": "II is the turbo, with more mids.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "lessons": [
+    "TD-3 through it in mode I, then II: the acid line gets more aggressive in the mids."
+  ]
+}

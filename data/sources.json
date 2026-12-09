@@ -105,5 +105,28 @@
   },
   "user-2026-11-30": {
     "title": "The owner, in chat: the rubber piece on the Stylophone pink is the stylus cable grommet"
+  },
+  "photo-pedal-chorus": {
+    "title": "User photos: Fender Chorus",
+    "file": "photos/pedal-chorus-*.jpg"
+  },
+  "photo-pedal-bigmuff": {
+    "title": "User photos: EHX Big Muff Pi",
+    "file": "photos/pedal-bigmuff-*.jpg"
+  },
+  "photo-pedal-greenmuff": {
+    "title": "User photos: EHX Green Russian Big Muff Pi",
+    "file": "photos/pedal-greenmuff-*.jpg"
+  },
+  "photo-pedal-mxr": {
+    "title": "User photos: MXR Hybrid Fuzz",
+    "file": "photos/pedal-mxr-*.jpg"
+  },
+  "photo-pedal-boss": {
+    "title": "User photos: BOSS pedalboard: PH-3, DS-2, SD-1, MT-2, RV-6",
+    "file": "photos/pedal-boss-board.jpg"
+  },
+  "user-2026-12-09": {
+    "title": "The owner, in chat: all the pedals run on 9 V"
   }
 }

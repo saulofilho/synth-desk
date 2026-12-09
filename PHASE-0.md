@@ -146,6 +146,17 @@ D1 (name: SYNTH DESK), D2 (English), D3 and D4 (A, B and C together) are settled
 - [ ] **7.2** The **Hercules DJControl Starlight**: does it have audio outputs (speakers, headphones) on its edges, and
       should it be on the desk? Answer:
 
+## 8. Pedals (added 2026-12-09)
+
+Nine guitar pedals came in with photos: Fender Chorus, Electro-Harmonix Big Muff π and Green Russian Big Muff π, MXR
+Hybrid Fuzz, and BOSS PH-3, DS-2, SD-1, MT-2 and RV-6. They are in `data/devices/` as kind "pedal".
+
+- [ ] **8.1** How do you power them: a 9 V supply with a daisy chain, isolated outputs, or batteries? How many outputs? Answer:
+- [x] **8.2** The silver Big Muff and the BOSS pedals: is "9V" printed next to their DC jack? Answer: All nine run on 9 V (you, 2026-12-09).
+- [x] **8.3** The MXR Hybrid Fuzz: is the output jack on the side opposite the input? Answer: Yes: the other side has a jack too (photo, 2026-12-09).
+- [ ] **8.4** Do you have 3.5 mm to 6.35 mm (1/4-inch) cables or adapters? The synths are 3.5 mm, the pedals 6.35 mm. Answer:
+- [ ] **8.5** Should the pedals be on the desk in the tool, and in which order do you chain them? Answer:
+
 ## When phase 0 is done
 
 When sections 2 to 4 have answers (even "don't know"), the section 5 photos are in the folder and section 6 is

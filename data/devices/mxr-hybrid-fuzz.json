@@ -1,0 +1,75 @@
+{
+  "id": "mxr-hybrid-fuzz",
+  "name": "Hybrid Fuzz",
+  "maker": "MXR",
+  "kind": "pedal",
+  "family": "fuzz",
+  "teaches": "Fuzz with two knobs: how much and how loud.",
+  "body": "#1E1F22",
+  "ink": "#E8E2CC",
+  "size": {
+    "w": 73,
+    "h": 133,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 73,
+      "y": 85,
+      "status": "confirmed",
+      "source": "photo-pedal-mxr"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 85,
+      "note": "On the side opposite the input (photo of the other side, 2026-12-09).",
+      "status": "confirmed",
+      "source": "photo-pedal-mxr"
+    }
+  ],
+  "controls": [
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "photo-pedal-mxr"
+    },
+    {
+      "id": "fuzz",
+      "label": "FUZZ",
+      "does": "How much fuzz.",
+      "status": "confirmed",
+      "source": "photo-pedal-mxr"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "photo-pedal-mxr"
+    }
+  ],
+  "lessons": [
+    "Put the volca fm2 through it: FM bells turn into noise with a pitch inside.",
+    "Turn FUZZ from zero up slowly and listen for the point where notes start to break up."
+  ],
+  "note": "Black enclosure with an illustrated top: eagles, arches and mushrooms in red and teal."
+}

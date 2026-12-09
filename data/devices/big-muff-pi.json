@@ -1,0 +1,83 @@
+{
+  "id": "big-muff-pi",
+  "name": "Big Muff π",
+  "maker": "Electro-Harmonix",
+  "kind": "pedal",
+  "family": "fuzz",
+  "teaches": "Fuzz: the signal is clipped hard by transistors, then a tone stack scoops the mids. Square waves and a wall of harmonics.",
+  "body": "#C9CDD1",
+  "ink": "#C7232B",
+  "size": {
+    "w": 145,
+    "h": 175,
+    "height": 60
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "t",
+      "x": 30,
+      "y": 0,
+      "status": "confirmed",
+      "source": "photo-pedal-bigmuff"
+    },
+    {
+      "id": "out",
+      "label": "AMPLIFIER",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "t",
+      "x": 115,
+      "y": 0,
+      "note": "The output is labelled AMPLIFIER.",
+      "status": "confirmed",
+      "source": "photo-pedal-bigmuff"
+    }
+  ],
+  "controls": [
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "photo-pedal-bigmuff"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Sweeps from bassy to bright, with the mids scooped in between.",
+      "status": "confirmed",
+      "source": "photo-pedal-bigmuff"
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "does": "How much gain goes into the clipping.",
+      "status": "confirmed",
+      "source": "photo-pedal-bigmuff"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "photo-pedal-bigmuff"
+    }
+  ],
+  "lessons": [
+    "Run the TD-3 through it with SUSTAIN low, then high: the 303 bass turns into a fuzz bass.",
+    "Turn TONE slowly: the filter after the fuzz is its own small EQ.",
+    "Compare with the Green Russian: same circuit family, a different voice."
+  ],
+  "note": "The large brushed-steel USA reissue. Jacks and DC on the rear."
+}

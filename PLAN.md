@@ -7,7 +7,11 @@ bench: it measures the firmware's MIDI clock and forwards its notes to the other
 
 The six devices in 1.0 are the user's own: **M-VAVE FM-1**, **Behringer TD-3**, **Korg volca fm2**, **Korg monotron**,
 **Stylophone BEAT** and **Stylophone S-1 pink**. Each one is described in a data file, so adding a seventh device means
-writing a file, not code.
+writing a file, not code. Since 2026-12-09 the data also holds the user's nine guitar pedals (Fender Chorus, two Big
+Muffs, MXR Hybrid Fuzz, BOSS PH-3, DS-2, SD-1, MT-2, RV-6) as kind "pedal": a synth can go through them, turned down
+to guitar level. They sit on the floor row of the default desk, cabled in a suggested order (fuzz → overdrive →
+distortion → modulation → reverb), and `data/pedal-guide.json` holds the order with its reasons and eight sounds to try.
+The mood board plays them through WebAudio effects, with a footswitch per pedal and a notes panel for every device.
 
 **Mood board:** [`docs/moodboard/index.html`](docs/moodboard/index.html). Open it in a browser: the desk prototype opens
 from above, goes to a device's panel when you tap it, turns in 3D, patches cables, judges each connection and plays
@@ -151,6 +155,8 @@ data in files, tests and finished detail.
 | MIDI TRS ↔ MIDI TRS | care | Check the type (A or B). If nothing arrives, an A↔B adapter fixes it; nothing breaks |
 | MIDI DIN ↔ MIDI TRS | care | Needs the right adapter |
 | CV OUT / GATE OUT → device without CV IN | no | No device on this desk takes CV |
+| synth audio out → pedal input | works | Pedals expect guitar level: turn the synth down. A 3.5 mm to 6.35 mm cable |
+| anything → EXP, CTL or REMOTE | no | Those jacks take an expression pedal or a footswitch, and none is on the desk |
 
 Correction to v0: the published page said never to plug the TD-3's GATE OUT into a sync input. According to the
 manual the volca fm2's SYNC IN takes up to 20 V, so it does no harm; it just doesn't work as a beat clock. The rule

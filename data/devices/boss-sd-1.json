@@ -1,0 +1,73 @@
+{
+  "id": "boss-sd-1",
+  "name": "SD-1 Super OverDrive",
+  "maker": "BOSS",
+  "kind": "pedal",
+  "family": "drive",
+  "teaches": "Overdrive: softer clipping than fuzz, it keeps the note and adds bite.",
+  "body": "#F2D43A",
+  "ink": "#1A1602",
+  "size": {
+    "w": 88,
+    "h": 155,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 70,
+      "note": "Guitar-level input, 1/4-inch.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "out",
+      "label": "OUTPUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 70,
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Dark to bright.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "drive",
+      "label": "DRIVE",
+      "does": "How much overdrive.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "lessons": [
+    "Put the volca fm2's electric piano through it with DRIVE low: it starts to growl like a real amp."
+  ]
+}

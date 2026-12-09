@@ -1,7 +1,7 @@
 {
   "name": "The user's desk",
   "width": 1200,
-  "height": 760,
+  "height": 1000,
   "devices": [
     {
       "id": "fm1",
@@ -52,6 +52,51 @@
       "id": "stylophone-beat",
       "x": 630,
       "y": 590
+    },
+    {
+      "id": "mxr-hybrid-fuzz",
+      "x": 1097,
+      "y": 847
+    },
+    {
+      "id": "green-russian-big-muff",
+      "x": 997,
+      "y": 844
+    },
+    {
+      "id": "big-muff-pi",
+      "x": 836,
+      "y": 805
+    },
+    {
+      "id": "boss-sd-1",
+      "x": 732,
+      "y": 825
+    },
+    {
+      "id": "boss-ds-2",
+      "x": 628,
+      "y": 825
+    },
+    {
+      "id": "boss-mt-2",
+      "x": 524,
+      "y": 825
+    },
+    {
+      "id": "boss-ph-3",
+      "x": 420,
+      "y": 825
+    },
+    {
+      "id": "fender-chorus",
+      "x": 327,
+      "y": 838
+    },
+    {
+      "id": "boss-rv-6",
+      "x": 223,
+      "y": 825
     }
   ],
   "recipes": {
@@ -153,5 +198,55 @@
         ]
       ]
     }
+  },
+  "pedalboard": {
+    "title": "The pedal chain",
+    "text": "All nine pedals cabled in the suggested order; a pedal that is off passes the sound through.",
+    "input": "mxr-hybrid-fuzz.in",
+    "output": "boss-rv-6.outA",
+    "cables": [
+      [
+        "mxr-hybrid-fuzz.out",
+        "green-russian-big-muff.in"
+      ],
+      [
+        "green-russian-big-muff.out",
+        "big-muff-pi.in"
+      ],
+      [
+        "big-muff-pi.out",
+        "boss-sd-1.in"
+      ],
+      [
+        "boss-sd-1.out",
+        "boss-ds-2.in"
+      ],
+      [
+        "boss-ds-2.out",
+        "boss-mt-2.in"
+      ],
+      [
+        "boss-mt-2.out",
+        "boss-ph-3.in"
+      ],
+      [
+        "boss-ph-3.out",
+        "fender-chorus.in"
+      ],
+      [
+        "fender-chorus.out",
+        "boss-rv-6.inA"
+      ]
+    ],
+    "to": [
+      [
+        "boss-rv-6.outA",
+        "mixer.in4"
+      ],
+      [
+        "mixer.out",
+        "headphones.in"
+      ]
+    ]
   }
 }

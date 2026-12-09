@@ -1,16 +1,18 @@
 // Checks the device data: shape, ids, positions and sources.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { loadDevices, loadSources, loadDesk, deviceFiles } from './load.js';
 import { findJack, judge, NO } from '../js/judge.js';
 
-const SIGNALS = ['audio', 'midi', 'usb', 'sync', 'cv', 'gate'];
+const SIGNALS = ['audio', 'midi', 'usb', 'sync', 'cv', 'gate', 'exp'];
 const DIRS = ['in', 'out', 'io'];
 const SIDES = ['t', 'b', 'l', 'r', 'f']; // f: on the panel face, not an edge
 const STATUS = ['confirmed', 'unconfirmed', 'generic'];
 const OWNED = ['fm1', 'td3', 'volca-fm2', 'monotron', 'stylophone-s1', 'stylophone-beat'];
 const CONTROLLERS = ['nanokey2', 'djcontrol-starlight'];
-const KINDS = ['synth', 'controller', 'helper'];
+const KINDS = ['synth', 'controller', 'pedal', 'helper'];
+const PEDALS = ['fender-chorus', 'big-muff-pi', 'green-russian-big-muff', 'mxr-hybrid-fuzz', 'boss-ph-3', 'boss-ds-2', 'boss-sd-1', 'boss-mt-2', 'boss-rv-6'];
 
 const devices = loadDevices();
 const sources = loadSources();
@@ -24,6 +26,16 @@ test('the six owned synths are all there', () => {
   for (const id of OWNED) {
     assert.ok(devices[id], `missing ${id}`);
     assert.equal(devices[id].kind, 'synth');
+  }
+});
+
+test('the nine pedals are there, each with an input and an output', () => {
+  for (const id of PEDALS) {
+    const d = devices[id];
+    assert.equal(d?.kind, 'pedal', id);
+    assert.ok(d.jacks.some((j) => j.signal === 'audio' && j.dir === 'in'), `${id} has an audio input`);
+    assert.ok(d.jacks.some((j) => j.signal === 'audio' && j.dir === 'out'), `${id} has an audio output`);
+    assert.ok(d.power?.text, `${id} power`);
   }
 });
 
@@ -111,5 +123,33 @@ test('every recipe cable resolves and the judge lets it through', () => {
         used.add(k);
       }
     }
+  }
+});
+
+test('the pedal board: every pedal once, cabled in order, and the judge lets every cable through', () => {
+  const guide = JSON.parse(readFileSync(new URL('../data/pedal-guide.json', import.meta.url), 'utf8'));
+  const order = guide.chain.order;
+  assert.deepEqual([...order].sort(), [...PEDALS].sort(), 'the chain holds each pedal once');
+  assert.deepEqual(guide.chain.stages.flatMap((s) => s.pedals), order, 'the stages list the pedals in chain order');
+  const board = desk.pedalboard;
+  assert.equal(board.cables.length, order.length - 1);
+  for (const [k1, k2] of [...board.cables, ...board.to, ['td3.out', board.input]]) {
+    const r = judge(findJack(devices, k1), findJack(devices, k2));
+    assert.notEqual(r.verdict, NO, `${k1} → ${k2}: ${r.reason}`);
+  }
+  for (const p of PEDALS) assert.ok(desk.devices.some((d) => d.id === p), `${p} sits on the desk`);
+});
+
+test('every pedal sound names a real source, pedals from the chain and settings for real devices', () => {
+  const guide = JSON.parse(readFileSync(new URL('../data/pedal-guide.json', import.meta.url), 'utf8'));
+  const ids = new Set();
+  for (const s of guide.sounds) {
+    assert.ok(!ids.has(s.id), `${s.id} unique`); ids.add(s.id);
+    const src = findJack(devices, s.source);
+    assert.equal(src.jack.signal, 'audio', `${s.id} source is audio`);
+    assert.equal(src.jack.dir, 'out', `${s.id} source is an output`);
+    assert.ok(s.on.length > 0 && s.on.every((p) => guide.chain.order.includes(p)), `${s.id} pedals are in the chain`);
+    for (const st of s.settings) assert.ok(devices[st.device], `${s.id}: settings for ${st.device}`);
+    assert.ok(s.listen.length > 20, `${s.id} says what to listen for`);
   }
 });

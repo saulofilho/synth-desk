@@ -1,0 +1,94 @@
+{
+  "id": "boss-ph-3",
+  "name": "PH-3 Phase Shifter",
+  "maker": "BOSS",
+  "kind": "pedal",
+  "family": "modulation",
+  "teaches": "Phaser: all-pass filters swept by an LFO cut moving notches in the sound.",
+  "body": "#5DC43B",
+  "ink": "#12260C",
+  "size": {
+    "w": 88,
+    "h": 155,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 70,
+      "note": "Guitar-level input, 1/4-inch.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "out",
+      "label": "OUTPUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 70,
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "exp",
+      "label": "EXP/CTL",
+      "signal": "exp",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 40,
+      "note": "For an expression pedal or a footswitch.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "controls": [
+    {
+      "id": "rate",
+      "label": "RATE",
+      "does": "LFO speed; press and hold the pedal to set the tempo.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "does": "How far the notches sweep.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "res",
+      "label": "RES",
+      "does": "Resonance: how sharp the notches are.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "does": "Stages and the RISE, FALL and STEP modes.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "lessons": [
+    "Put the FM-1 through it with RES low, then high: the notches start to whistle.",
+    "Try STEP mode: the sweep jumps instead of gliding, like a sample-and-hold."
+  ]
+}

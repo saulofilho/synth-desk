@@ -83,7 +83,7 @@ svg text{font-family:var(--mono)}
 @keyframes flow{to{stroke-dashoffset:-18}}
 .chit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
 .chit:hover + .cable{stroke-width:7}
-#tri{width:100%;aspect-ratio:1200/760;max-width:100%;position:relative}
+#tri{width:100%;aspect-ratio:1200/1000;max-width:100%;position:relative}
 #tri canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #tri canvas:active{cursor:grabbing}
 #tri .fallback{position:absolute;inset:0;display:grid;place-items:center;margin:0}
@@ -122,6 +122,38 @@ svg text{font-family:var(--mono)}
 .rules li{display:grid;gap:6px;align-content:start;font-size:15px}
 .rules li b{font:800 22px/1.05 var(--display);text-transform:uppercase}
 .rules li span{opacity:.85}
+/* device notes */
+.about{display:grid;gap:14px}
+.about-head{display:grid;gap:6px}
+.about-head h3{font-size:30px}
+.about-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.about dl,.sound dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 0;font-size:14px}
+.about dt,.sound dt{font:800 15px/1.35 var(--display);text-transform:uppercase}
+.about dd,.sound dd{margin:0}
+.about ol{margin:6px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:14.5px}
+.about-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* the pedal chain and sounds */
+.chain{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.chain li.label{display:grid;gap:6px;align-content:start;padding:12px 14px}
+.chain .arrow{align-self:center;font:900 28px/1 var(--display);color:var(--vermilion)}
+.linkish{all:unset;cursor:pointer;font:800 17px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.linkish:focus-visible{outline:3px solid var(--chrome);outline-offset:2px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stages .label{display:grid;gap:6px;align-content:start;font-size:14.5px}
+.stages b{font:800 22px/1 var(--display);text-transform:uppercase}
+.notes{margin:0;padding-left:1.2em;display:grid;gap:6px;color:var(--muted);max-width:80ch}
+.h3big{font-size:clamp(28px,3.6vw,40px)}
+.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.sound{display:grid;gap:10px;align-content:start}
+.sound h3{font-size:28px}
+.sound .listen{font-size:14.5px}
+.sound dl{grid-template-columns:1fr;gap:2px}
+.sound dd{margin-bottom:6px}
+.sound.ultra dt{color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:700 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border:2px solid var(--edge);border-radius:4px;background:var(--paper2);color:var(--ink)}
+.sound button{justify-self:start}
+.jack.exp .ring{stroke:var(--muted)}
 @media (prefers-reduced-motion:reduce){.flow,.jack.pending .ring{animation:none}}
 </style>
 </head>
@@ -162,7 +194,7 @@ svg text{font-family:var(--mono)}
   <div class="head">
     <span class="script">the three views together</span>
     <h2 id="proto">The desk: from above, from the front, in 3D</h2>
-    <p class="lead">The desk opens from above (B). Tap a device to go to its panel (A), where cables are patched: tap a jack, then another, and the judge answers below. Tap a cable to remove it. The 3D view (C) shows the same cables and turns with a finger. With <b>Listen</b> on, you only hear what reaches the headphones; the FM-1, the TD-3 and the volca each run at their own tempo until you connect a clock between them.</p>
+    <p class="lead">The desk opens from above (B), with the pedals on the floor along the bottom. Tap a device to go to its panel (A), where cables are patched: tap a jack, then another, and the judge answers below. Tap a cable to remove it. The 3D view (C) shows the same cables and turns with a finger. With <b>Listen</b> on, you only hear what reaches the headphones; the FM-1, the TD-3 and the volca each run at their own tempo until you connect a clock between them.</p>
   </div>
   <div class="toolbar views" role="group" aria-label="View">
     <button type="button" data-view="B" id="v-b" aria-pressed="true">B · From above</button>
@@ -180,7 +212,7 @@ svg text{font-family:var(--mono)}
     <button type="button" data-recipe="none" id="r-none">Unpatch all</button>
   </div>
   <div class="board">
-    <svg id="desk" viewBox="0 0 1200 760" role="application" aria-label="Panels: a desk with ten devices. Use Tab to move between jacks and Enter to pick one." hidden></svg>
+    <svg id="desk" viewBox="0 0 1200 1000" role="application" aria-label="Panels: a desk with ten devices. Use Tab to move between jacks and Enter to pick one." hidden></svg>
     <svg id="iso" viewBox="0 0 1200 760" role="img" aria-label="The desk seen from above, in isometric view, with the patched cables"></svg>
     <div id="tri" hidden><canvas id="tric" aria-label="The desk in 3D. Drag to turn, tap a device to open its panel."></canvas><p class="fallback" id="trimsg" hidden></p></div>
   </div>
@@ -188,7 +220,21 @@ svg text{font-family:var(--mono)}
     <div class="label verdict" id="verdict" aria-live="polite"><span class="mono">The judge</span><span class="v">Pick a jack</span><span class="msg">The rings are coloured by signal: vermilion is sound, chrome yellow is MIDI and USB, green is sync, pink is CV and gate.</span></div>
     <div class="label status"><span class="mono">On the desk now</span><ul id="status"></ul></div>
   </div>
+  <div class="label about" id="about" aria-live="polite" hidden></div>
   <p class="hint">A study simulation: the sounds are approximations made in the browser, not recordings of the devices. The jacks follow the sources in the v0 guide; the ones marked "to check" in the plan still depend on your photos.</p>
+</section>
+
+<section aria-labelledby="floor">
+  <div class="head">
+    <span class="script">on the floor</span>
+    <h2 id="floor">The pedals</h2>
+    <p class="lead">Nine guitar pedals, cabled in the suggested order along the bottom of the desk. A pedal that is off passes the sound through. Pick a sound below: it plugs a synth into the chain, switches on the pedals it needs and says where to set the knobs. Tap a pedal on the desk to read what it does and to work its footswitch.</p>
+  </div>
+  <ol class="chain" id="chain" aria-label="The suggested order, from the synth to the mixer"></ol>
+  <div class="stages" id="stages"></div>
+  <ul class="notes" id="notes"></ul>
+  <div class="head"><span class="script">sounds to try</span><h3 class="h3big">Recipes with pedals</h3></div>
+  <div class="sounds" id="sounds"><p class="hint">Loading the pedal guide…</p></div>
 </section>
 
 <section aria-labelledby="dir">
@@ -284,7 +330,7 @@ var DEV=[
  {id:'phones',name:'Headphones',sub:'or speaker',x:1040,y:30,w:130,h:130,body:'#1F252C',ink:'#E8ECEF',decor:'phones',
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'l',x:0,y:84}]},
  {id:'td3',name:'TD-3',sub:'Behringer · acid bass',x:30,y:300,w:350,h:200,body:'#F5B21B',ink:'#1A1A1A',decor:'td3',
-  jacks:[{id:'usb',l:'USB',kind:'usb',dir:'io',side:'t',x:36,y:0},{id:'midiin',l:'MIDI IN',kind:'midi',dir:'in',side:'t',x:92,y:0,conn:'DIN'},{id:'sync',l:'SYNC IN',kind:'sync',dir:'in',side:'t',x:152,y:0,maxv:12},{id:'filter',l:'FILTER IN',kind:'audio',dir:'in',side:'t',x:214,y:0},{id:'gate',l:'GATE',kind:'cv',dir:'out',side:'t',x:270,y:0,v:12},{id:'cv',l:'CV',kind:'cv',dir:'out',side:'t',x:318,y:0,v:5},{id:'out',l:'OUTPUT',kind:'audio',dir:'out',side:'r',x:350,y:150}]},
+  jacks:[{id:'usb',l:'USB',kind:'usb',dir:'io',side:'t',x:36,y:0},{id:'midiin',l:'MIDI IN',kind:'midi',dir:'in',side:'t',x:92,y:0,conn:'DIN'},{id:'sync',l:'SYNC IN',kind:'sync',dir:'in',side:'t',x:152,y:0,maxv:12},{id:'filter',l:'FILTER IN',kind:'audio',dir:'in',side:'t',x:214,y:0},{id:'gate',l:'GATE',kind:'cv',dir:'out',side:'t',x:270,y:0,v:12},{id:'cv',l:'CV',kind:'cv',dir:'out',side:'t',x:318,y:0,v:5},{id:'out',l:'OUTPUT',kind:'audio',dir:'out',side:'r',x:350,y:150,conn:'6.35'}]},
  {id:'mix',name:'Mixer',sub:'6 channels',x:460,y:300,w:250,h:180,body:'#2E343B',ink:'#E8ECEF',decor:'mix',
   jacks:[{id:'in1',l:'1',kind:'audio',dir:'in',side:'l',x:0,y:60},{id:'in2',l:'2',kind:'audio',dir:'in',side:'l',x:0,y:130},{id:'in3',l:'3',kind:'audio',dir:'in',side:'b',x:60,y:180},{id:'in4',l:'4',kind:'audio',dir:'in',side:'b',x:125,y:180},{id:'in5',l:'5',kind:'audio',dir:'in',side:'b',x:190,y:180},{id:'in6',l:'6',kind:'audio',dir:'in',side:'r',x:250,y:130},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:200,y:0}]},
  {id:'volca',name:'volca fm2',sub:'Korg · DX7-style FM',x:800,y:300,w:370,h:200,body:'#2B2421',ink:'#D9BF8F',decor:'volca',
@@ -294,10 +340,29 @@ var DEV=[
  {id:'pink',name:'Stylophone pink',sub:'S-1 · stylus',x:340,y:590,w:250,h:140,body:'#EE4A93',ink:'#FFFFFF',decor:'pink',
   jacks:[{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:190,y:0}]},
  {id:'beat',name:'Stylophone BEAT',sub:'drums · loops',x:630,y:590,w:250,h:140,body:'#1D1E21',ink:'#F2F2F2',decor:'beat',
-  jacks:[{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:190,y:0}]}
+  jacks:[{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:190,y:0}]},
+ {id:'mxr-hybrid-fuzz',name:'Hybrid',full:"MXR Hybrid Fuzz",sub:"MXR",x:1097,y:847,w:73,h:133,body:'#1E1F22',ink:'#E8E2CC',decor:'pedal',pedal:true,hz:55,knobs:["VOLUME", "FUZZ"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:73,y:85,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:85,conn:'6.35'}]},
+ {id:'green-russian-big-muff',name:'Green Muff',full:"Electro-Harmonix Green Russian Big Muff \u03c0",sub:"Electro-Harmonix",x:997,y:844,w:84,h:136,body:'#6F7F55',ink:'#141914',decor:'pedal',pedal:true,hz:55,knobs:["VOLUME", "TONE", "SUSTAIN"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:84,y:95,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:95,conn:'6.35'}]},
+ {id:'big-muff-pi',name:'Big Muff',full:"Electro-Harmonix Big Muff \u03c0",sub:"Electro-Harmonix",x:836,y:805,w:145,h:175,body:'#C9CDD1',ink:'#C7232B',decor:'pedal',pedal:true,hz:60,knobs:["VOLUME", "TONE", "SUSTAIN"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'t',x:30,y:0,conn:'6.35'},{id:'out',l:'AMP',kind:'audio',dir:'out',side:'t',x:115,y:0,conn:'6.35'}]},
+ {id:'boss-sd-1',name:'SD-1',full:"BOSS SD-1 Super OverDrive",sub:"BOSS",x:732,y:825,w:88,h:155,body:'#F2D43A',ink:'#1A1602',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "TONE", "DRIVE"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'}]},
+ {id:'boss-ds-2',name:'DS-2',full:"BOSS DS-2 Turbo Distortion",sub:"BOSS",x:628,y:825,w:88,h:155,body:'#F08A1C',ink:'#1A0E02',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "TONE", "DIST"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'},{id:'remote',l:'RMT',kind:'exp',dir:'in',side:'r',x:88,y:40,conn:'6.35'}]},
+ {id:'boss-mt-2',name:'MT-2',full:"BOSS MT-2 Metal Zone",sub:"BOSS",x:524,y:825,w:88,h:155,body:'#262626',ink:'#E5432A',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "EQUALIZER", "DIST"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'}]},
+ {id:'boss-ph-3',name:'PH-3',full:"BOSS PH-3 Phase Shifter",sub:"BOSS",x:420,y:825,w:88,h:155,body:'#5DC43B',ink:'#12260C',decor:'pedal',pedal:true,hz:55,knobs:["RATE", "DEPTH", "RES"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'},{id:'exp',l:'EXP',kind:'exp',dir:'in',side:'r',x:88,y:40,conn:'6.35'}]},
+ {id:'fender-chorus',name:'Chorus',full:"Fender Chorus",sub:"Fender",x:327,y:838,w:77,h:142,body:'#8E9AAE',ink:'#103E45',decor:'pedal',pedal:true,hz:55,knobs:["DEPTH", "RATE", "LEVEL", "TONE"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'t',x:20,y:0,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:57,y:0,conn:'6.35'}]},
+ {id:'boss-rv-6',name:'RV-6',full:"BOSS RV-6 Reverb",sub:"BOSS",x:223,y:825,w:88,h:155,body:'#2E2F33',ink:'#E8ECEF',decor:'pedal',pedal:true,hz:55,knobs:["E.LEVEL", "TONE", "TIME"],
+  jacks:[{id:'inA',l:'IN A',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'inB',l:'IN B',kind:'audio',dir:'in',side:'r',x:88,y:100,conn:'6.35'},{id:'outA',l:'OUT A',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'},{id:'outB',l:'OUT B',kind:'audio',dir:'out',side:'l',x:0,y:100,conn:'6.35'},{id:'exp',l:'EXP',kind:'exp',dir:'in',side:'r',x:88,y:40,conn:'6.35'}]}
 ];
 var D={};DEV.forEach(function(d){D[d.id]=d;d.J={};d.jacks.forEach(function(j){j.dev=d;j.key=d.id+'.'+j.id;d.J[j.id]=j})});
 function J(key){var p=key.split('.');return D[p[0]].J[p[1]]}
+var PEDAL_ON={};
 
 /* ---------- panel drawing ---------- */
 function knob(g,x,y,r,ink,label,rot){
@@ -349,6 +414,13 @@ function decor(g,d){
     for(i=0;i<20;i++)el('line',{x1:24+i*10.6,y1:74,x2:24+i*10.6,y2:110,stroke:'#7F858D','stroke-width':1.2},g);
     el('line',{x1:w-40,y1:h-14,x2:w-90,y2:h-44,stroke:'#1A1F25','stroke-width':4,'stroke-linecap':'round'},g);
     break;
+  case 'pedal':
+    var n=d.knobs.length,gw=(w-16)/Math.max(n,1),ky=(d.jacks.some(function(j){return j.side==='t'})?62:40)+8,kr=Math.max(6,Math.min(12,gw/2-3));
+    d.knobs.forEach(function(l,i){knob(g,8+gw*(i+.5),ky,kr,k,null,-70+i*45)});
+    el('circle',{'class':'led led-'+d.id,cx:w/2,cy:h-56,r:4.5,fill:PEDAL_ON[d.id]?'#FF3B30':'#4A1414',stroke:'#0B0F13','stroke-width':1},g);
+    el('circle',{cx:w/2,cy:h-30,r:13,fill:'#C9CDD1',stroke:'#0B0F13','stroke-width':2},g);
+    el('circle',{cx:w/2,cy:h-30,r:7,fill:'#9AA0A8'},g);
+    break;
   case 'beat':
     for(i=0;i<12;i++)el('rect',{x:18+(i%6)*30,y:78+Math.floor(i/6)*28,width:24,height:24,rx:4,fill:i<4?'#DE5524':k,'fill-opacity':i<4?.8:.16},g);
     break;
@@ -360,18 +432,20 @@ function drawDevice(layer,d){
   var top=d.jacks.some(function(j){return j.side==='t'});
   var ny=top?54:30;
   if(d.id==='mix'){txt(g,d.w/2-60,ny,d.name,{'class':'name',fill:d.ink});}
+  else if(d.pedal){ny=top?52:24;txt(g,8,ny,d.name,{'class':'name',fill:d.ink,style:'font-size:15px'});txt(g,8,ny+11,d.sub,{'class':'sub',fill:d.ink,style:'font-size:8px'});}
   else{txt(g,18,ny,d.name,{'class':'name',fill:d.ink});txt(g,18,ny+14,d.sub,{'class':'sub',fill:d.ink});}
   decor(g,d);
   d.jacks.forEach(function(j){
     var lx=j.x,ly=j.y,a='middle';
-    if(j.side==='t')ly=26;else if(j.side==='b')ly=j.y-18;else if(j.side==='l'){lx=16;ly=j.y+4;a='start'}else{lx=d.w-16;ly=j.y+4;a='end'}
+    var pad=d.pedal?13:16;
+    if(j.side==='t')ly=26;else if(j.side==='b')ly=j.y-18;else if(j.side==='l'){lx=pad;ly=j.y+4;a='start'}else{lx=d.w-pad;ly=j.y+4;a='end'}
     txt(g,lx,ly,j.l,{'class':'jl',fill:d.ink,'text-anchor':a});
   });
   return g;
 }
 
 /* ---------- the judge ---------- */
-var KIND={audio:'audio',midi:'MIDI',usb:'USB',sync:'sync',cv:'CV/gate'};
+var KIND={audio:'sound',midi:'MIDI',usb:'USB',sync:'sync',cv:'CV/gate',exp:'expression'};
 function judge(a,b){
   if(a.dev===b.dev)return{v:'no',m:'Both jacks are on the same device. A cable connects one device to another.'};
   if(a.kind==='usb'||b.kind==='usb'){
@@ -385,6 +459,7 @@ function judge(a,b){
   var o=a,i=b;
   if(a.dir==='in'&&b.dir==='out'){o=b;i=a}
   if(o.dir===i.dir)return{v:'no',m:o.dir==='out'?'Two outputs: the signals fight and nothing is received.':'Two inputs: both wait for a signal that never comes.'};
+  if(i.kind==='exp'||o.kind==='exp'){var x=i.kind==='exp'?i:o,ot=x===i?o:i;return{v:'no',m:x.l+' on the '+x.dev.name+' takes an expression pedal or a footswitch, not '+KIND[ot.kind]+'. Nothing on this desk sends that yet.'}}
   if(o.kind==='cv'){
     if(i.kind==='sync'){
       if((i.maxv||0)>=(o.v||12))return{v:'care',m:'GATE gives +12 V and this input takes up to '+i.maxv+' V, so nothing breaks. But it advances one step per note played, not per beat.'};
@@ -397,6 +472,10 @@ function judge(a,b){
     return{v:'no',m:why[o.kind+'>'+i.kind]||'The signals are of different kinds.'};
   }
   if(o.kind==='audio'){
+    var plug=((o.conn==='6.35')!==(i.conn==='6.35'))?' Use a cable with a 3.5 mm plug on one end and a 6.35 mm (1/4-inch) plug on the other.':'';
+    if(i.dev.pedal&&o.dev.pedal)return{v:'ok',m:'Pedal into pedal: the '+o.dev.name+' feeds the '+i.dev.name+', the classic chain.'};
+    if(i.dev.pedal)return{v:'ok',m:'Into the '+i.dev.name+'. Pedals expect guitar level, so turn the '+o.dev.name+' down before it goes in.'+plug};
+    if(o.dev.pedal&&i.dev.id==='mix')return{v:'ok',m:'One mixer channel for the end of the chain.'+plug};
     if(i.dev.id==='td3')return{v:'ok',m:'The sound replaces the TD-3 oscillator and goes through its filter and envelope: it gets chopped to the pattern. Turn the volume down first.'};
     if(i.dev.id==='mono')return{v:'ok',m:'The sound goes through the monotron filter. Turn CUTOFF and PEAK. Turn the volume down first.'};
     if(i.dev.id==='mix')return{v:'ok',m:'One mixer channel for this device.'};
@@ -475,6 +554,7 @@ function masters(){
 /* where each output's sound goes: follows audio cables through the mixer, the monotron (AUX) and the TD-3 (FILTER IN) */
 var PASS={'mix':['mix.out'],'mono':['mono.phones'],'td3':['td3.out']};
 var PASS_IN={'mix.in1':1,'mix.in2':1,'mix.in3':1,'mix.in4':1,'mix.in5':1,'mix.in6':1,'mono.aux':1,'td3.filter':1};
+DEV.forEach(function(d){if(!d.pedal)return;PASS[d.id]=[];d.jacks.forEach(function(j){if(j.kind!=='audio')return;if(j.dir==='out')PASS[d.id].push(j.key);else PASS_IN[j.key]=1})});
 function reach(outKey,seen){
   seen=seen||{};if(seen[outKey])return null;seen[outKey]=1;
   var r=null;
@@ -482,7 +562,7 @@ function reach(outKey,seen){
     if(c.kind!=='audio')return;
     var o=c.a.key===outKey?c.b:(c.b.key===outKey?c.a:null);if(!o)return;
     if(o.key==='phones.in'){r=r||[];return}
-    if(PASS_IN[o.key]){var nx=PASS[o.dev.id][0];var via=reach(nx,seen);if(via){var step=o.dev.id==='mix'?[]:[o.dev.id];r=step.concat(via)}}
+    if(PASS_IN[o.key]){PASS[o.dev.id].forEach(function(nx){var via=reach(nx,seen);if(via&&!r){var step=o.dev.id==='mix'?[]:[o.dev.id];r=step.concat(via)}})}
   });
   return r;
 }
@@ -497,7 +577,9 @@ function update(){
   });
   var heard=[];
   [['fm1','fm1.out'],['td3','td3.out'],['volca','volca.phones'],['mono','mono.phones'],['pink','pink.out'],['beat','beat.out']].forEach(function(p){
-    var via=reach(p[1]);if(via){heard.push(p[0]);var f=via.filter(function(x){return x!==p[0]}).map(function(x){return 'through the '+NAMES[x]+' filter'});out.push('<li><span class="dot on"></span><b>'+NAMES[p[0]]+'</b> reaches the headphones'+(f.length?' '+f.join(', '):'')+'</li>')}
+    var via=reach(p[1]);if(via){heard.push(p[0]);var path=via.filter(function(x){return x!==p[0]}),on=path.filter(function(x){return D[x]&&D[x].pedal&&PEDAL_ON[x]}),hasPedal=path.some(function(x){return D[x]&&D[x].pedal});
+    var f=path.filter(function(x){return !(D[x]&&D[x].pedal)}).map(function(x){return 'through the '+NAMES[x]+' filter'});
+    if(on.length)f.push('through the '+on.map(function(x){return D[x].name}).join(' → '));else if(hasPedal)f.push('through the pedal chain, every pedal off');out.push('<li><span class="dot on"></span><b>'+NAMES[p[0]]+'</b> reaches the headphones'+(f.length?' '+f.join(', '):'')+'</li>')}
   });
   if(!heard.length)out.push('<li><span class="dot"></span>Nothing reaches the headphones yet</li>');
   if(linked('volca.midiout','fm1.midiin'))out.push('<li><span class="dot lock"></span>The volca fm2 plays notes on the FM-1 (if the TRS types match)</li>');
@@ -529,56 +611,113 @@ document.querySelectorAll('[data-recipe]').forEach(function(b){b.addEventListene
 /* ---------- sound (WebAudio, approximations) ---------- */
 var A={ctx:null};
 function mtof(n){return 440*Math.pow(2,(n-69)/12)}
+/* every audio jack is a node; cables connect an output node to an input node, so only what is patched sounds */
+function shapeCurve(k,asym){var n=2048,c=new Float32Array(n),b=Math.tanh(k*(asym||0));for(var i=0;i<n;i++){var x=i/(n-1)*2-1;c[i]=Math.tanh(k*(x+(asym||0)))-b}return c}
+/* fuzz, overdrive and distortion: gain, a clipping curve, then the tone stack */
+function shaperFx(C,o){
+  var pre=C.createGain();pre.gain.value=o.pre;
+  var hp=C.createBiquadFilter();hp.type='highpass';hp.frequency.value=o.hp||60;
+  var ws=C.createWaveShaper();ws.curve=shapeCurve(o.k,o.asym);ws.oversample='2x';
+  var mid=C.createBiquadFilter();mid.type='peaking';mid.frequency.value=o.midF||900;mid.Q.value=.8;mid.gain.value=o.mid||0;
+  var lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=o.lp||4000;
+  var out=C.createGain();out.gain.value=o.out;
+  pre.connect(hp);hp.connect(ws);ws.connect(mid);mid.connect(lp);lp.connect(out);
+  return{input:pre,output:out};
+}
+/* phaser: all-pass filters swept by an LFO, mixed with the dry sound so notches appear */
+function phaserFx(C){
+  var input=C.createGain(),out=C.createGain(),dry=C.createGain(),wet=C.createGain();dry.gain.value=.55;wet.gain.value=.55;
+  var lfo=C.createOscillator(),lg=C.createGain();lfo.frequency.value=.35;lg.gain.value=520;lfo.connect(lg);
+  var prev=input;
+  for(var i=0;i<4;i++){var ap=C.createBiquadFilter();ap.type='allpass';ap.frequency.value=650+i*120;ap.Q.value=.7;lg.connect(ap.frequency);prev.connect(ap);prev=ap}
+  prev.connect(wet);input.connect(dry);dry.connect(out);wet.connect(out);lfo.start();
+  return{input:input,output:out};
+}
+/* chorus: a short delay whose time an LFO moves, mixed with the dry sound */
+function chorusFx(C){
+  var input=C.createGain(),out=C.createGain(),dry=C.createGain(),wet=C.createGain();dry.gain.value=.7;wet.gain.value=.6;
+  var dl=C.createDelay(.06);dl.delayTime.value=.018;
+  var lfo=C.createOscillator(),lg=C.createGain();lfo.frequency.value=.8;lg.gain.value=.004;lfo.connect(lg);lg.connect(dl.delayTime);
+  input.connect(dl);dl.connect(wet);input.connect(dry);dry.connect(out);wet.connect(out);lfo.start();
+  return{input:input,output:out};
+}
+/* reverb: a decaying noise impulse as the room */
+function reverbFx(C){
+  var input=C.createGain(),out=C.createGain(),dry=C.createGain(),wet=C.createGain();dry.gain.value=.85;wet.gain.value=.5;
+  var len=Math.floor(C.sampleRate*2.4),ir=C.createBuffer(2,len,C.sampleRate);
+  for(var ch=0;ch<2;ch++){var dt=ir.getChannelData(ch);for(var i=0;i<len;i++)dt[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  var cv=C.createConvolver();cv.buffer=ir;
+  input.connect(cv);cv.connect(wet);input.connect(dry);dry.connect(out);wet.connect(out);
+  return{input:input,output:out};
+}
+var FX={
+  'mxr-hybrid-fuzz':function(C){return shaperFx(C,{pre:30,k:5,asym:.15,lp:5000,out:.22})},
+  'green-russian-big-muff':function(C){return shaperFx(C,{pre:25,k:4,mid:-6,lp:2600,out:.28})},
+  'big-muff-pi':function(C){return shaperFx(C,{pre:40,k:5,mid:-9,lp:3200,out:.26})},
+  'boss-sd-1':function(C){return shaperFx(C,{pre:5,k:2,hp:250,mid:4,midF:800,lp:3800,out:.55})},
+  'boss-ds-2':function(C){return shaperFx(C,{pre:14,k:4,mid:6,midF:1200,lp:4500,out:.3})},
+  'boss-mt-2':function(C){return shaperFx(C,{pre:60,k:8,mid:-8,midF:1500,lp:6000,out:.18})},
+  'boss-ph-3':phaserFx,'fender-chorus':chorusFx,'boss-rv-6':reverbFx
+};
 A.start=function(){
   var C=A.ctx=new (window.AudioContext||window.webkitAudioContext)();
   var master=C.createGain();master.gain.value=.5;var comp=C.createDynamicsCompressor();master.connect(comp);comp.connect(C.destination);
-  A.bus={};
-  ['fm1','td3','volca','mono','pink','beat'].forEach(function(id){var g=C.createGain();g.gain.value=0;g.connect(master);A.bus[id]=g});
+  A.node={};A.links=[];A.ped={};
+  DEV.forEach(function(d){d.jacks.forEach(function(j){if(j.kind==='audio')A.node[j.key]=C.createGain()})});
+  A.node['phones.in'].connect(master);
+  var mixSum=C.createGain();mixSum.gain.value=.8;['in1','in2','in3','in4','in5','in6'].forEach(function(k){A.node['mix.'+k].connect(mixSum)});mixSum.connect(A.node['mix.out']);
   /* monotron: saw VCO with the LFO on pitch, through the filter along with AUX */
   var mo=C.createOscillator();mo.type='sawtooth';mo.frequency.value=220;
   var lfo=C.createOscillator();lfo.frequency.value=.35;var lg=C.createGain();lg.gain.value=180;lfo.connect(lg);lg.connect(mo.frequency);
   A.monoVco=C.createGain();A.monoVco.gain.value=0;mo.connect(A.monoVco);
-  A.monoAux=C.createGain();A.monoAux.gain.value=0;
+  A.monoAux=C.createGain();A.monoAux.gain.value=0;A.node['mono.aux'].connect(A.monoAux);
   var mf=C.createBiquadFilter();mf.type='lowpass';mf.frequency.value=1100;mf.Q.value=11;
   var lfo2=C.createOscillator();lfo2.frequency.value=.21;var lg2=C.createGain();lg2.gain.value=600;lfo2.connect(lg2);lg2.connect(mf.frequency);
-  A.monoVco.connect(mf);A.monoAux.connect(mf);var mOut=C.createGain();mOut.gain.value=.35;mf.connect(mOut);mOut.connect(A.bus.mono);
+  A.monoVco.connect(mf);A.monoAux.connect(mf);var mOut=C.createGain();mOut.gain.value=.35;mf.connect(mOut);mOut.connect(A.node['mono.phones']);
   mo.start();lfo.start();lfo2.start();
   /* TD-3: saw or FILTER IN → resonant filter → VCA per step */
   var to=C.createOscillator();to.type='sawtooth';A.tdOsc=to;
   A.tdSaw=C.createGain();A.tdSaw.gain.value=1;to.connect(A.tdSaw);
-  A.tdExt=C.createGain();A.tdExt.gain.value=0;
+  A.tdExt=C.createGain();A.tdExt.gain.value=0;A.node['td3.filter'].connect(A.tdExt);
   A.tdF=C.createBiquadFilter();A.tdF.type='lowpass';A.tdF.Q.value=14;A.tdF.frequency.value=400;
   A.tdV=C.createGain();A.tdV.gain.value=0;
   A.tdSaw.connect(A.tdF);A.tdExt.connect(A.tdF);A.tdF.connect(A.tdV);
-  var tdOut=C.createGain();tdOut.gain.value=.5;A.tdV.connect(tdOut);A.tdOut=tdOut;to.start();
-  /* sources that can go into filters get their own send */
-  A.send={};
+  var tdOut=C.createGain();tdOut.gain.value=.5;A.tdV.connect(tdOut);tdOut.connect(A.node['td3.out']);to.start();
+  /* the other sources play into their own output jack */
   A.noise=C.createBuffer(1,C.sampleRate*.3,C.sampleRate);var nd=A.noise.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   A.dest={fm1:C.createGain(),pink:C.createGain(),volca:C.createGain(),beat:C.createGain()};
+  A.dest.fm1.connect(A.node['fm1.out']);A.dest.pink.connect(A.node['pink.out']);A.dest.volca.connect(A.node['volca.phones']);A.dest.beat.connect(A.node['beat.out']);
+  /* pedals: input → effect (wet) or straight through (dry), the footswitch picks one */
+  DEV.forEach(function(d){
+    if(!d.pedal)return;
+    var inSum=C.createGain(),outSum=C.createGain(),dry=C.createGain(),wet=C.createGain(),fx=FX[d.id](C);
+    d.jacks.forEach(function(j){if(j.kind!=='audio')return;if(j.dir==='in')A.node[j.key].connect(inSum);else outSum.connect(A.node[j.key])});
+    inSum.connect(dry);dry.connect(outSum);inSum.connect(fx.input);fx.output.connect(wet);wet.connect(outSum);
+    A.ped[d.id]={dry:dry,wet:wet};
+  });
   A.t0=C.currentTime+.1;
   Object.keys(SEQ).forEach(function(id){SEQ[id].next=A.t0;SEQ[id].step=0});
   A.timer=setInterval(A.tick,25);
   update();
 };
-/* route each source by the cables: straight to the headphones, or into a filter input */
-A.route=function(heard){
-  var C=A.ctx,t=C.currentTime;
-  ['fm1','td3','volca','mono','pink','beat'].forEach(function(id){A.bus[id].gain.setTargetAtTime(heard.indexOf(id)>=0?1:0,t,.03)});
-  var filterSrc=null,auxSrc=null;
-  cables.forEach(function(c){if(c.kind!=='audio')return;
-    [[c.a,c.b],[c.b,c.a]].forEach(function(p){if(p[1].key==='td3.filter')filterSrc=p[0].dev.id;if(p[1].key==='mono.aux')auxSrc=p[0].dev.id})});
-  ['fm1','pink','volca','beat'].forEach(function(id){var d=A.dest[id];try{d.disconnect()}catch(e){}
-    if(filterSrc===id)d.connect(A.tdExt);else if(auxSrc===id)d.connect(A.monoAux);else d.connect(A.bus[id])});
-  /* a source that goes into a filter stops sounding on its own: the filter carries it to the headphones */
-  if(filterSrc&&A.bus[filterSrc])A.bus[filterSrc].gain.setTargetAtTime(0,t,.03);
-  if(auxSrc&&A.bus[auxSrc])A.bus[auxSrc].gain.setTargetAtTime(0,t,.03);
-  A.tdSaw.gain.setTargetAtTime(filterSrc?0:1,t,.02);
-  A.tdExt.gain.setTargetAtTime(filterSrc?1.6:0,t,.02);
-  A.monoAux.gain.setTargetAtTime(auxSrc?1.3:0,t,.02);
-  var fita=document.getElementById('b-ribbon').getAttribute('aria-pressed')==='true';
-  A.monoVco.gain.setTargetAtTime(fita?.6:0,t,.05);
-  try{A.tdOut.disconnect()}catch(e){}A.tdOut.connect(A.bus.td3);
-  if(filterSrc)A.bus.td3.gain.setTargetAtTime(heard.indexOf('td3')>=0?1:0,t,.03);
+/* follow the cables: connect each patched output node to its input node */
+A.route=function(){
+  var C=A.ctx,t=C.currentTime,filterIn=false,auxIn=false;
+  A.links.forEach(function(l){try{l[0].disconnect(l[1])}catch(e){}});A.links=[];
+  cables.forEach(function(c){
+    if(c.kind!=='audio')return;
+    var o=c.a.dir==='out'?c.a:c.b,i=o===c.a?c.b:c.a,on=A.node[o.key],inn=A.node[i.key];
+    if(!on||!inn)return;
+    on.connect(inn);A.links.push([on,inn]);
+    if(i.key==='td3.filter')filterIn=true;
+    if(i.key==='mono.aux')auxIn=true;
+  });
+  A.tdSaw.gain.setTargetAtTime(filterIn?0:1,t,.02);
+  A.tdExt.gain.setTargetAtTime(filterIn?1.6:0,t,.02);
+  A.monoAux.gain.setTargetAtTime(auxIn?1.3:0,t,.02);
+  var ribbon=document.getElementById('b-ribbon').getAttribute('aria-pressed')==='true';
+  A.monoVco.gain.setTargetAtTime(ribbon?.6:0,t,.05);
+  Object.keys(A.ped).forEach(function(id){var on=!!PEDAL_ON[id];A.ped[id].wet.gain.setTargetAtTime(on?1:0,t,.02);A.ped[id].dry.gain.setTargetAtTime(on?0:1,t,.02)});
 };
 function fmNote(dest,t,f,ratio,index,dur,amp,type){
   var C=A.ctx,car=C.createOscillator(),mod=C.createOscillator(),mg=C.createGain(),vg=C.createGain();
@@ -637,17 +776,18 @@ var isoSvg=document.getElementById('iso'),tri=document.getElementById('tri'),tri
 var REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 /* height of each device, in the desk's units */
 var HZ={fm1:30,pc:12,ifc:28,phones:50,td3:45,mix:38,volca:42,mono:20,pink:24,beat:28};
-var ISO={sc:.62,cx:482,cy:72};
+var ISO={sc:.567,cx:560,cy:60};
+function hz(d){return HZ[d.id]||d.hz||50}
 function isoP(x,y,z){var s=ISO.sc;return[ISO.cx+(x-y)*s*.866,ISO.cy+(x+y)*s*.5-z*s]}
 function shade(hex,f){var n=parseInt(hex.slice(1),16);return 'rgb('+[(n>>16)*f,(n>>8&255)*f,(n&255)*f].map(Math.round).join(',')+')'}
 function sigVar(kind){return 'var(--'+(kind==='usb'?'midi':kind)+')'}
 function drawIso(){
   var s=isoSvg;while(s.firstChild)s.removeChild(s.firstChild);
   function poly(pts,fill){return el('polygon',{points:pts.map(function(p){return p.join(',')}).join(' '),fill:fill,stroke:'var(--edge)','stroke-width':1.2,'stroke-linejoin':'round'},s)}
-  poly([isoP(-40,-40,0),isoP(1240,-40,0),isoP(1240,800,0),isoP(-40,800,0)],'var(--card)');
+  poly([isoP(-40,-40,0),isoP(1240,-40,0),isoP(1240,1040,0),isoP(-40,1040,0)],'var(--card)');
   var sc=ISO.sc;
   DEV.slice().sort(function(a,b){return(a.x+a.y)-(b.x+b.y)}).forEach(function(d){
-    var z=HZ[d.id],x0=d.x,y0=d.y,x1=d.x+d.w,y1=d.y+d.h;
+    var z=hz(d),x0=d.x,y0=d.y,x1=d.x+d.w,y1=d.y+d.h;
     var g=el('g',{tabindex:0,role:'button','aria-label':'Open the panel: '+d.name,style:'cursor:zoom-in'},s);
     function face(pts,fill){el('polygon',{points:pts.map(function(p){return p.join(',')}).join(' '),fill:fill,stroke:'var(--edge)','stroke-width':1.2,'stroke-linejoin':'round'},g)}
     face([isoP(x0,y1,0),isoP(x1,y1,0),isoP(x1,y1,z),isoP(x0,y1,z)],shade(d.body,.6));
@@ -661,7 +801,7 @@ function drawIso(){
     g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
   });
   cables.forEach(function(c){
-    var a=isoP(c.a.dev.x+c.a.x,c.a.dev.y+c.a.y,HZ[c.a.dev.id]),b=isoP(c.b.dev.x+c.b.x,c.b.dev.y+c.b.y,HZ[c.b.dev.id]);
+    var a=isoP(c.a.dev.x+c.a.x,c.a.dev.y+c.a.y,hz(c.a.dev)),b=isoP(c.b.dev.x+c.b.x,c.b.dev.y+c.b.y,hz(c.b.dev));
     var mx=(a[0]+b[0])/2,my=Math.max(a[1],b[1])+30+Math.hypot(b[0]-a[0],b[1]-a[1])*.12;
     var at={'class':'isocable',d:'M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1],fill:'none',stroke:sigVar(c.kind),'stroke-width':4.5,'stroke-linecap':'round','pointer-events':'none'};
     if(c.v==='care')at['stroke-dasharray']='10 6';
@@ -670,7 +810,7 @@ function drawIso(){
 }
 
 /* view A: zoom to a device */
-var VB0=[0,0,1200,760],ZOOM=false,whole=document.getElementById('b-whole');
+var VB0=[0,0,1200,1000],ZOOM=false,whole=document.getElementById('b-whole');
 function setVB(v){svg.setAttribute('viewBox',v.map(function(n){return n.toFixed(1)}).join(' '))}
 function animVB(to){
   var from=svg.getAttribute('viewBox').split(/\s+/).map(Number),t0=performance.now(),dur=REDUCED?0:420;
@@ -678,11 +818,12 @@ function animVB(to){
   requestAnimationFrame(f);
 }
 function focusDev(id){
-  var d=D[id],pad=80,w=d.w+pad*2,h=d.h+pad*2,r=1200/760;
+  var d=D[id],pad=80,w=d.w+pad*2,h=d.h+pad*2,r=1200/1000;
   if(w/h<r)w=h*r;else h=w/r;
   animVB([d.x+d.w/2-w/2,d.y+d.h/2-h/2,w,h]);ZOOM=true;
   whole.hidden=VIEW!=='A';
-  say('',d.name,'Tap a jack on this panel, then another, here or on another device ("Whole desk" shows them all).');
+  say('',d.full||d.name,'Tap a jack on this panel, then another, here or on another device ("Whole desk" shows them all).');
+  showAbout(id);
 }
 whole.addEventListener('click',function(){animVB(VB0);ZOOM=false;whole.hidden=true});
 
@@ -733,12 +874,12 @@ function build3D(){
   var scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1200/760,.1,200);
   scene.add(new T.HemisphereLight(0xe6eeff,0x40362c,.95));
   var dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(-4,10,6);scene.add(dl);
-  var U=.01,OX=-6,OZ=-3.8;
-  var table=new T.Mesh(new T.BoxGeometry(13.2,.2,8.8),new T.MeshStandardMaterial({color:0x7f8f9b,roughness:.95}));
+  var U=.01,OX=-6,OZ=-5;
+  var table=new T.Mesh(new T.BoxGeometry(13.2,.2,11),new T.MeshStandardMaterial({color:0x7f8f9b,roughness:.95}));
   table.position.set(0,-.1,0);scene.add(table);
   var pick=[];
   DEV.forEach(function(d){
-    var H=HZ[d.id]*U;
+    var H=hz(d)*U;
     var side=new T.MeshStandardMaterial({color:new T.Color(d.body).multiplyScalar(.72),roughness:.7});
     var top=new T.MeshStandardMaterial({color:new T.Color(d.body),roughness:.6});
     var m=new T.Mesh(new T.BoxGeometry(d.w*U,H,d.h*U),[side,side,top,side,side,side]);
@@ -746,7 +887,7 @@ function build3D(){
     panelTexture(d,function(c){var tx=new T.CanvasTexture(c);tx.anisotropy=4;top.map=tx;top.color.set(0xffffff);top.needsUpdate=true;render()});
   });
   var cg=new T.Group();scene.add(cg);
-  function jp(j){return new T.Vector3((j.dev.x+j.x)*U+OX,HZ[j.dev.id]*U+.02,(j.dev.y+j.y)*U+OZ)}
+  function jp(j){return new T.Vector3((j.dev.x+j.x)*U+OX,hz(j.dev)*U+.02,(j.dev.y+j.y)*U+OZ)}
   function cables3(){
     while(cg.children.length){var o=cg.children.pop();o.geometry.dispose();o.material.dispose()}
     var css=getComputedStyle(document.documentElement);
@@ -777,6 +918,92 @@ function build3D(){
   place();size();cables3();requestAnimationFrame(loop);
   T3={cables:cables3,size:size};
 }
+
+/* ---------- device notes and the pedal guide (read from data/) ---------- */
+var DATA_ID={volca:'volca-fm2',mono:'monotron',pink:'stylophone-s1',beat:'stylophone-beat',pc:'computer',ifc:'midi-interface',mix:'mixer',phones:'headphones'};
+var MOOD_ID={};Object.keys(DATA_ID).forEach(function(k){MOOD_ID[DATA_ID[k]]=k});
+function moodKey(dataKey){var i=dataKey.lastIndexOf('.'),dev=dataKey.slice(0,i);return(MOOD_ID[dev]||dev)+dataKey.slice(i)}
+function devName(dataId){var d=D[MOOD_ID[dataId]||dataId];return d?(d.full||NAMES[d.id]||d.name):dataId}
+var INFO={},GUIDE=null,aboutEl=document.getElementById('about');
+function getJSON(url){return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function h(tag,attrs,text){var e=document.createElement(tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+function showAbout(id){
+  var did=DATA_ID[id]||id;aboutEl.hidden=false;aboutEl.dataset.id=id;
+  if(INFO[did]){renderAbout(id,INFO[did]);return}
+  aboutEl.replaceChildren(h('span',{'class':'mono'},'Loading the notes on '+D[id].name+'…'));
+  getJSON('../../data/devices/'+did+'.json').then(function(info){INFO[did]=info;if(aboutEl.dataset.id===id)renderAbout(id,info)})
+    .catch(function(){aboutEl.replaceChildren(h('p',{'class':'hint'},'The device notes load from data/devices/ over http. Open this page through a server, or on the published site, to read them.'))});
+}
+function renderAbout(id,info){
+  var head=h('div',{'class':'about-head'});
+  head.append(h('span',{'class':'eyebrow'},[info.maker,info.family||info.kind].filter(Boolean).join(' · ')),
+    h('h3',null,(info.kind==='pedal'?info.maker+' ':'')+info.name),h('p',null,info.teaches||''));
+  aboutEl.replaceChildren(head);
+  if(D[id].pedal){
+    var row=h('div',{'class':'about-row'}),fs=h('button',{type:'button',id:'fs-'+id,'aria-pressed':PEDAL_ON[id]?'true':'false'},PEDAL_ON[id]?'Footswitch: on':'Footswitch: off');
+    fs.addEventListener('click',function(){togglePedal(id)});row.append(fs);
+    if(GUIDE){var pos=GUIDE.chain.order.indexOf(id),st=GUIDE.chain.stages.filter(function(s){return s.pedals.indexOf(id)>=0})[0];
+      row.append(h('span',{'class':'hint'},(st?st.stage+' · ':'')+'number '+(pos+1)+' of '+GUIDE.chain.order.length+' in the chain'))}
+    aboutEl.append(row);
+  }
+  var cols=h('div',{'class':'about-cols'});
+  if(info.controls&&info.controls.length){var c=h('div');c.append(h('span',{'class':'mono'},'Controls'));var dl=h('dl');
+    info.controls.forEach(function(x){dl.append(h('dt',null,x.label),h('dd',null,x.does))});c.append(dl);cols.append(c)}
+  if(info.lessons&&info.lessons.length){var c2=h('div');c2.append(h('span',{'class':'mono'},'Try'));var ol=h('ol');
+    info.lessons.forEach(function(x){ol.append(h('li',null,x))});c2.append(ol);cols.append(c2)}
+  aboutEl.append(cols);
+  if(GUIDE&&D[id].pedal){var ss=GUIDE.sounds.filter(function(s){return s.on.indexOf(id)>=0});
+    if(ss.length){var w=h('div',{'class':'about-row'});w.append(h('span',{'class':'mono'},'Sounds with it'));
+      ss.forEach(function(s){var b=h('button',{type:'button'},s.title);b.addEventListener('click',function(){applySound(s)});w.append(b)});aboutEl.append(w)}}
+  var foot=[];if(info.power&&info.power.text)foot.push('Power: '+info.power.text);if(info.note)foot.push(info.note);
+  if(foot.length)aboutEl.append(h('p',{'class':'hint'},foot.join(' · ')));
+}
+function paintLeds(id){document.querySelectorAll('.led-'+id).forEach(function(l){l.setAttribute('fill',PEDAL_ON[id]?'#FF3B30':'#4A1414')});
+  var b=document.getElementById('fs-'+id);if(b){b.setAttribute('aria-pressed',PEDAL_ON[id]?'true':'false');b.textContent=PEDAL_ON[id]?'Footswitch: on':'Footswitch: off'}}
+function togglePedal(id){PEDAL_ON[id]=!PEDAL_ON[id];paintLeds(id);update();
+  say('',D[id].full+(PEDAL_ON[id]?' on':' off'),PEDAL_ON[id]?'The sound now goes through the effect.':'The sound now passes straight through.')}
+function chainCables(sourceKey){
+  var order=GUIDE.chain.order,outK=function(p){return p==='boss-rv-6'?'outA':'out'},inK=function(p){return p==='boss-rv-6'?'inA':'in'};
+  var list=[[moodKey(sourceKey),order[0]+'.'+inK(order[0])]];
+  for(var i=0;i<order.length-1;i++)list.push([order[i]+'.'+outK(order[i]),order[i+1]+'.'+inK(order[i+1])]);
+  return list.concat([['boss-rv-6.outA','mix.in4'],['mix.out','phones.in']]);
+}
+function applySound(s){
+  cables.forEach(function(c){c.g.remove()});cables=[];
+  chainCables(s.source).forEach(function(p){var a=J(p[0]),b=J(p[1]);connect(a,b,judge(a,b).v,true)});
+  GUIDE.chain.order.forEach(function(p){PEDAL_ON[p]=s.on.indexOf(p)>=0;paintLeds(p)});
+  var rb=document.getElementById('b-ribbon');rb.setAttribute('aria-pressed',s.source.indexOf('monotron.')===0?'true':'false');
+  update();
+  say('ok','✓ '+s.title,s.listen+' Pedals on: '+s.on.map(devName).join(', ')+'.');
+  if(aboutEl.dataset.id&&D[aboutEl.dataset.id].pedal)showAbout(aboutEl.dataset.id);
+  document.querySelector('.board').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+}
+function renderGuide(g){
+  var chain=document.getElementById('chain');chain.replaceChildren();
+  g.chain.stages.forEach(function(st,i){
+    if(i)chain.append(h('li',{'class':'arrow','aria-hidden':'true'},'→'));
+    var li=h('li',{'class':'label'});li.append(h('span',{'class':'eyebrow'},st.stage));
+    st.pedals.forEach(function(p){var b=h('button',{type:'button','class':'linkish'},devName(p));b.addEventListener('click',function(){setView('A');focusDev(p)});li.append(b)});
+    chain.append(li);
+  });
+  var stages=document.getElementById('stages');stages.replaceChildren();
+  g.chain.stages.forEach(function(st){var c=h('div',{'class':'label'});c.append(h('b',null,st.stage),h('span',null,st.why));stages.append(c)});
+  var notes=document.getElementById('notes');notes.replaceChildren();g.chain.notes.forEach(function(n){notes.append(h('li',null,n))});
+  var sounds=document.getElementById('sounds');sounds.replaceChildren();
+  var inks=['vermilion','chrome','jade','ultra'];
+  g.sounds.forEach(function(s,i){
+    var src=s.source.slice(0,s.source.lastIndexOf('.'));
+    var c=h('article',{'class':'label sound'+(i%4===3?' ultra':'')});
+    c.append(h('span',{'class':'eyebrow'},devName(src)+(s.firmware?' · '+s.firmware:'')),h('h3',null,s.title));
+    var chips=h('div',{'class':'chips'});s.on.forEach(function(p){chips.append(h('span',{'class':'chip'},devName(p)))});c.append(chips);
+    var dl=h('dl');s.settings.forEach(function(x){dl.append(h('dt',null,devName(x.device)),h('dd',null,x.text))});c.append(dl);
+    c.append(h('p',{'class':'listen'},s.listen));
+    var b=h('button',{type:'button','class':'primary'},'Patch it');b.addEventListener('click',function(){applySound(s)});c.append(b);
+    sounds.append(c);
+  });
+}
+getJSON('../../data/pedal-guide.json').then(function(g){GUIDE=g;renderGuide(g);if(aboutEl.dataset.id)showAbout(aboutEl.dataset.id)})
+  .catch(function(){document.getElementById('sounds').replaceChildren(h('p',{'class':'hint'},'The pedal guide loads from data/pedal-guide.json over http. Open this page through a server, or on the published site.'))});
 
 /* ---------- bodies in the palette ---------- */
 (function(){var b=document.getElementById('bodies');['fm1','td3','volca','mono','pink','beat'].forEach(function(id){var d=D[id];b.insertAdjacentHTML('beforeend','<div class="label sw"><i style="background:'+d.body+'"></i><div><b>'+d.name+'</b><span>'+d.body+'</span></div></div>')})})();

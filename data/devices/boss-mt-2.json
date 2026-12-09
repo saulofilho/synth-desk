@@ -1,0 +1,73 @@
+{
+  "id": "boss-mt-2",
+  "name": "MT-2 Metal Zone",
+  "maker": "BOSS",
+  "kind": "pedal",
+  "family": "drive",
+  "teaches": "High-gain distortion with a strong EQ: HIGH, LOW, MIDDLE and a sweepable MID FREQ.",
+  "body": "#262626",
+  "ink": "#E5432A",
+  "size": {
+    "w": 88,
+    "h": 155,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 70,
+      "note": "Guitar-level input, 1/4-inch.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "out",
+      "label": "OUTPUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 70,
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "eq",
+      "label": "EQUALIZER",
+      "does": "HIGH and LOW (±15 dB), MIDDLE with MID FREQ from 200 Hz to 5 kHz.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "dist",
+      "label": "DIST",
+      "does": "How much distortion.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "lessons": [
+    "Sweep MID FREQ with MIDDLE turned up: it is a band-pass filter you can play, like CUTOFF on the TD-3."
+  ]
+}

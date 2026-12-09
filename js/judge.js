@@ -7,7 +7,7 @@ export const WORKS = 'works';
 export const CARE = 'care';
 export const NO = 'no';
 
-const SIGNAL_NAMES = { audio: 'sound', midi: 'MIDI', usb: 'USB', sync: 'sync', cv: 'CV', gate: 'gate' };
+const SIGNAL_NAMES = { audio: 'sound', midi: 'MIDI', usb: 'USB', sync: 'sync', cv: 'CV', gate: 'gate', exp: 'expression or footswitch' };
 
 // Why two different signals do not meet. Keys are "from>to", after orienting output to input.
 const MISMATCH = {
@@ -89,16 +89,32 @@ function judgeMidi(from, to) {
   return { verdict: WORKS, reason: `${c1.replace('TRS-', 'TRS type ')} on both sides.` };
 }
 
-function judgeAudio(from, to) {
+// "3.5mm-TRS" → "3.5", "6.35mm" → "6.35", anything else → null (unknown).
+function plugSize(connector) {
+  if (!connector) return null;
+  if (connector.startsWith('3.5')) return '3.5';
+  if (connector.startsWith('6.35')) return '6.35';
+  return null;
+}
+
+function audioReason(from, to) {
   if (to.jack.through === 'filter') {
-    return {
-      verdict: WORKS,
-      reason: `The sound goes through the ${to.device.name} filter. A headphone output is hot for a filter input: turn the volume down first.`,
-    };
+    return `The sound goes through the ${to.device.name} filter. A headphone output is hot for a filter input: turn the volume down first.`;
   }
-  if (to.device.role === 'mixer') return { verdict: WORKS, reason: 'One mixer channel for this device.' };
-  if (to.device.role === 'listener') return { verdict: WORKS, reason: 'Straight into the headphones. Start with the volume low.' };
-  return { verdict: WORKS, reason: 'Sound out into sound in.' };
+  if (to.device.kind === 'pedal') {
+    if (from.device.kind === 'pedal') return `Pedal into pedal: the ${from.device.name} feeds the ${to.device.name}, the classic chain.`;
+    return `Into the ${to.device.name}. Pedals expect guitar level, so turn the ${from.device.name} down before it goes in.`;
+  }
+  if (to.device.role === 'mixer') return 'One mixer channel for this device.';
+  if (to.device.role === 'listener') return 'Straight into the headphones. Start with the volume low.';
+  return 'Sound out into sound in.';
+}
+
+function judgeAudio(from, to) {
+  const s1 = plugSize(from.jack.connector);
+  const s2 = plugSize(to.jack.connector);
+  const plugs = s1 && s2 && s1 !== s2 ? ' Use a cable with a 3.5 mm plug on one end and a 6.35 mm (1/4-inch) plug on the other.' : '';
+  return { verdict: WORKS, reason: audioReason(from, to) + plugs };
 }
 
 function core(a, b) {
@@ -122,6 +138,16 @@ function core(a, b) {
 
   const s1 = from.jack.signal;
   const s2 = to.jack.signal;
+
+  if (s1 === 'exp' || s2 === 'exp') {
+    if (s1 === 'exp' && s2 === 'exp') return { verdict: NO, reason: 'Two control inputs: both wait for a pedal that is not there.' };
+    const exp = s2 === 'exp' ? to : from;
+    const other = s2 === 'exp' ? s1 : s2;
+    return {
+      verdict: NO,
+      reason: `${exp.jack.label} on the ${exp.device.name} takes an expression pedal or a footswitch, not ${SIGNAL_NAMES[other]}. Nothing on this desk sends that yet.`,
+    };
+  }
 
   if (isControlVoltage(s1)) {
     if (isControlVoltage(s2)) return judgeVoltage(from, to) || { verdict: WORKS, reason: `${SIGNAL_NAMES[s1]} into ${SIGNAL_NAMES[s2]}.` };

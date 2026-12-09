@@ -1,0 +1,96 @@
+{
+  "id": "fender-chorus",
+  "name": "Chorus",
+  "maker": "Fender",
+  "kind": "pedal",
+  "family": "modulation",
+  "teaches": "Modulation: a short delay whose time an LFO moves, mixed with the dry sound. The same idea as vibrato, doubled.",
+  "body": "#8E9AAE",
+  "ink": "#103E45",
+  "size": {
+    "w": 77,
+    "h": 142,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "t",
+      "x": 20,
+      "y": 0,
+      "status": "confirmed",
+      "source": "photo-pedal-chorus"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "t",
+      "x": 57,
+      "y": 0,
+      "status": "confirmed",
+      "source": "photo-pedal-chorus"
+    }
+  ],
+  "controls": [
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "does": "How far the LFO moves the delay: how wide the wobble.",
+      "status": "confirmed",
+      "source": "photo-pedal-chorus"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "does": "How fast the LFO moves.",
+      "status": "confirmed",
+      "source": "photo-pedal-chorus"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "photo-pedal-chorus"
+    },
+    {
+      "id": "type",
+      "label": "TYPE",
+      "does": "Switch between two chorus voicings.",
+      "status": "confirmed",
+      "source": "photo-pedal-chorus"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Switch between a darker and a brighter tone.",
+      "status": "confirmed",
+      "source": "photo-pedal-chorus"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "photo-pedal-chorus"
+    }
+  ],
+  "lessons": [
+    "Put the Stylophone pink through it: DEPTH at half, RATE slow. The thin square wave gets wide.",
+    "Turn RATE up until it becomes vibrato: that is the same LFO as the Stylophone's vibrato switch.",
+    "Flip TYPE and TONE and listen for what changes."
+  ],
+  "note": "Hammertone-series look: blue-grey hammered paint, teal knobs. Jacks on the top end, next to the DC jack."
+}

@@ -1,0 +1,82 @@
+{
+  "id": "green-russian-big-muff",
+  "name": "Green Russian Big Muff π",
+  "maker": "Electro-Harmonix",
+  "kind": "pedal",
+  "family": "fuzz",
+  "teaches": "Fuzz, in the warmer and smoother voicing of the Russian-made Big Muffs.",
+  "body": "#6F7F55",
+  "ink": "#141914",
+  "size": {
+    "w": 84,
+    "h": 136,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 84,
+      "y": 95,
+      "status": "confirmed",
+      "source": "photo-pedal-greenmuff"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 95,
+      "status": "confirmed",
+      "source": "photo-pedal-greenmuff"
+    }
+  ],
+  "controls": [
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "photo-pedal-greenmuff"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Bassy to bright, mids scooped.",
+      "status": "confirmed",
+      "source": "photo-pedal-greenmuff"
+    },
+    {
+      "id": "sustain",
+      "label": "SUSTAIN",
+      "does": "How much gain goes into the clipping.",
+      "status": "confirmed",
+      "source": "photo-pedal-greenmuff"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "photo-pedal-greenmuff"
+    }
+  ],
+  "lessons": [
+    "Put the monotron DELAY through it: the ribbon siren becomes a howl.",
+    "Set the same knobs as on the silver Big Muff and switch between them: hear the voicing.",
+    "Lower SUSTAIN until it is almost clean: fuzz starts as gentle clipping."
+  ],
+  "note": "Small olive-green enclosure; the text ОВЕРДРАЙВ means overdrive."
+}

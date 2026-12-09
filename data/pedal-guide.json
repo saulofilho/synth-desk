@@ -1,0 +1,246 @@
+{
+  "chain": {
+    "order": [
+      "mxr-hybrid-fuzz",
+      "green-russian-big-muff",
+      "big-muff-pi",
+      "boss-sd-1",
+      "boss-ds-2",
+      "boss-mt-2",
+      "boss-ph-3",
+      "fender-chorus",
+      "boss-rv-6"
+    ],
+    "stages": [
+      {
+        "stage": "Fuzz",
+        "pedals": [
+          "mxr-hybrid-fuzz",
+          "green-russian-big-muff",
+          "big-muff-pi"
+        ],
+        "why": "First, so the fuzz meets the raw signal: fuzz circuits react to what feeds them and turn mushy after other pedals. Use one fuzz at a time."
+      },
+      {
+        "stage": "Overdrive",
+        "pedals": [
+          "boss-sd-1"
+        ],
+        "why": "Gentle clipping. On its own it adds bite; switched on in front of a distortion it works as a boost that tightens it."
+      },
+      {
+        "stage": "Distortion",
+        "pedals": [
+          "boss-ds-2",
+          "boss-mt-2"
+        ],
+        "why": "The heavy gain. After the overdrive, so the SD-1 can push them, and before modulation and space."
+      },
+      {
+        "stage": "Modulation",
+        "pedals": [
+          "boss-ph-3",
+          "fender-chorus"
+        ],
+        "why": "After the gain: a phaser or a chorus moving a distorted sound stays smooth. Before the gain, the distortion would flatten the movement."
+      },
+      {
+        "stage": "Space",
+        "pedals": [
+          "boss-rv-6"
+        ],
+        "why": "Last: the room goes around everything. A reverb in front of a fuzz becomes a wash of noise."
+      }
+    ],
+    "notes": [
+      "Synths are louder than guitars. Start with the synth's volume low and raise it until the first pedal starts to react.",
+      "A pedal that is off passes the sound through, so the whole chain can stay cabled while you switch pedals on and off.",
+      "The synths have 3.5 mm outputs and the pedals 6.35 mm (1/4-inch) jacks: one cable with a plug of each size goes from the synth to the first pedal.",
+      "All nine run on 9 V DC, centre negative. A daisy chain powers them; if you hear hum or whine, give the RV-6 an isolated output of its own.",
+      "The RV-6 is stereo. Plug the chain into INPUT A (MONO); OUTPUT A alone is mono, A and B together are stereo."
+    ]
+  },
+  "sounds": [
+    {
+      "id": "fuzz-acid",
+      "title": "Fuzz acid",
+      "source": "td3.out",
+      "on": [
+        "big-muff-pi"
+      ],
+      "settings": [
+        {
+          "device": "td3",
+          "text": "Saw wave, CUTOFF low, RESONANCE high, ENVELOPE high, short DECAY"
+        },
+        {
+          "device": "big-muff-pi",
+          "text": "SUSTAIN at 1 o'clock, TONE at 11, VOLUME at 10"
+        }
+      ],
+      "listen": "The 303 squelch turns into a thick fuzz bass, and the filter sweep still moves inside the fuzz.",
+      "firmware": null
+    },
+    {
+      "id": "dub-spring",
+      "title": "Dub siren in a spring",
+      "source": "monotron.phones",
+      "on": [
+        "boss-rv-6"
+      ],
+      "settings": [
+        {
+          "device": "monotron",
+          "text": "LFO switch on square, RATE slow, INT. halfway, FEEDBACK at 2 o'clock; hold the ribbon"
+        },
+        {
+          "device": "boss-rv-6",
+          "text": "SPRING, E.LEVEL at 1 o'clock, TIME at 2 o'clock, TONE at noon"
+        }
+      ],
+      "listen": "The two-tone siren repeats in the monotron's echo and splashes in the spring, like a dub mixing desk.",
+      "firmware": "RIDDIM"
+    },
+    {
+      "id": "wide-stylophone",
+      "title": "Wide Stylophone",
+      "source": "stylophone-s1.out",
+      "on": [
+        "fender-chorus",
+        "boss-rv-6"
+      ],
+      "settings": [
+        {
+          "device": "fender-chorus",
+          "text": "DEPTH at 2 o'clock, RATE at 10, LEVEL at noon; try both TYPE positions"
+        },
+        {
+          "device": "boss-rv-6",
+          "text": "HALL, E.LEVEL at noon, TIME at 1 o'clock"
+        }
+      ],
+      "listen": "The thin square wave gets wide and soft; the chorus is a slow detune, the hall puts it in a room.",
+      "firmware": null
+    },
+    {
+      "id": "shoegaze-pad",
+      "title": "Shoegaze FM pad",
+      "source": "volca-fm2.phones",
+      "on": [
+        "green-russian-big-muff",
+        "fender-chorus",
+        "boss-rv-6"
+      ],
+      "settings": [
+        {
+          "device": "volca-fm2",
+          "text": "A soft pad program, POLY, hold a chord"
+        },
+        {
+          "device": "green-russian-big-muff",
+          "text": "SUSTAIN at noon, TONE at 10, VOLUME at 10"
+        },
+        {
+          "device": "fender-chorus",
+          "text": "DEPTH at 3 o'clock, RATE slow"
+        },
+        {
+          "device": "boss-rv-6",
+          "text": "SHIMMER, E.LEVEL at 2 o'clock, TIME at 3 o'clock"
+        }
+      ],
+      "listen": "A wall: the fuzz thickens the chord, the chorus makes it swim, the shimmer adds an octave above.",
+      "firmware": null
+    },
+    {
+      "id": "crunch-epiano",
+      "title": "Crunchy electric piano",
+      "source": "volca-fm2.phones",
+      "on": [
+        "boss-sd-1",
+        "boss-rv-6"
+      ],
+      "settings": [
+        {
+          "device": "volca-fm2",
+          "text": "An electric piano program"
+        },
+        {
+          "device": "boss-sd-1",
+          "text": "DRIVE at 9 o'clock, TONE at noon, LEVEL at noon"
+        },
+        {
+          "device": "boss-rv-6",
+          "text": "PLATE, E.LEVEL at 11 o'clock"
+        }
+      ],
+      "listen": "The FM piano growls a little on hard notes, like a real one through a small amp.",
+      "firmware": "RIDDIM"
+    },
+    {
+      "id": "industrial-beat",
+      "title": "Industrial beat",
+      "source": "stylophone-beat.out",
+      "on": [
+        "boss-mt-2"
+      ],
+      "settings": [
+        {
+          "device": "stylophone-beat",
+          "text": "TEC kit, a kick and snare loop"
+        },
+        {
+          "device": "boss-mt-2",
+          "text": "DIST at 1 o'clock, LOW +10, HIGH +5, MIDDLE −10; then sweep MID FREQ"
+        }
+      ],
+      "listen": "The little drum machine turns into a factory. Sweeping MID FREQ works like a filter you play by hand.",
+      "firmware": null
+    },
+    {
+      "id": "phased-chip-lead",
+      "title": "Phased chip lead",
+      "source": "fm1.out",
+      "on": [
+        "boss-ds-2",
+        "boss-ph-3"
+      ],
+      "settings": [
+        {
+          "device": "fm1",
+          "text": "A square-wave lead (FLIPERAMA's PULSO chip, or any bright preset)"
+        },
+        {
+          "device": "boss-ds-2",
+          "text": "Mode I, DIST at 10 o'clock, TONE at noon"
+        },
+        {
+          "device": "boss-ph-3",
+          "text": "STEP mode, RES at 2 o'clock; hold the pedal to tap the tempo"
+        }
+      ],
+      "listen": "The lead gets an edge from the DS-2, and the phaser's step mode chops it into a rhythm.",
+      "firmware": "FLIPERAMA"
+    },
+    {
+      "id": "gritty-808",
+      "title": "Gritty 808",
+      "source": "fm1.out",
+      "on": [
+        "mxr-hybrid-fuzz"
+      ],
+      "settings": [
+        {
+          "device": "fm1",
+          "text": "A long 808 bass (BAILE's 808 kit)"
+        },
+        {
+          "device": "mxr-hybrid-fuzz",
+          "text": "FUZZ at 9 o'clock, VOLUME at noon"
+        }
+      ],
+      "listen": "A little fuzz adds harmonics on top of the sub, so the bass reads on small speakers too.",
+      "firmware": "BAILE"
+    }
+  ]
+}

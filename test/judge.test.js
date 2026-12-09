@@ -55,6 +55,20 @@ test('the nanoKEY2 reaches the synths only through the computer', () => {
   expect('nanokey2.usb', 'fm1.usb', NO, /neither is a host/);
 });
 
+test('pedals: synths go in turned down, pedals chain, plugs of two sizes need the right cable', () => {
+  expect('td3.out', 'big-muff-pi.in', WORKS, /guitar level/);
+  expect('stylophone-s1.out', 'fender-chorus.in', WORKS, /3\.5 mm plug on one end and a 6\.35 mm/);
+  expect('big-muff-pi.out', 'boss-rv-6.inA', WORKS, /classic chain/);
+  expect('boss-rv-6.outA', 'mixer.in1', WORKS, /mixer channel.*6\.35 mm/);
+  expect('fender-chorus.out', 'boss-sd-1.out', NO, /Two outputs/);
+});
+
+test('EXP, CTL and REMOTE jacks take a pedal or a footswitch, nothing on the desk', () => {
+  expect('td3.out', 'boss-ph-3.exp', NO, /expression pedal or a footswitch, not sound/);
+  expect('td3.gate', 'boss-ds-2.remote', NO, /not gate/);
+  expect('boss-ph-3.exp', 'boss-rv-6.exp', NO, /Two inputs|Two control inputs/);
+});
+
 test('the TD-3 gate into the volca sync is care, not danger', () => {
   expect('td3.gate', 'volca-fm2.syncin', CARE, /up to 20 V.*one step per note/);
 });

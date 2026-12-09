@@ -1,0 +1,117 @@
+{
+  "id": "boss-rv-6",
+  "name": "RV-6 Reverb",
+  "maker": "BOSS",
+  "kind": "pedal",
+  "family": "space",
+  "teaches": "Reverb: many echoes so close they become a room. Stereo in and out.",
+  "body": "#2E2F33",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 88,
+    "h": 155,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "user-2026-12-09"
+  },
+  "jacks": [
+    {
+      "id": "inA",
+      "label": "INPUT A (MONO)",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 70,
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "inB",
+      "label": "INPUT B",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 100,
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "outA",
+      "label": "OUTPUT A (MONO)",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 70,
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "outB",
+      "label": "OUTPUT B",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 100,
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "exp",
+      "label": "EXP",
+      "signal": "exp",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 88,
+      "y": 40,
+      "note": "For an expression pedal.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "E.LEVEL",
+      "does": "How much reverb is mixed in.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Dark to bright.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "time",
+      "label": "TIME",
+      "does": "How long the reverb rings.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "does": "MODULATE, SPRING, PLATE, HALL, ROOM, +DELAY, SHIMMER, DYNAMIC.",
+      "status": "confirmed",
+      "source": "photo-pedal-boss"
+    }
+  ],
+  "lessons": [
+    "Put the monotron DELAY through it on SPRING: with RIDDIM in mind, that is the dub spring tank.",
+    "Try SHIMMER on the volca fm2's pads: the reverb adds an octave above."
+  ]
+}
