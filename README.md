@@ -48,8 +48,9 @@ and its share preview.
 
 ## Look
 
-The site looks like an old label catalogue: cream paper (ultramarine at night), ink frames with a double rule,
-stamps and stripes, condensed caps with one script word. The shared stylesheet is `assets/label.css`. The look follows
+The site looks like an old label catalogue in sober colours: warm grey paper (graphite at night), one sand accent,
+ink frames with a double rule, stamps and stripes, condensed caps with one script word. The desk is a dark mat where
+the cables glow in four fluorescent signal colours. The shared stylesheet is `assets/label.css`. The look follows
 a reference the project owner picked, the kretek label book by Grafis Nusantara and Satu Collective, without copying
 any of its artwork.
 

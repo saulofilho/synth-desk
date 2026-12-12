@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="canonical" href="https://saulofilho.github.io/synth-desk/research/guide-v0.html">
-<meta name="theme-color" content="#3A2DB8">
+<meta name="theme-color" content="#16181B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SYNTH DESK">
 <meta property="og:title" content="Six-Synth Desk">
@@ -45,8 +45,8 @@ section{display:grid;gap:22px}
 .sw.all{background:linear-gradient(90deg,var(--audio) 33%,var(--midi) 33% 66%,var(--sync) 66%)}
 
 /* the plate */
-.board{background:var(--paper2);border:2px solid var(--edge);border-radius:12px;overflow-x:auto;
-  box-shadow:inset 0 0 0 6px var(--paper2),inset 0 0 0 8px var(--edge),5px 5px 0 var(--edge)}
+.board{background:var(--mat);border:2px solid var(--edge);border-radius:12px;overflow-x:auto;
+  box-shadow:inset 0 0 0 6px var(--mat),inset 0 0 0 7px #3A3E44,5px 5px 0 var(--edge)}
 .board svg{display:block;min-width:820px;width:100%;height:auto}
 svg text{font-family:var(--mono);fill:var(--ink)}
 svg .dev rect.box{fill:var(--card);stroke:var(--edge);stroke-width:2}
@@ -56,6 +56,7 @@ svg .jl{font-size:10.5px;fill:var(--muted)}
 svg .cable{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .2s;filter:drop-shadow(1.5px 1.5px 0 var(--edge))}
 svg .cable.audio{stroke:var(--audio)} svg .cable.midi{stroke:var(--midi)} svg .cable.sync{stroke:var(--sync)}
 svg .cable.alt{stroke-dasharray:6 6}
+svg .cable.audio{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--audio))} svg .cable.midi{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--midi))} svg .cable.sync{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--sync))}
 svg .jack{stroke-width:2.6;fill:#0B0F13}
 svg .jack.audio{stroke:var(--audio)} svg .jack.midi{stroke:var(--midi)} svg .jack.sync{stroke:var(--sync)}
 svg .tag rect{fill:var(--card);stroke:var(--edge);stroke-width:1.5}
@@ -93,7 +94,7 @@ td .no{color:var(--muted)}
 /* recipes */
 .recipes{display:grid;gap:24px}
 .recipe{background:var(--card);border:2px solid var(--edge);border-radius:10px;box-shadow:4px 4px 0 var(--edge);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
-.recipe .fig{border-right:2px solid var(--edge);background:var(--paper2);padding:18px;display:grid;align-content:center;overflow-x:auto}
+.recipe .fig{border-right:2px solid var(--edge);background:var(--mat);padding:18px;display:grid;align-content:center;overflow-x:auto}
 .recipe .fig svg{width:100%;min-width:420px;height:auto;display:block}
 .recipe .txt{padding:22px;display:grid;gap:12px;align-content:start;min-width:0}
 .recipe .txt p{color:var(--muted);font-size:.95rem}
@@ -105,7 +106,7 @@ svg.mini .n .t{font-family:var(--display);font-weight:900;font-size:16px;text-tr
 svg.mini .n .s{fill:var(--muted);font-size:10px}
 svg.mini .e{fill:none;stroke-width:3;filter:drop-shadow(1px 1px 0 var(--edge))}
 svg.mini .e.audio{stroke:var(--audio)} svg.mini .e.midi{stroke:var(--midi)} svg.mini .e.sync{stroke:var(--sync)}
-svg.mini .el{font-size:10px;fill:var(--ink)}
+svg.mini .el{font-size:10px;fill:#E9E6DF}
 svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mini .ah.sync{fill:var(--sync)}
 
 /* firmwares */
@@ -149,7 +150,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
   <div class="head">
     <span class="eyebrow">The whole desk</span>
     <h2 id="desk">How it all connects</h2>
-    <p>Vermilion is sound, chrome yellow is MIDI (notes and digital clock), green is sync (analog clock, one pulse per beat). Pick a type to see only those cables.</p>
+    <p>Fluorescent orange is sound, yellow is MIDI (notes and digital clock), green is sync (analog clock, one pulse per beat). Pick a type to see only those cables.</p>
   </div>
   <div class="controls" role="group" aria-label="Show cables">
     <button type="button" id="f-all" data-f="all" aria-pressed="true"><span class="sw all"></span>All</button>

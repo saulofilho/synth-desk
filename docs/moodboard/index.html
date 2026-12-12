@@ -9,7 +9,7 @@
 <link rel="icon" href="../../assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
 <link rel="canonical" href="https://saulofilho.github.io/synth-desk/docs/moodboard/">
-<meta name="theme-color" content="#3A2DB8">
+<meta name="theme-color" content="#16181B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SYNTH DESK">
 <meta property="og:title" content="SYNTH DESK — mood board">
@@ -45,8 +45,8 @@ header.top{display:grid;gap:18px}
 /* prototype */
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .toolbar .sep{width:2px;height:30px;background:var(--edge);margin:0 4px}
-.board{background:var(--paper2);border:2px solid var(--edge);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;
-  box-shadow:inset 0 0 0 6px var(--paper2),inset 0 0 0 8px var(--edge),5px 5px 0 var(--edge)}
+.board{background:var(--mat);border:2px solid var(--edge);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  box-shadow:inset 0 0 0 6px var(--mat),inset 0 0 0 7px #3A3E44,5px 5px 0 var(--edge)}
 .board svg{display:block;width:100%;min-width:920px;height:auto;touch-action:manipulation}
 .readout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
 @media (max-width:760px){.readout{grid-template-columns:1fr}}
@@ -79,6 +79,10 @@ svg text{font-family:var(--mono)}
 .cable,.isocable{fill:none;stroke-width:5;stroke-linecap:round;pointer-events:none;filter:drop-shadow(1.5px 1.5px 0 var(--edge))}
 .cable.audio{stroke:var(--audio)} .cable.midi,.cable.usb{stroke:var(--midi)} .cable.sync{stroke:var(--sync)} .cable.cv{stroke:var(--cv)}
 .cable.care{stroke-dasharray:12 7}
+.cable.audio,.isocable[stroke="var(--audio)"]{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--audio))}
+.cable.midi,.cable.usb,.isocable[stroke="var(--midi)"]{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--midi))}
+.cable.sync,.isocable[stroke="var(--sync)"]{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--sync))}
+.cable.cv,.isocable[stroke="var(--cv)"]{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--cv))}
 .flow{fill:none;stroke-width:2.2;stroke-linecap:round;stroke:var(--edge);stroke-dasharray:2 16;pointer-events:none;animation:flow var(--beat,.5s) linear infinite}
 @keyframes flow{to{stroke-dashoffset:-18}}
 .chit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
@@ -217,7 +221,7 @@ svg text{font-family:var(--mono)}
     <div id="tri" hidden><canvas id="tric" aria-label="The desk in 3D. Drag to turn, tap a device to open its panel."></canvas><p class="fallback" id="trimsg" hidden></p></div>
   </div>
   <div class="readout">
-    <div class="label verdict" id="verdict" aria-live="polite"><span class="mono">The judge</span><span class="v">Pick a jack</span><span class="msg">The rings are coloured by signal: vermilion is sound, chrome yellow is MIDI and USB, green is sync, pink is CV and gate.</span></div>
+    <div class="label verdict" id="verdict" aria-live="polite"><span class="mono">The judge</span><span class="v">Pick a jack</span><span class="msg">The rings and cables are fluorescent by signal: orange is sound, yellow is MIDI and USB, green is sync, pink is CV and gate.</span></div>
     <div class="label status"><span class="mono">On the desk now</span><ul id="status"></ul></div>
   </div>
   <div class="label about" id="about" aria-live="polite" hidden></div>
@@ -253,9 +257,9 @@ svg text{font-family:var(--mono)}
 
 <section aria-labelledby="colours">
   <div class="head">
-    <span class="script">printed in four inks</span>
+    <span class="script">sober ground, fluorescent cables</span>
     <h2 id="colours">Colours are signals</h2>
-    <p class="lead">The catalogue prints on cream, or on ultramarine at night. Four inks say what kind of signal is in a cable and nothing else uses them for that. Verdicts are stamps, told apart by their shape and their word. The devices keep the body colour they really have.</p>
+    <p class="lead">The page prints on warm grey by day and graphite at night, with one sand accent. The desk is a dark mat in both, so the four fluorescent inks of the cables are the brightest things on the page, and nothing else uses them. Verdicts are stamps, told apart by their shape and their word. The devices keep the body colour they really have.</p>
   </div>
   <div class="groupname">Signals</div>
   <div class="sws">
@@ -270,8 +274,10 @@ svg text{font-family:var(--mono)}
   </div>
   <div class="groupname">Grounds</div>
   <div class="sws">
-    <div class="label sw"><i style="background:var(--paper)"></i><div><b>Paper</b><span>cream by day, ultramarine at night</span></div></div>
-    <div class="label sw"><i style="background:var(--ultra)"></i><div><b>Ultramarine</b><span>masthead, cover, plates</span></div></div>
+    <div class="label sw"><i style="background:var(--paper)"></i><div><b>Paper</b><span>warm grey by day, graphite at night</span></div></div>
+    <div class="label sw"><i style="background:var(--ultra)"></i><div><b>Graphite</b><span>masthead, cover, plates</span></div></div>
+    <div class="label sw"><i style="background:var(--mat)"></i><div><b>Mat</b><span>the desk, in both themes</span></div></div>
+    <div class="label sw"><i style="background:var(--chrome)"></i><div><b>Sand</b><span>the one interface accent</span></div></div>
     <div class="label sw"><i style="background:var(--ink)"></i><div><b>Ink</b><span>text, frames, the print offset</span></div></div>
   </div>
   <div class="groupname">Bodies (from your photos, 2026-11-29)</div>
@@ -784,7 +790,7 @@ function sigVar(kind){return 'var(--'+(kind==='usb'?'midi':kind)+')'}
 function drawIso(){
   var s=isoSvg;while(s.firstChild)s.removeChild(s.firstChild);
   function poly(pts,fill){return el('polygon',{points:pts.map(function(p){return p.join(',')}).join(' '),fill:fill,stroke:'var(--edge)','stroke-width':1.2,'stroke-linejoin':'round'},s)}
-  poly([isoP(-40,-40,0),isoP(1240,-40,0),isoP(1240,1040,0),isoP(-40,1040,0)],'var(--card)');
+  poly([isoP(-40,-40,0),isoP(1240,-40,0),isoP(1240,1040,0),isoP(-40,1040,0)],'#2A2E33');
   var sc=ISO.sc;
   DEV.slice().sort(function(a,b){return(a.x+a.y)-(b.x+b.y)}).forEach(function(d){
     var z=hz(d),x0=d.x,y0=d.y,x1=d.x+d.w,y1=d.y+d.h;
@@ -854,7 +860,7 @@ function init3D(){
   sc.onerror=function(){triSay('The 3D needs Three.js from the internet. Offline, use views A and B.')};
   document.head.appendChild(sc);
 }
-var KC={audio:'#E5432A',midi:'#E8A800',usb:'#E8A800',sync:'#1E8A5F',cv:'#D9518B'};
+var KC={audio:'#FF5E1A',midi:'#E4FF1A',usb:'#E4FF1A',sync:'#2BFF88',cv:'#FF2FA0'};
 /* view A's panel becomes an image for the block's lid (system fonts inside the image) */
 function panelTexture(d,cb){
   var s=document.createElementNS(NS,'svg');
@@ -875,7 +881,7 @@ function build3D(){
   scene.add(new T.HemisphereLight(0xe6eeff,0x40362c,.95));
   var dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(-4,10,6);scene.add(dl);
   var U=.01,OX=-6,OZ=-5;
-  var table=new T.Mesh(new T.BoxGeometry(13.2,.2,11),new T.MeshStandardMaterial({color:0x7f8f9b,roughness:.95}));
+  var table=new T.Mesh(new T.BoxGeometry(13.2,.2,11),new T.MeshStandardMaterial({color:0x2a2e33,roughness:.95}));
   table.position.set(0,-.1,0);scene.add(table);
   var pick=[];
   DEV.forEach(function(d){

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>SYNTH DESK</title>
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="#3A2DB8" stroke="#1C1747" stroke-width="2"/>
-  <rect x="5" y="5" width="54" height="54" rx="10" fill="none" stroke="#F3E7CC" stroke-width="1.5"/>
-  <g fill="none" stroke-width="6" stroke-linecap="round" transform="translate(1.2 1.2)" stroke="#1C1747">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#1E2124" stroke="#08090A" stroke-width="2"/>
+  <rect x="5" y="5" width="54" height="54" rx="10" fill="none" stroke="#D8C28E" stroke-width="1.5" stroke-opacity=".7"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round" transform="translate(1.2 1.2)" stroke="#000">
     <path d="M11 21 C23 21 25 30 36 28 S49 19 53 21"/><path d="M11 33 C21 33 28 40 39 37 S50 32 53 33"/><path d="M11 45 C19 45 32 51 43 48 S52 44 53 45"/>
   </g>
-  <path d="M11 21 C23 21 25 30 36 28 S49 19 53 21" fill="none" stroke="#E5432A" stroke-width="6" stroke-linecap="round"/>
-  <path d="M11 33 C21 33 28 40 39 37 S50 32 53 33" fill="none" stroke="#F2B705" stroke-width="6" stroke-linecap="round"/>
-  <path d="M11 45 C19 45 32 51 43 48 S52 44 53 45" fill="none" stroke="#4DB884" stroke-width="6" stroke-linecap="round"/>
+  <path d="M11 21 C23 21 25 30 36 28 S49 19 53 21" fill="none" stroke="#FF5E1A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M11 33 C21 33 28 40 39 37 S50 32 53 33" fill="none" stroke="#E4FF1A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M11 45 C19 45 32 51 43 48 S52 44 53 45" fill="none" stroke="#2BFF88" stroke-width="6" stroke-linecap="round"/>
 </svg>

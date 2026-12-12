@@ -70,10 +70,12 @@ It is a visual language only: no label, illustration or logo from the book is co
 
 Rules for every view:
 
-- **Paper and inks.** Cream paper by day, ultramarine at night; ink navy for text, frames and the print offset.
-  Labels come in ultramarine, vermilion, chrome yellow and green.
-- **Colours are signals**, always the same: vermilion = audio, chrome yellow = MIDI and USB, green = sync, pink = CV
-  and gate. Cables carry a small ink offset so the yellow reads on cream.
+- **Sober ground (since 2026-12-12).** Warm grey paper by day, graphite at night; graphite for the masthead, the
+  cover and dark labels; one sand accent for the interface (the current page, script words, focus). Light labels are
+  warm-grey tints with a sand top rule.
+- **The desk is a dark mat** in both themes, so the cables always sit on dark.
+- **Colours are signals**, fluorescent and always the same: orange = audio, yellow = MIDI and USB, green = sync,
+  pink = CV and gate. Nothing else on the page uses them. Cables carry a small black offset and a soft glow.
 - **Verdicts are stamps**, told apart by shape and word: a round stamp for works, a dashed one for care, a double
   rule for doesn't work.
 - **Devices keep their real body colour** (the FM-1 is lilac, the TD-3 yellow), but **no logos**: the name is set in
