@@ -1,6 +1,6 @@
 /* SYNTH DESK · the console
-   A mixing console drawn as an inked equipment panel: plates in an inked chassis, knurled knobs lit from the left,
-   faders in slots, hard contact shadows that fade into a halftone screen, 7-segment readouts and a VU meter. The
+   A grey mixing console from the eighties, drawn in ink: grained plates in a dark chassis, knurled knobs lit from the left,
+   faders in slots, hard contact shadows that fade into a halftone screen, red LED digits and a VU meter. The
    parts come from the console of Spectral Relief, the same author's sibling project.
    It owns no state: every knob, fader and key drives the plain HTML control it stands for (under "Precise controls")
    and follows it back, so both stay in step. */
@@ -8,7 +8,9 @@
 "use strict";
 const host = document.getElementById("console");
 if (!host) return;
-const INK = "#26282D", FACE = "#EEEDE9", PAPER = "#F6F5F1";
+const INK = "#1F2023", FACE = "#BEBEB9", PAPER = "#DAD9D3";
+const RED = "#B23A2E", MUSTARD = "#D09A34", BLUE = "#3E627F", LAMP = "#EBB548", WINDOW = "#EFDFAE";   // painted caps, lamps, backlit windows
+const LED = "#FF3A2B", LED_OFF = "#4A1A16", GLASS = "#190C0B";
 // a page without the controls (tools/share-card.html) still gets the drawing
 const STUB = { value: 80, min: 0, max: 100, options: [], addEventListener() {}, dispatchEvent() {}, click() {}, getAttribute() { return null; } };
 const $ = id => document.getElementById(id) || STUB;
@@ -126,7 +128,7 @@ function Knob(o) {
     }
     s += cylinder(c, k.r, z, z + k.h, k.rot, k.ridges);
     const top = z + k.h;
-    s += path(lift(circ(c, k.r), top), FACE, INK, 2);
+    s += path(lift(circ(c, k.r), top), k.cap || FACE, INK, 2);
     s += path(lift(circ(c, k.r * 0.7), top), "none", INK, 0.9);
     for (let i = 0; i < k.ridges; i += 2) {
       const a = k.rot + i * 2 * Math.PI / k.ridges;
@@ -152,18 +154,18 @@ function Knob(o) {
   return k;
 }
 
-function Key(o) {      // square legend key with chamfered cap; lit keys are inked and sit lower
+function Key(o) {      // square legend key with chamfered cap; lit keys glow and sit lower
   const k = add(Object.assign({ solid: true, z: 14, w: 118, h: 50, lit: false, down: false }, o));
   const zh = () => k.down ? 4 : k.lit ? k.z * 0.45 : k.z;
   k.render = () => {
     const h = zh(), sh = rect(k.x, k.y, k.w, k.h), inner = rect(k.x + 7, k.y + 7, k.w - 14, k.h - 14);
     let s = path(prism(sh, 0, h), INK);
     s += path([lp(sh[3], 1.5), lp(sh[0], 1.5), lp(sh[0], h - 1), lp(sh[3], h - 1)], PAPER);     // lit left side
-    s += path(lift(sh, h), k.lit ? INK : FACE, INK, 2);
-    s += path(lift(inner, h), k.lit ? INK : PAPER, k.lit ? PAPER : INK, 1);
-    sh.forEach((p, i) => s += ln(lp(p, h), lp(inner[i], h), k.lit ? PAPER : INK, 0.9));
+    s += path(lift(sh, h), k.lit ? k.lamp || LAMP : FACE, INK, 2);
+    s += path(lift(inner, h), k.lit ? k.lamp || LAMP : PAPER, INK, 1);
+    sh.forEach((p, i) => s += ln(lp(p, h), lp(inner[i], h), INK, 0.9));
     const c = lp([k.x + k.w / 2, k.y + k.h / 2 + 6.5], h);
-    s += T(c[0], c[1], k.label, 18, "middle", k.lit ? PAPER : INK);
+    s += T(c[0], c[1], k.label, 18, "middle", k.lit && k.lamp ? PAPER : INK);
     return s;
   };
   k.shadow = () => shadows(rect(k.x, k.y, k.w, k.h), zh());
@@ -195,7 +197,7 @@ function Led(o) {
   l.render = () => {
     const c = [l.x, l.y];
     let s = path(circ(c, l.r + 4), FACE, INK, 1.2) + path(prism(circ(c, l.r), 0, 5), INK);
-    s += path(lift(circ(c, l.r), 5), l.lit ? INK : PAPER, INK, 1.4);
+    s += path(lift(circ(c, l.r), 5), l.lit ? LED : PAPER, INK, 1.4);
     s += path(lift(circ([l.x - 2, l.y - 2], 1.8, 8), 5), l.lit ? PAPER : INK);
     return s;
   };
@@ -210,7 +212,7 @@ function Meter(o) {    // VU meter: raised bezel, paper window, arc scale; the n
   v.render = () => {
     const sh = rect(v.x, v.y, v.w, v.h), z = v.z, win = rect(v.x + 12, v.y + 12, v.w - 24, v.h - 24);
     let s = path(prism(sh, 0, z), INK) + path([lp(sh[3], 1), lp(sh[0], 1), lp(sh[0], z - 1), lp(sh[3], z - 1)], PAPER);
-    s += path(lift(sh, z), FACE, INK, 2) + path(lift(win, z), PAPER, INK, 1.4);
+    s += path(lift(sh, z), FACE, INK, 2) + path(lift(win, z), WINDOW, INK, 1.4);
     s += `<path d="${P(lift([win[0], win[1], [win[1][0] - 6, win[1][1] + 6], [win[0][0] + 6, win[0][1] + 6], [win[3][0] + 6, win[3][1] - 6], win[3]], z))}" fill="url(#ht-dense)"/>`;
     const c = v.pivot, n = 24;
     for (let i = 0; i <= n; i++) {
@@ -240,7 +242,7 @@ function Slot(o) {      // recessed legend window: dark when off (with the off l
     if (!s.on) return path(r, INK, INK, 2) + ln([s.x + 4, s.y + s.h - 4], [s.x + s.w - 4, s.y + s.h - 4], PAPER, 1)
       + ln([s.x + s.w - 4, s.y + 5], [s.x + s.w - 4, s.y + s.h - 4], PAPER, 0.7)
       + (s.off ? T(s.x + s.w / 2, s.y + s.h / 2 + 6, s.off, Math.min(17, s.h * 0.48), "middle", PAPER) : "");
-    return path(r, PAPER, INK, 2.2) + `<path d="${P([[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w - 4, s.y + 4], [s.x + 4, s.y + 4], [s.x + 4, s.y + s.h - 4], [s.x, s.y + s.h]])}" fill="${INK}"/>`
+    return path(r, WINDOW, INK, 2.2) + `<path d="${P([[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w - 4, s.y + 4], [s.x + 4, s.y + 4], [s.x + 4, s.y + s.h - 4], [s.x, s.y + s.h]])}" fill="${INK}"/>`
       + T(s.x + s.w / 2 + 2, s.y + s.h / 2 + 6.5, s.legend, Math.min(19, s.h * 0.52));
   };
   return s;
@@ -256,8 +258,8 @@ function seg7(x, y, w, h, ch, dp) {
   const segs = { a: H(L0, R0, T0), g: H(L0, R0, M0), d: H(L0, R0, B0), f: V(T0, M0, L0), b: V(T0, M0, R0), e: V(M0, B0, L0), c: V(M0, B0, R0) };
   const on = SEG[ch] || "";
   let s = "";
-  for (const k in segs) s += on.includes(k) ? path(segs[k], INK, INK, 0.6) : path(segs[k], "none", INK, 0.6);
-  if (dp) s += path(circ(sk([x + w + t * 0.9, B0]), t * 0.55, 10), INK);
+  for (const k in segs) s += on.includes(k) ? path(segs[k], LED, LED, 0.6) : path(segs[k], "none", LED_OFF, 0.8);
+  if (dp) s += path(circ(sk([x + w + t * 0.9, B0]), t * 0.55, 10), LED);
   return s;
 }
 function Display(o) {   // recessed window: bevelled frame, shaded inner walls, outlined segments
@@ -265,7 +267,7 @@ function Display(o) {   // recessed window: bevelled frame, shaded inner walls, 
   d.gap = d.dw * 0.32; d.W = 36 + d.n * d.dw + (d.n - 1) * d.gap; d.H = d.dh + 30;
   d.render = () => {
     const { x, y, W, H } = d, i = 9;
-    let s = path(rect(x, y, W, H), FACE, INK, 2.6) + path(rect(x + i, y + i, W - 2 * i, H - 2 * i), PAPER, INK, 1.2);
+    let s = path(rect(x, y, W, H), FACE, INK, 2.6) + path(rect(x + i, y + i, W - 2 * i, H - 2 * i), GLASS, INK, 1.2);
     [[x, y, i, i], [x + W, y, -i, i], [x, y + H, i, -i], [x + W, y + H, -i, -i]].forEach(q => s += ln([q[0], q[1]], [q[0] + q[2], q[1] + q[3]], INK, 1));
     s += `<path d="${P([[x + i, y + i], [x + W - i, y + i], [x + W - i - 5, y + i + 5], [x + i + 5, y + i + 5], [x + i + 5, y + H - i - 5], [x + i, y + H - i]])}" fill="url(#ht-dense)"/>`;
     const chars = [];
@@ -299,7 +301,7 @@ function Fader(o) {    // a cap that slides in a slot; the slot and its scale ar
   d.render = () => {
     const sh = cap(), z = d.z, y = cy();
     let s = path(prism(sh, 0, z), INK) + path([lp(sh[3], 1.5), lp(sh[0], 1.5), lp(sh[0], z - 1), lp(sh[3], z - 1)], PAPER);
-    s += path(lift(sh, z), FACE, INK, 2);
+    s += path(lift(sh, z), d.cap || FACE, INK, 2);
     for (const k of [-21, -15, -9, 9, 15, 21]) s += ln(lp([d.x - d.cw / 2 + 5, y + k], z), lp([d.x + d.cw / 2 - 5, y + k], z), INK, 1.1);
     return s + ln(lp([d.x - d.cw / 2, y], z), lp([d.x + d.cw / 2, y], z), INK, 4.6);
   };
@@ -337,10 +339,10 @@ const strips = [["fm1", "FM-1"], ["td3", "TD-3"], ["volca", "VOLCA"], ["mono", "
   const x = 100 + i * 156;
   if (i) ST += ln([x - 88, 78], [x - 88, 572], INK, 0.8);
   const lamp = Slot({ x: x - 62, y: 72, w: 124, h: 34, legend: name, off: name });
-  bind("tone-" + id, Knob({ x, y: 190, r: 24, h: 34 }));
+  bind("tone-" + id, Knob({ x, y: 190, r: 24, h: 34, cap: BLUE }));
   scale([x, 190], 33, 0.75 * Math.PI, 2.25 * Math.PI, ["", "", "", "", ""]);
   ST += T(x, 258, "TONE", 14);
-  const mute = key(x - 50, 276, "MUTE", press("mute-" + id), pressed("mute-" + id)); mute.w = 100; mute.h = 44;
+  const mute = key(x - 50, 276, "MUTE", press("mute-" + id), pressed("mute-" + id)); mute.lamp = RED; mute.w = 100; mute.h = 44;
   bind("vol-" + id, Fader({ x: x + 14, y0: 378, y1: 544 }));
   return { id, lamp };
 });
@@ -349,7 +351,7 @@ ST += ln([MXC - 92, 78], [MXC - 92, 572], INK, 2.4);
 const mLamp = Slot({ x: MXC - 62, y: 72, w: 124, h: 34, legend: "MASTER", off: "MASTER" });
 const sig = Led({ x: MXC, y: 196, r: 10 });
 ST += T(MXC, 258, "SIGNAL", 14) + mono(MXC, 300, "8 = UNITY", 10, "middle");
-bind("vol-master", Fader({ x: MXC + 14, y0: 378, y1: 544, cw: 56 }));
+bind("vol-master", Fader({ x: MXC + 14, y0: 378, y1: 544, cw: 56, cap: RED }));
 
 /* monitor */
 lineLabel(1172, 1566, 40, "MONITOR", 21);
@@ -375,7 +377,7 @@ lineLabel(40, 580, 658, "PATCH", 21);
 lineLabel(668, 1560, 658, "PEDAL SOUNDS", 21);
 const SN = 14, sel = $("sound-sel");
 const selAngles = n => Array.from({ length: n }, (_, i) => (0.75 + 1.5 * i / (n - 1)) * Math.PI);
-const pick = Knob({ x: 752, y: 744, r: 28, h: 38, mode: "detent", idx: 0, angles: selAngles(SN) });
+const pick = Knob({ x: 752, y: 744, r: 28, h: 38, cap: MUSTARD, mode: "detent", idx: 0, angles: selAngles(SN) });
 scale([752, 744], 38, 0.75 * Math.PI, 2.25 * Math.PI, ["1", "14"], SN - 1);
 const num = Display({ x: 846, y: 712, n: 2, dw: 24, dh: 36 });
 const title = Slot({ x: 966, y: 716, w: 400, h: 56, legend: "" });
@@ -397,14 +399,16 @@ svg.setAttribute("aria-label", "A mixing console. Drag a fader or a knob up or d
 svg.innerHTML = `<defs>${pats}
   <linearGradient id="g-face" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.55"/></linearGradient>
   <mask id="m-face" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#g-face)"/></mask>
-  <filter id="ink-print" x="-3%" y="-3%" width="106%" height="106%">
+  <filter id="ink-print" color-interpolation-filters="sRGB" x="-3%" y="-3%" width="106%" height="106%">
     <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="1" seed="7" result="n"/>
     <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
     <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="g"/>
     <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -10.6" result="speck"/>
-    <feComposite in="d" in2="speck" operator="out"/>
+    <feComposite in="d" in2="speck" operator="out" result="worn"/>
+    <feColorMatrix in="g" type="matrix" values="0 4 0 0 -1.45  0 4 0 0 -1.45  0 4 0 0 -1.45  0 0 0 0 0.13" result="grain"/>
+    <feComposite in="grain" in2="worn" operator="atop"/>
   </filter></defs>
-  <g transform="matrix(${MX.a} ${MX.b} ${MX.c} ${MX.d} 0 0)">${path(prism(CH, -17, 0), "#E5E4E0")}</g>
+  <g transform="matrix(${MX.a} ${MX.b} ${MX.c} ${MX.d} 0 0)">${path(prism(CH, -17, 0), "#979896")}</g>
   <g filter="url(#ink-print)"><g transform="matrix(${MX.a} ${MX.b} ${MX.c} ${MX.d} 0 0)">
   <g>${chassis}</g><g class="c-static">${ST}</g><g class="c-flat"></g>
   <g class="c-sh-long" fill="url(#ht-shadow)"></g><g class="c-sh-core" fill="${INK}"></g><g class="c-solids"></g></g></g>

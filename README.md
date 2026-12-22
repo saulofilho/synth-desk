@@ -51,11 +51,11 @@ and its share preview.
 
 ## Look
 
-The site is a mixing console printed in one ink, after the console of its sibling project
-[Spectral Relief](https://github.com/saulofilho/spectral-relief): paper plates with a screw in each corner, legends
-between two rules, keys that go dark when they are on, halftone shadows. At night only the room goes dark. The desk
-keeps its own colours on a dark mat, and the fluorescent inks belong to the signals alone. The shared stylesheet is
-`assets/console.css`; `assets/desk.css` is the front page's own.
+The site is a grey mixing console from the eighties: painted metal with grain, plates with a screw in each corner,
+legends between two rules, keys that light up amber, red LED digits, a warm VU meter and a red, mustard and blue stripe.
+The drawing comes from the console of its sibling project [Spectral Relief](https://github.com/saulofilho/spectral-relief).
+There is one theme, grey, by day and by night. The desk keeps its own colours on a dark mat, and the fluorescent inks
+belong to the signals alone. The shared stylesheet is `assets/console.css`; `assets/desk.css` is the front page's own.
 
 On the console, each synth has a tone knob, a mute and a fader, placed before its output jack, so turning a synth down
 also feeds its pedals more gently.

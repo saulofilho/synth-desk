@@ -65,27 +65,28 @@ views with nothing but its JSON.
 **Phone rule:** the 3D only loads when you tap the "3D" button (Three.js, about 600 KB). Without a network or WebGL,
 the button says why and the other two views keep working.
 
-**Look, decided 2026-12-22: the console.** The site is a mixing console printed in one ink, like the console of
+**Look, decided 2026-12-22: the console.** The site is a grey mixing console from the eighties, drawn like the console of
 Spectral Relief (it replaces the label catalogue of 2026-12-05). The site opens straight on the desk, with no cover. The
 desk drawings stay as they were. The shared stylesheet is `assets/console.css`; every page has the same masthead and
 navigation.
 
 Rules for every view:
 
-- **One ink on paper.** Plates with screws, legends between two rules, keys that go dark when on, halftone shadows. By
-  night the room goes dark and the plates stay paper.
+- **Grey metal with grain.** Mid-grey ground, lighter grey plates with screws, legends between two rules, keys that light
+  up amber (red for mute), red LED digits, warm backlit windows. The grain is fine enough to read text over.
+- **Flat paint for caps and the stripe:** red, mustard and blue, muted so they never pass for a signal.
 - **The console owns no state.** Every knob, fader and key drives a plain HTML control under "Precise controls", which
   is also the way in for the keyboard and for screen readers.
-- **The desk is a dark mat** in both themes, so the cables always sit on dark.
+- **The desk is a dark mat**, so the cables always sit on dark.
 - **Colours are signals**, fluorescent and always the same: orange = audio, yellow = MIDI and USB, green = sync,
   pink = CV and gate. Nothing else on the page uses them. Cables carry a small black offset and a soft glow.
-- **Verdicts are told by shape and word:** a paper window for works, a dashed one for care, a dark one for doesn't work.
+- **Verdicts are told by shape and word:** a backlit window for works, a dashed one for care, a dark one for doesn't work.
 - **Devices keep their real body colour** (the FM-1 is lilac, the TD-3 yellow), but **no logos**: the name is set in
   the project's typeface. The drawings are ours, made from your photos.
 - **No manufacturer photos.** Product photos belong to someone. Your own photos stay local (D5).
 - Type: **Archivo**, wide for titles and condensed for legends; **IBM Plex Mono** for jacks and values (V, mm, PPQN);
   **Big Shoulders Display** only for the device names on the desk drawings.
-- Light and dark both designed.
+- One theme, grey, whatever the system setting.
 
 The **Alpenglow Neon** style (from the mountain poster) could go on cover art for the README or the opener, if you
 want it. It is not proposed for the tool: the grain gets in the way of reading jacks.

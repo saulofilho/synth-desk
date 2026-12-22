@@ -1,27 +1,28 @@
 /* SYNTH DESK · shared look, "the console".
-   The site is a mixing console printed in one ink: paper-coloured plates with a screw in each corner, legends set
-   between two rules, keys that sit lower and turn dark when they are on, hard contact shadows and a halftone screen.
-   It follows the console of Spectral Relief, the same author's sibling project. The desk drawings keep their own
-   colours on their dark mat (assets/desk.css), and the fluorescent inks belong to the signals alone.
-   By night only the room goes dark: the plates stay paper, as equipment would. */
+   The site is a grey mixing console from the eighties: painted metal with grain, plates with a screw in each corner,
+   legends set between two rules, keys that light up amber when they are on, red LED digits, a three-colour stripe.
+   The drawing follows the console of Spectral Relief, the same author's sibling project. The desk drawings keep their
+   own colours on their dark mat (assets/desk.css), and the fluorescent inks belong to the signals alone.
+   One theme, grey, by day and by night. */
 :root{
-  --ground:#E5E4E0; --on-ground:#26282D; --on-ground-muted:#595B61; --ground-rule:#BDBCB7;
-  --ink:#26282D; --face:#EEEDE9; --paper:#F6F5F1; --paper2:#DDDCD7; --muted:#595B61; --rule:#BDBCB7; --edge:#26282D;
-  --mat:#1E2124; --cast:#26282D;
+  --ground:#979896; --on-ground:#1C1D20; --on-ground-muted:#2F3135; --ground-rule:#6C6D6D;
+  --ink:#1F2023; --face:#BEBEB9; --paper:#D3D2CC; --paper2:#ABABA6; --muted:#3D3F43; --rule:#8E8E8A; --edge:#1F2023;
+  --mat:#1E2124; --cast:#3B3C3E; --lamp:#EBB548; --window:#EFDFAE;
+  --red:#B23A2E; --mustard:#D09A34; --blue:#3E627F;   /* the stripe and the caps: flat paint, never a signal */
   /* signals: fluorescent, and nothing else uses them */
   --audio:#FF5E1A; --midi:#E4FF1A; --sync:#2BFF88; --cv:#FF2FA0;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:"Archivo","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --screw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.4' fill='%23EEEDE9' stroke='%2326282D' stroke-width='2.2'/%3E%3Cpath d='M6 7.6l8 4.8M12.4 6l-4.8 8' stroke='%2326282D' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='4 0 0 0 -1.45 4 0 0 0 -1.45 4 0 0 0 -1.45 0 0 0 0 .2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --screw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.4' fill='%23D3D2CC' stroke='%231F2023' stroke-width='2.2'/%3E%3Cpath d='M6 7.6l8 4.8M12.4 6l-4.8 8' stroke='%231F2023' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{--ground:#141517;--on-ground:#E5E4E0;--on-ground-muted:#A7A8AC;--ground-rule:#3A3C42;--cast:#000}}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--ground)}
-body{margin:0;background:var(--ground);color:var(--on-ground);font:400 16px/1.55 var(--body)}
+body{margin:0;background:var(--grain),var(--ground);color:var(--on-ground);font:400 16px/1.55 var(--body)}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.02;text-wrap:balance}
 h1{font-size:clamp(38px,6.4vw,76px);font-weight:850;font-stretch:125%;letter-spacing:-.02em}
@@ -33,8 +34,8 @@ a{color:inherit;text-underline-offset:3px}
 .plate :focus-visible{outline-color:var(--ink)}
 
 .eyebrow,.mono{font:500 12px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--on-ground-muted)}
-.lead{max-width:66ch;color:var(--on-ground-muted)}
-.hint{font-size:14px;color:var(--on-ground-muted)}
+.lead{max-width:66ch;font-weight:500;color:var(--on-ground-muted)}
+.hint{font-size:14px;font-weight:500;color:var(--on-ground-muted)}
 
 /* a legend: the words between two rules with end ticks, as silkscreened over a group of controls */
 .legend{display:flex;align-items:center;gap:16px}
@@ -43,8 +44,9 @@ a{color:inherit;text-underline-offset:3px}
 .legend::before{border-left:2.4px solid}.legend::after{border-right:2.4px solid}
 .head{display:grid;gap:12px}
 
-/* masthead: the chassis rail, with the pages as legend windows; the lit one is where you are */
-.masthead{background:#26282D;color:#F6F5F1}
+/* masthead: the chassis rail, with the pages as legend windows; the lit one is where you are; under it, the stripe */
+.masthead{background:linear-gradient(#2B2C2FA0,#2B2C2FA0),var(--grain),#2B2C2F;color:#E9E7DF}
+.masthead::after{content:"";display:block;height:12px;background:linear-gradient(var(--red) 0 4px,var(--mustard) 4px 8px,var(--blue) 8px)}
 .masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:12px}
 .brand{display:inline-flex;align-items:center;gap:10px;margin:0;color:inherit;text-decoration:none;font:850 19px/1 var(--display);font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase}
 .brand a{color:inherit;text-decoration:none}
@@ -52,18 +54,16 @@ a{color:inherit;text-underline-offset:3px}
 .masthead nav{display:flex;flex-wrap:wrap;gap:6px}
 .masthead nav a{font:700 italic 15px/1 var(--display);font-stretch:80%;letter-spacing:.04em;text-transform:uppercase;color:inherit;text-decoration:none;padding:9px 12px;border:1.5px solid #6D6F76}
 .masthead nav a:hover{border-color:#F6F5F1}
-.masthead nav a[aria-current="page"]{background:#F6F5F1;color:#26282D;border-color:#F6F5F1}
+.masthead nav a[aria-current="page"]{background:var(--window);color:var(--ink);border-color:var(--window)}
 @media (max-width:480px){.masthead nav{gap:4px}.masthead nav a{font-size:13px;padding:9px 8px}button,.btn{padding:12px 11px;font-size:14px}}
 .masthead :focus-visible{outline-color:#F6F5F1}
 
-/* a plate: paper face, an ink edge and an inner hairline, a screw in each corner, tone that darkens downwards */
+/* a plate: paper face, an ink edge and an inner hairline, a screw in each corner, grain in the paint, light on the top edge */
 .plate{--on-ground:var(--ink);--on-ground-muted:var(--muted);position:relative;isolation:isolate;min-width:0;color:var(--ink);padding:26px 28px;border:2px solid var(--ink);
   background:var(--screw) left 8px top 8px/12px 12px no-repeat,var(--screw) right 8px top 8px/12px 12px no-repeat,
     var(--screw) left 8px bottom 8px/12px 12px no-repeat,var(--screw) right 8px bottom 8px/12px 12px no-repeat,var(--face);
-  box-shadow:4px 4px 0 var(--cast)}
-.plate::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle,var(--ink) .8px,transparent 1.1px) 0 0/5px 5px;
-  -webkit-mask-image:linear-gradient(transparent 55%,rgba(0,0,0,.2));mask-image:linear-gradient(transparent 55%,rgba(0,0,0,.2))}
+  box-shadow:inset 1px 1.5px 0 #E4E3DD,4px 5px 0 var(--cast)}
+.plate::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.6}
 
 /* keys */
 button,.btn{font:700 italic 15px/1 var(--display);font-stretch:80%;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:var(--paper);
@@ -71,8 +71,8 @@ button,.btn{font:700 italic 15px/1 var(--display);font-stretch:80%;letter-spacin
   box-shadow:inset 0 0 0 3px var(--face),inset 0 0 0 4px var(--ink),3px 4px 0 var(--cast)}
 button:hover,.btn:hover{background:var(--paper2)}
 button:active,.btn:active{transform:translate(2px,3px);box-shadow:inset 0 0 0 3px var(--face),inset 0 0 0 4px var(--ink),1px 1px 0 var(--cast)}
-button[aria-pressed="true"],button.on{background:var(--ink);color:var(--paper);transform:translate(1px,2px);
-  box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px var(--paper),2px 2px 0 var(--cast)}
+button[aria-pressed="true"],button.on{background:var(--lamp);color:var(--ink);transform:translate(1px,2px);
+  box-shadow:inset 0 0 0 3px var(--lamp),inset 0 0 0 4px var(--ink),2px 2px 0 var(--cast)}
 input[type=range]{accent-color:var(--ink);margin:0;width:100%;min-width:0}
 select{font:500 14px/1.2 var(--mono);color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:10px;max-width:100%;min-width:0}
 

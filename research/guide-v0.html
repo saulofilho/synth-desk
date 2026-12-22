@@ -31,9 +31,9 @@
    then a plate per device, the jack table, the patching recipes and the firmwares. Cable colours = signal type. */
 :root{--panel:var(--face);--chip:var(--paper2);--warn:var(--ink)}
 .page{padding-block:28px 72px;display:grid;gap:64px}
-.lede{max-width:64ch;color:var(--on-ground-muted);font-size:1.08rem}
+.lede{font-weight:500;max-width:64ch;color:var(--on-ground-muted);font-size:1.08rem}
 section{display:grid;gap:22px}
-.head p{max-width:66ch;color:var(--on-ground-muted)}
+.head p{font-weight:500;max-width:66ch;color:var(--on-ground-muted)}
 .head .eyebrow + h2{margin-top:2px}
 
 /* legend and filters */
@@ -62,7 +62,7 @@ svg .tag text{font-size:10.5px;fill:var(--ink)}
 svg[data-show="audio"] .midi, svg[data-show="audio"] .sync,
 svg[data-show="midi"] .audio, svg[data-show="midi"] .sync,
 svg[data-show="sync"] .audio, svg[data-show="sync"] .midi{opacity:.1}
-.caption{font-size:.95rem;color:var(--on-ground-muted);max-width:72ch}
+.caption{font-weight:500;font-size:.95rem;color:var(--on-ground-muted);max-width:72ch}
 
 /* device plates */
 .devices{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
@@ -114,9 +114,9 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
 .lab li{display:grid;gap:6px;align-content:start;font-size:.93rem}
 .lab li b{font:750 1.12rem/1.1 var(--display);font-stretch:80%}
 
-.check{display:grid;gap:8px;font-size:.92rem;color:var(--on-ground-muted);max-width:80ch}
+.check{font-weight:500;display:grid;gap:8px;font-size:.92rem;color:var(--on-ground-muted);max-width:80ch}
 .check ul{margin:0;padding-left:1.2em;display:grid;gap:5px}
-.src{font-size:.85rem;color:var(--on-ground-muted)}
+.src{font-weight:500;font-size:.85rem;color:var(--on-ground-muted)}
 .src ul{margin:6px 0 0;padding-left:1.2em;columns:2 300px;column-gap:28px}
 @media (prefers-reduced-motion:reduce){svg .cable{transition:none}}
 </style>
