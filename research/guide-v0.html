@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="canonical" href="https://saulofilho.github.io/synth-desk/research/guide-v0.html">
-<meta name="theme-color" content="#16181B">
+<meta name="theme-color" content="#26282D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SYNTH DESK">
 <meta property="og:title" content="Six-Synth Desk">
@@ -18,24 +18,22 @@
 <meta property="og:image" content="https://saulofilho.github.io/synth-desk/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SYNTH DESK: an embossed title on ultramarine, with six synths drawn as labels and patched with cables">
+<meta property="og:image:alt" content="SYNTH DESK: a mixing console drawn in ink, with faders, knobs and a VU meter">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Six-Synth Desk">
 <meta name="twitter:description" content="The first patch sheet: diagram, device cards, jack table, recipes and firmwares for six synths.">
 <meta name="twitter:image" content="https://saulofilho.github.io/synth-desk/assets/share.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Yellowtail&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/label.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/console.css">
 <style>
-/* Layout: the first patch sheet, kept as an archive, now printed like the rest of the catalogue: one big plate of
-   the desk, then device labels, the jack table, the patching recipes and the firmwares. Cable colours = signal type. */
-:root{--panel:var(--card);--chip:var(--paper2);--warn:var(--vermilion)}
+/* Layout: the first patch sheet, kept as an archive, in the console's ink and paper: one big diagram of the desk,
+   then a plate per device, the jack table, the patching recipes and the firmwares. Cable colours = signal type. */
+:root{--panel:var(--face);--chip:var(--paper2);--warn:var(--ink)}
 .page{padding-block:28px 72px;display:grid;gap:64px}
-.page > header h1{font:900 clamp(56px,10vw,120px)/.85 var(--display);text-transform:uppercase}
-.page > header .script{font-size:clamp(28px,3.4vw,40px)}
-.lede{max-width:64ch;color:var(--muted);font-size:1.08rem}
+.lede{max-width:64ch;color:var(--on-ground-muted);font-size:1.08rem}
 section{display:grid;gap:22px}
-.head p{max-width:66ch;color:var(--muted)}
+.head p{max-width:66ch;color:var(--on-ground-muted)}
 .head .eyebrow + h2{margin-top:2px}
 
 /* legend and filters */
@@ -45,12 +43,12 @@ section{display:grid;gap:22px}
 .sw.all{background:linear-gradient(90deg,var(--audio) 33%,var(--midi) 33% 66%,var(--sync) 66%)}
 
 /* the plate */
-.board{background:var(--mat);border:2px solid var(--edge);border-radius:12px;overflow-x:auto;
-  box-shadow:inset 0 0 0 6px var(--mat),inset 0 0 0 7px #3A3E44,5px 5px 0 var(--edge)}
+.board{background:var(--mat);border:2px solid var(--edge);overflow-x:auto;
+  box-shadow:inset 0 0 0 6px var(--mat),inset 0 0 0 7px #3A3E44,5px 5px 0 var(--cast)}
 .board svg{display:block;min-width:820px;width:100%;height:auto}
 svg text{font-family:var(--mono);fill:var(--ink)}
-svg .dev rect.box{fill:var(--card);stroke:var(--edge);stroke-width:2}
-svg .dev .name{font-family:var(--display);font-weight:900;font-size:22px;text-transform:uppercase}
+svg .dev rect.box{fill:var(--face);stroke:var(--edge);stroke-width:2}
+svg .dev .name{font-family:var(--display);font-weight:750;font-stretch:80%;font-size:21px}
 svg .dev .sub{font-size:11px;fill:var(--muted)}
 svg .jl{font-size:10.5px;fill:var(--muted)}
 svg .cable{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .2s;filter:drop-shadow(1.5px 1.5px 0 var(--edge))}
@@ -59,14 +57,14 @@ svg .cable.alt{stroke-dasharray:6 6}
 svg .cable.audio{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--audio))} svg .cable.midi{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--midi))} svg .cable.sync{filter:drop-shadow(1.5px 1.5px 0 #000) drop-shadow(0 0 4px var(--sync))}
 svg .jack{stroke-width:2.6;fill:#0B0F13}
 svg .jack.audio{stroke:var(--audio)} svg .jack.midi{stroke:var(--midi)} svg .jack.sync{stroke:var(--sync)}
-svg .tag rect{fill:var(--card);stroke:var(--edge);stroke-width:1.5}
+svg .tag rect{fill:var(--face);stroke:var(--edge);stroke-width:1.5}
 svg .tag text{font-size:10.5px;fill:var(--ink)}
 svg[data-show="audio"] .midi, svg[data-show="audio"] .sync,
 svg[data-show="midi"] .audio, svg[data-show="midi"] .sync,
 svg[data-show="sync"] .audio, svg[data-show="sync"] .midi{opacity:.1}
-.caption{font-size:.95rem;color:var(--muted);max-width:72ch}
+.caption{font-size:.95rem;color:var(--on-ground-muted);max-width:72ch}
 
-/* device labels */
+/* device plates */
 .devices{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
 .card{display:grid;gap:14px;align-content:start}
 .card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
@@ -74,35 +72,35 @@ svg[data-show="sync"] .audio, svg[data-show="sync"] .midi{opacity:.1}
 .card .teaches{font-size:.95rem}
 .card .teaches b{font-weight:600}
 .jacks{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.jacks li{font:500 .74rem/1.25 var(--mono);background:var(--paper2);border:1.5px solid var(--edge);border-radius:4px;padding:5px 8px;border-left-width:5px}
+.jacks li{font:500 .74rem/1.25 var(--mono);background:var(--paper2);border:1.5px solid var(--edge);padding:5px 8px;border-left-width:5px}
 .jacks li.a{border-left-color:var(--audio)} .jacks li.m{border-left-color:var(--midi)} .jacks li.s{border-left-color:var(--sync)} .jacks li.c{border-left-color:var(--cv)}
 .jacks li i{font-style:normal;color:var(--muted)}
 .card ol{margin:0;padding-left:1.25em;display:grid;gap:6px;font-size:.94rem}
 .minilabel{font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .warn{font-size:.9rem;color:var(--ink);border-top:2px dashed var(--edge);padding-top:10px}
-.warn::before{content:"! ";font-weight:700;color:var(--vermilion)}
+.warn::before{content:"! ";font-weight:700;color:var(--ink)}
 
 /* table */
-.tablebox{overflow-x:auto;border:2px solid var(--edge);border-radius:10px;background:var(--card);box-shadow:4px 4px 0 var(--edge)}
+.tablebox{overflow-x:auto;border:2px solid var(--edge);background:var(--face);color:var(--ink);box-shadow:4px 4px 0 var(--cast)}
 table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
 th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1.5px solid var(--rule)}
 th{font:500 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper2);border-bottom:2px solid var(--edge)}
 tbody tr:last-child td{border-bottom:0}
-td:first-child{font:800 1.15rem/1.1 var(--display);text-transform:uppercase;white-space:nowrap}
+td:first-child{font:700 1.02rem/1.25 var(--display);font-stretch:80%;white-space:nowrap}
 td .no{color:var(--muted)}
 
 /* recipes */
 .recipes{display:grid;gap:24px}
-.recipe{background:var(--card);border:2px solid var(--edge);border-radius:10px;box-shadow:4px 4px 0 var(--edge);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
+.recipe{background:var(--face);border:2px solid var(--edge);color:var(--ink);box-shadow:4px 4px 0 var(--cast);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
 .recipe .fig{border-right:2px solid var(--edge);background:var(--mat);padding:18px;display:grid;align-content:center;overflow-x:auto}
 .recipe .fig svg{width:100%;min-width:420px;height:auto;display:block}
 .recipe .txt{padding:22px;display:grid;gap:12px;align-content:start;min-width:0}
 .recipe .txt p{color:var(--muted);font-size:.95rem}
 .recipe ol{margin:0;padding-left:1.25em;display:grid;gap:7px;font-size:.94rem}
 @media (max-width:820px){.recipe{grid-template-columns:1fr}.recipe .fig{border-right:0;border-bottom:2px solid var(--edge)}}
-svg.mini .n rect{fill:var(--card);stroke:var(--edge);stroke-width:1.6}
+svg.mini .n rect{fill:var(--face);stroke:var(--edge);stroke-width:1.6}
 svg.mini .n text{font-size:12px}
-svg.mini .n .t{font-family:var(--display);font-weight:900;font-size:16px;text-transform:uppercase}
+svg.mini .n .t{font-family:var(--display);font-weight:750;font-stretch:80%;font-size:16px}
 svg.mini .n .s{fill:var(--muted);font-size:10px}
 svg.mini .e{fill:none;stroke-width:3;filter:drop-shadow(1px 1px 0 var(--edge))}
 svg.mini .e.audio{stroke:var(--audio)} svg.mini .e.midi{stroke:var(--midi)} svg.mini .e.sync{stroke:var(--sync)}
@@ -114,11 +112,11 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
 .fw td:first-child small{display:block;font:400 .72rem/1.3 var(--mono);color:var(--muted);text-transform:none;margin-top:3px}
 .lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;list-style:none;margin:0;padding:0}
 .lab li{display:grid;gap:6px;align-content:start;font-size:.93rem}
-.lab li b{font:800 1.3rem/1 var(--display);text-transform:uppercase}
+.lab li b{font:750 1.12rem/1.1 var(--display);font-stretch:80%}
 
-.check{display:grid;gap:8px;font-size:.92rem;color:var(--muted);max-width:80ch}
+.check{display:grid;gap:8px;font-size:.92rem;color:var(--on-ground-muted);max-width:80ch}
 .check ul{margin:0;padding-left:1.2em;display:grid;gap:5px}
-.src{font-size:.85rem;color:var(--muted)}
+.src{font-size:.85rem;color:var(--on-ground-muted)}
 .src ul{margin:6px 0 0;padding-left:1.2em;columns:2 300px;column-gap:28px}
 @media (prefers-reduced-motion:reduce){svg .cable{transition:none}}
 </style>
@@ -129,8 +127,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
   <div class="wrap">
     <a class="brand" href="../"><img src="../assets/icon.svg" alt="">SYNTH DESK</a>
     <nav aria-label="Pages">
-      <a href="../">Cover</a>
-      <a href="../docs/moodboard/">The desk</a>
+      <a href="../">The desk</a>
       <a href="../tools/midi-monitor/">MIDI monitor</a>
       <a href="guide-v0.html" aria-current="page">Guide v0</a>
       <a href="https://github.com/saulofilho/synth-desk">Code</a>
@@ -140,7 +137,6 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
 <div class="wrap page">
 
 <header class="head" style="gap:14px">
-  <span class="script">the first patch sheet</span>
   <h1>Six-Synth Desk</h1>
   <span class="eyebrow">Archive · written 2026-11-28 · 6 devices · 3 kinds of cable</span>
   <p class="lede">FM-1, TD-3, volca fm2, monotron, Stylophone BEAT and Stylophone pink: what each one does, which jacks it has, how to connect them to each other, and where they fit in the firmwares you are writing for the FM-1.</p>
@@ -148,8 +144,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
 
 <section aria-labelledby="desk">
   <div class="head">
-    <span class="eyebrow">The whole desk</span>
-    <h2 id="desk">How it all connects</h2>
+    <h2 class="legend" id="desk">How it all connects</h2>
     <p>Fluorescent orange is sound, yellow is MIDI (notes and digital clock), green is sync (analog clock, one pulse per beat). Pick a type to see only those cables.</p>
   </div>
   <div class="controls" role="group" aria-label="Show cables">
@@ -268,13 +263,12 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
 
 <section aria-labelledby="devices">
   <div class="head">
-    <span class="eyebrow">One by one</span>
-    <h2 id="devices">What each device teaches</h2>
+    <h2 class="legend" id="devices">What each device teaches</h2>
     <p>Each one is a different lesson in synthesis. The order below goes from simplest to deepest. The steps are for your first ten minutes with each.</p>
   </div>
   <div class="devices">
 
-    <article class="label card">
+    <article class="plate card">
       <div class="top"><h3>Stylophone pink</h3><span class="kind">Oscillator · S-1</span></div>
       <p class="teaches">Teaches <b>pitch and timbre</b>: one oscillator, one note at a time, played with the stylus. The simplest synth on the desk, good for hearing what a raw waveform is.</p>
       <ul class="jacks"><li class="a">OUT / phones 3.5 mm <i>out</i></li><li>3 × AA</li><li>speaker</li></ul>
@@ -287,7 +281,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
       </ol>
     </article>
 
-    <article class="label card">
+    <article class="plate card">
       <div class="top"><h3>Korg monotron</h3><span class="kind">Subtractive · filter</span></div>
       <p class="teaches">Teaches <b>oscillator → filter → LFO</b>, the path of subtractive synthesis. The filter is the MS-20's, with resonance that can whistle.</p>
       <ul class="jacks"><li class="a">PHONES 3.5 mm <i>out</i></li><li class="a">AUX IN 3.5 mm <i>sound in</i></li><li>2 × AAA</li><li>speaker</li></ul>
@@ -301,7 +295,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
       <p class="warn">If yours is a monotron DUO or DELAY, the controls differ a little. The filter and LFO idea is the same.</p>
     </article>
 
-    <article class="label card">
+    <article class="plate card">
       <div class="top"><h3>Stylophone BEAT</h3><span class="kind">Drums · loops</span></div>
       <p class="teaches">Teaches <b>rhythm in layers</b>: record one drum layer, then another, then the bass, and mute parts to arrange.</p>
       <ul class="jacks"><li class="a">OUT / phones 3.5 mm <i>out</i></li><li>3 × AA</li><li>speaker</li></ul>
@@ -315,7 +309,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
       <p class="warn">Retailers list only the audio output, with no MIDI and no sync. To play along with the others, match the tempo by ear.</p>
     </article>
 
-    <article class="label card">
+    <article class="plate card">
       <div class="top"><h3>Behringer TD-3</h3><span class="kind">Acid bass · sequencer</span></div>
       <p class="teaches">Teaches <b>sequencer, envelope and resonant filter</b>. Accent and slide make the bass "talk". The device that rewards study the most.</p>
       <ul class="jacks"><li class="a">OUTPUT / PHONES <i>out</i></li><li class="a">FILTER IN <i>sound in, replaces the VCO</i></li><li class="s">SYNC IN <i>&gt; 2.5 V</i></li><li class="c">CV OUT <i>1 V/oct</i></li><li class="c">GATE OUT <i>0 / +12 V</i></li><li class="m">MIDI IN DIN</li><li class="m">USB MIDI</li></ul>
@@ -329,7 +323,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
       <p class="warn">With no external clock, leave the clock source on INT, or the sequencer waits and doesn't play. GATE OUT gives +12 V: only plug it into an input rated for that (the volca fm2's SYNC IN takes up to 20 V), and know that it advances one step per note, not per beat.</p>
     </article>
 
-    <article class="label card">
+    <article class="plate card">
       <div class="top"><h3>Korg volca fm2</h3><span class="kind">FM · 6 operators</span></div>
       <p class="teaches">Teaches <b>FM synthesis</b>: operators modulating other operators, in 32 algorithms, the DX7 family. Loads DX7 patches (.syx).</p>
       <ul class="jacks"><li class="a">PHONES 3.5 mm <i>only output</i></li><li class="s">SYNC IN <i>20 V max</i></li><li class="s">SYNC OUT <i>5 V</i></li><li class="m">MIDI IN/OUT TRS <i>type A</i></li><li>6 × AA or 9 V</li></ul>
@@ -342,7 +336,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
       </ol>
     </article>
 
-    <article class="label card">
+    <article class="plate card">
       <div class="top"><h3>M-VAVE FM-1</h3><span class="kind">FM · firmware platform</span></div>
       <p class="teaches">Teaches <b>FM and building an instrument</b>. Out of the box it is a 6-operator, 32-algorithm FM synth. With firmware from the Hub it becomes a groovebox, a tracker or whatever you write.</p>
       <ul class="jacks"><li class="a">OUT 3.5 mm stereo <i>out</i></li><li class="m">USB-C <i>power, MIDI and audio</i></li><li class="m">MIDI IN TRS 3.5 mm</li><li class="m">Bluetooth MIDI</li><li>2000 mAh battery</li></ul>
@@ -361,8 +355,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
 
 <section aria-labelledby="who">
   <div class="head">
-    <span class="eyebrow">Who talks to whom</span>
-    <h2 id="who">Each device's jacks</h2>
+    <h2 class="legend" id="who">Each device's jacks</h2>
     <p>One row per device. If two columns don't match, the devices can't talk directly and need something in between.</p>
   </div>
   <div class="tablebox">
@@ -382,8 +375,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
 
 <section aria-labelledby="recipes">
   <div class="head">
-    <span class="eyebrow">Using them together</span>
-    <h2 id="recipes">Three ways to connect</h2>
+    <h2 class="legend" id="recipes">Three ways to connect</h2>
     <p>Start with the second, which needs no computer. The first is the one you will use to test firmware.</p>
   </div>
   <div class="recipes">
@@ -439,8 +431,7 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
 
 <section aria-labelledby="firmware">
   <div class="head">
-    <span class="eyebrow">With your firmwares</span>
-    <h2 id="firmware">Who plays along with each firmware</h2>
+    <h2 class="legend" id="firmware">Who plays along with each firmware</h2>
     <p>The FM-1 with firmware is the centre. The others come in where the firmware can't reach: an analog filter, a siren on a ribbon, a 303 bass. The connections refer to the recipes above.</p>
   </div>
   <div class="tablebox">
@@ -463,11 +454,11 @@ svg.mini .ah.audio{fill:var(--audio)} svg.mini .ah.midi{fill:var(--midi)} svg.mi
     <p>Besides playing, the desk is for checking firmware before installing it from the Hub.</p>
   </div>
   <ul class="lab">
-    <li class="label"><b>Clock</b>Set the TD-3 to follow the FM-1. If it starts, stops and changes BPM along with it, the firmware's MIDI clock is right. If it stumbles, the clock is late or uneven.</li>
-    <li class="label"><b>Stuck notes</b>Play fast on the FM-1 with the volca fm2 receiving. A note that keeps sounding is a note-off the firmware didn't send.</li>
-    <li class="label"><b>FM reference</b>The volca fm2 is DX7-family 6-operator FM. Build the same sound on both, at the same mixer level, and compare by ear.</li>
-    <li class="label"><b>Lows and highs</b>Listen to each sound on the FM-1's speaker and on headphones. The small speaker doesn't play the fundamental of the bass.</li>
-    <li class="label"><b>Analog filter</b>Run a firmware sound through the TD-3's FILTER IN or the monotron's AUX IN to hear how it reacts to a real filter.</li>
+    <li class="plate"><b>Clock</b>Set the TD-3 to follow the FM-1. If it starts, stops and changes BPM along with it, the firmware's MIDI clock is right. If it stumbles, the clock is late or uneven.</li>
+    <li class="plate"><b>Stuck notes</b>Play fast on the FM-1 with the volca fm2 receiving. A note that keeps sounding is a note-off the firmware didn't send.</li>
+    <li class="plate"><b>FM reference</b>The volca fm2 is DX7-family 6-operator FM. Build the same sound on both, at the same mixer level, and compare by ear.</li>
+    <li class="plate"><b>Lows and highs</b>Listen to each sound on the FM-1's speaker and on headphones. The small speaker doesn't play the fundamental of the bass.</li>
+    <li class="plate"><b>Analog filter</b>Run a firmware sound through the TD-3's FILTER IN or the monotron's AUX IN to hear how it reacts to a real filter.</li>
   </ul>
 </section>
 

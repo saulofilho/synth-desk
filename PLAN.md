@@ -14,10 +14,10 @@ distortion → amp → wah → modulation → delay → reverb → looper), and 
 reasons and fourteen sounds to try. Eleven more pedals came on 2026-12-22 from a video: Rowin Frenzy and Chorus, M-VAVE
 Mini-EFX, Mini-Amp, Classic Delay, Elemental, Mini Universe and Loop, VEDO Wah Vol, Fuhrmann Analog Delay and Caline Old
 School Reverb. The floor now has twenty pedals in two rows.
-The mood board plays them through WebAudio effects, with a footswitch per pedal and a notes panel for every device.
+The desk plays them through WebAudio effects, with a footswitch per pedal and a notes panel for every device.
 
-**Mood board:** [`docs/moodboard/index.html`](docs/moodboard/index.html). Open it in a browser: the desk prototype opens
-from above, goes to a device's panel when you tap it, turns in 3D, patches cables, judges each connection and plays
+**Prototype:** [`index.html`](index.html), the front page since 2026-12-22 (it was the mood board; `docs/moodboard/`
+now redirects there, and the cover page is gone). The desk opens from above, goes to a device's panel when you tap it, turns in 3D, patches cables, judges each connection and plays
 sound.
 **First content draft:** [`research/guide-v0.html`](research/guide-v0.html), the page published on 2026-11-28
 (diagram, device cards, jack table, three recipes, firmwares).
@@ -65,27 +65,26 @@ views with nothing but its JSON.
 **Phone rule:** the 3D only loads when you tap the "3D" button (Three.js, about 600 KB). Without a network or WebGL,
 the button says why and the other two views keep working.
 
-**Look, decided 2026-12-05: the label catalogue.** After the kretek label book by Grafis Nusantara and Satu
-Collective (the user's reference): flat printed colour, ink frames with a double rule and a print offset, seals and
-stamps, diagonal stripe bands, condensed caps under one script word, and a single embossed foil title on the cover.
-It is a visual language only: no label, illustration or logo from the book is copied. The shared stylesheet is
-`assets/label.css`; every page has the same masthead and navigation.
+**Look, decided 2026-12-22: the console.** The site is a mixing console printed in one ink, like the console of
+Spectral Relief (it replaces the label catalogue of 2026-12-05). The site opens straight on the desk, with no cover. The
+desk drawings stay as they were. The shared stylesheet is `assets/console.css`; every page has the same masthead and
+navigation.
 
 Rules for every view:
 
-- **Sober ground (since 2026-12-12).** Warm grey paper by day, graphite at night; graphite for the masthead, the
-  cover and dark labels; one sand accent for the interface (the current page, script words, focus). Light labels are
-  warm-grey tints with a sand top rule.
+- **One ink on paper.** Plates with screws, legends between two rules, keys that go dark when on, halftone shadows. By
+  night the room goes dark and the plates stay paper.
+- **The console owns no state.** Every knob, fader and key drives a plain HTML control under "Precise controls", which
+  is also the way in for the keyboard and for screen readers.
 - **The desk is a dark mat** in both themes, so the cables always sit on dark.
 - **Colours are signals**, fluorescent and always the same: orange = audio, yellow = MIDI and USB, green = sync,
   pink = CV and gate. Nothing else on the page uses them. Cables carry a small black offset and a soft glow.
-- **Verdicts are stamps**, told apart by shape and word: a round stamp for works, a dashed one for care, a double
-  rule for doesn't work.
+- **Verdicts are told by shape and word:** a paper window for works, a dashed one for care, a dark one for doesn't work.
 - **Devices keep their real body colour** (the FM-1 is lilac, the TD-3 yellow), but **no logos**: the name is set in
   the project's typeface. The drawings are ours, made from your photos.
 - **No manufacturer photos.** Product photos belong to someone. Your own photos stay local (D5).
-- Type: **Big Shoulders Display** for names, labels and headings; **Yellowtail** for one script word, never a
-  sentence; **IBM Plex Sans** for text; **IBM Plex Mono** for jacks and values (V, mm, PPQN).
+- Type: **Archivo**, wide for titles and condensed for legends; **IBM Plex Mono** for jacks and values (V, mm, PPQN);
+  **Big Shoulders Display** only for the device names on the desk drawings.
 - Light and dark both designed.
 
 The **Alpenglow Neon** style (from the mountain poster) could go on cover art for the README or the opener, if you
@@ -143,7 +142,7 @@ Soft light (a window, no direct sun), plain dark or light background, no cables 
     judge all 528 pairs of jacks both ways.
 - **Phase 1 is done** once the PHASE-0 answers have replaced the unconfirmed facts and the tests still pass.
 
-The mood board already sketches the three views together (phases 2 to 5 in miniature). The phases redo each part with
+The front page already sketches the three views together (phases 2 to 5 in miniature). The phases redo each part with
 data in files, tests and finished detail.
 
 ### Judge rules (the phase 1 minimum)

@@ -9,7 +9,7 @@
 <link rel="icon" href="../../assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
 <link rel="canonical" href="https://saulofilho.github.io/synth-desk/tools/midi-monitor/">
-<meta name="theme-color" content="#16181B">
+<meta name="theme-color" content="#26282D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SYNTH DESK">
 <meta property="og:title" content="SYNTH DESK — MIDI monitor">
@@ -18,39 +18,38 @@
 <meta property="og:image" content="https://saulofilho.github.io/synth-desk/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SYNTH DESK: an embossed title on ultramarine, with six synths drawn as labels and patched with cables">
+<meta property="og:image:alt" content="SYNTH DESK: a mixing console drawn in ink, with faders, knobs and a VU meter">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SYNTH DESK — MIDI monitor">
 <meta name="twitter:description" content="A listen-only Web MIDI monitor: clock BPM and jitter, stuck notes and channels from a USB device.">
 <meta name="twitter:image" content="https://saulofilho.github.io/synth-desk/assets/share.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Yellowtail&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/label.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/console.css">
 <style>
-/* Layout: a title label, the three steps, the controls, then one label per USB device with clock, stuck notes,
+/* Layout: the title, the three steps, the controls, then one plate per USB device with clock, stuck notes,
    channels and the log, and the summary to paste into PHASE-0.md. */
 main{padding-block:28px 64px;display:grid;gap:28px}
 .title{display:grid;gap:12px}
-.title h1{font:900 clamp(56px,10vw,112px)/.85 var(--display);text-transform:uppercase}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{display:grid;gap:6px;align-content:start;padding:16px 18px;counter-increment:s}
-.steps li::before{content:counter(s);font:900 40px/.8 var(--display);color:var(--vermilion)}
+.steps li{display:grid;gap:6px;align-content:start;counter-increment:s}
+.steps li::before{content:counter(s);font:900 40px/.8 var(--display);color:var(--ink)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.note{font-size:14px;color:var(--muted)}
-.note.err{color:var(--vermilion);font-weight:600}
+.note{font-size:14px;color:var(--on-ground-muted)}
+.note.err{color:var(--on-ground);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
 .card{display:grid;gap:14px}
 .card h2{font-size:32px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:2px solid var(--edge);border-bottom:2px solid var(--edge);padding-block:10px}
 .stat{display:grid;gap:2px}
-.stat b{font:900 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.stat b{justify-self:start;font:750 30px/1.1 var(--display);font-stretch:80%;font-variant-numeric:tabular-nums}
 .stat span{font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.stat.good b{color:var(--jade)} .stat.warn b{color:var(--rose)} .stat.bad b{color:var(--vermilion)}
+.stat.warn b{border-bottom:3px dashed var(--ink)} .stat.bad b{background:var(--ink);color:var(--paper);padding-inline:6px}
 .kv{font:400 13px/1.5 var(--mono);display:grid;gap:2px}
 .kv i{font-style:normal;color:var(--muted)}
-.log{font:400 12.5px/1.5 var(--mono);background:var(--paper);border:2px solid var(--edge);border-radius:6px;padding:10px 12px;height:220px;overflow:auto;margin:0;white-space:pre-wrap;word-break:break-word}
+.log{font:400 12.5px/1.5 var(--mono);background:var(--paper);border:2px solid var(--edge);padding:10px 12px;height:220px;overflow:auto;margin:0;white-space:pre-wrap;word-break:break-word}
 .empty{border-style:dashed;color:var(--muted)}
-textarea{width:100%;min-height:160px;font:400 12.5px/1.5 var(--mono);background:var(--card);color:var(--ink);border:2px solid var(--edge);border-radius:8px;padding:12px}
+textarea{width:100%;min-height:160px;font:400 12.5px/1.5 var(--mono);background:var(--face);color:var(--ink);border:2px solid var(--edge);padding:12px}
 </style>
 </head>
 <body>
@@ -58,8 +57,7 @@ textarea{width:100%;min-height:160px;font:400 12.5px/1.5 var(--mono);background:
   <div class="wrap">
     <a class="brand" href="../../"><img src="../../assets/icon.svg" alt="">SYNTH DESK</a>
     <nav aria-label="Pages">
-      <a href="../../">Cover</a>
-      <a href="../../docs/moodboard/">The desk</a>
+      <a href="../../">The desk</a>
       <a href="./" aria-current="page">MIDI monitor</a>
       <a href="../../research/guide-v0.html">Guide v0</a>
       <a href="https://github.com/saulofilho/synth-desk">Code</a>
@@ -68,14 +66,13 @@ textarea{width:100%;min-height:160px;font:400 12.5px/1.5 var(--mono);background:
 </header>
 <main class="wrap">
   <div class="title">
-    <span class="script" style="font-size:clamp(26px,3vw,34px)">listen to a device</span>
     <h1>MIDI monitor</h1>
-    <p class="lead">Each device on USB gets a label with the measured clock BPM, the jitter between pulses, start and stop, the notes left stuck and the channels used. Nothing is sent to the devices: the monitor only listens.</p>
+    <p class="lead">Each device on USB gets a plate with the measured clock BPM, the jitter between pulses, start and stop, the notes left stuck and the channels used. Nothing is sent to the devices: the monitor only listens.</p>
   </div>
   <ol class="steps">
-    <li class="label"><b>Plug in</b><span class="hint">The FM-1, the TD-3 or the nanoKEY2, with a USB data cable.</span></li>
-    <li class="label"><b>Connect</b><span class="hint">Chrome, Edge or Opera ask once for permission to use MIDI.</span></li>
-    <li class="label"><b>Play</b><span class="hint">Notes, the sequencer, start and stop. Then copy the summary.</span></li>
+    <li class="plate"><b>Plug in</b><span class="hint">The FM-1, the TD-3 or the nanoKEY2, with a USB data cable.</span></li>
+    <li class="plate"><b>Connect</b><span class="hint">Chrome, Edge or Opera ask once for permission to use MIDI.</span></li>
+    <li class="plate"><b>Play</b><span class="hint">Notes, the sequencer, start and stop. Then copy the summary.</span></li>
   </ol>
   <div class="bar">
     <button type="button" class="primary" id="b-con">Connect</button>
@@ -83,9 +80,9 @@ textarea{width:100%;min-height:160px;font:400 12.5px/1.5 var(--mono);background:
     <button type="button" id="b-copy">Copy summary</button>
     <span class="note" id="msg">Works in Chrome, Edge and Opera. The browser will ask for permission to use MIDI.</span>
   </div>
-  <div class="grid" id="cards"><div class="label empty" id="empty">No device yet. Plug one into USB and click Connect; if it was already plugged in, its card shows up right away.</div></div>
+  <div class="grid" id="cards"><div class="plate empty" id="empty">No device yet. Plug one into USB and click Connect; if it was already plugged in, its card shows up right away.</div></div>
   <section style="display:grid;gap:10px">
-    <div class="head"><span class="script">paste it into</span><h2>PHASE-0.md</h2></div>
+    <h2 class="legend">Summary for PHASE-0.md</h2>
     <p class="note">The same text as the Copy summary button. If copying fails, select it here.</p>
     <textarea id="summary" readonly aria-label="Summary"></textarea>
   </section>
@@ -136,7 +133,7 @@ function render(){
   var ids=Object.keys(S);emptyEl.hidden=ids.length>0;
   ids.forEach(function(id){
     var st=S[id],card=document.getElementById('c-'+id);
-    if(!card){card=document.createElement('article');card.className='label card';card.id='c-'+id;cardsEl.appendChild(card)}
+    if(!card){card=document.createElement('article');card.className='plate card';card.id='c-'+id;cardsEl.appendChild(card)}
     var cs=clockStats(st),held=heldList(st);
     var bpm=cs&&!cs.stale?cs.bpm.toFixed(1):'—',jit=cs&&!cs.stale?cs.sd.toFixed(2)+' ms':'—';
     var jitClass=cs&&!cs.stale?(cs.sd<1?'good':cs.sd<3?'warn':'bad'):'';

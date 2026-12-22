@@ -8,14 +8,14 @@ The first version covers the M-VAVE FM-1, Behringer TD-3, Korg volca fm2, Korg m
 Stylophone S-1, plus twenty guitar pedals (Fender, Electro-Harmonix, MXR, BOSS, M-VAVE, Rowin, Fuhrmann, Caline, VEDO)
 that the synths can go through.
 
-> **Phase 0, in progress.** The tool itself doesn't exist yet: for now there is the plan, a playable mood board and a
-> MIDI monitor for testing on the devices.
+> **Phase 0, in progress.** The site opens on a playable prototype of the desk, with a MIDI monitor for testing on
+> the devices. The finished tool follows the phases in the plan.
 
 ## What you can open now
 
 | Page | What it is |
 | --- | --- |
-| [`docs/moodboard/`](docs/moodboard/) | Mood board and prototype: the three views (from above, panels, 3D), cables, judge and simulated sound |
+| [`index.html`](index.html) | The desk: three views (from above, panels, 3D), cables, the judge, simulated sound, and a mixing console that drives it all |
 | [`tools/midi-monitor/`](tools/midi-monitor/) | MIDI monitor (Chrome, Edge, Opera). Measures a USB device's clock, counts stuck notes and shows the channels. Listen-only |
 | [`research/guide-v0.html`](research/guide-v0.html) | The first content draft: diagram, device cards, jack table, recipes and firmwares |
 
@@ -35,6 +35,8 @@ Then open `http://localhost:8851/`.
 | `data/desks/default.json` | Where each device sits on the desk, and the ready-made recipes |
 | `data/sources.json` | Where each confirmed fact comes from |
 | `data/pedal-guide.json` | The suggested pedal order, why, and fourteen sounds to try with settings |
+| `js/desk.js` | The desk prototype: drawings, cables, sound. Still has its own inline copy of the jacks |
+| `js/console.js` | The console drawing. It drives the plain controls under "Precise controls" and follows them back |
 | `js/judge.js` | The cable judge: works, care or no, always with the reason |
 
 Every jack is `confirmed` (with a source), `unconfirmed` (with the PHASE-0 item that settles it) or `generic` (helper
@@ -49,11 +51,14 @@ and its share preview.
 
 ## Look
 
-The site looks like an old label catalogue in sober colours: warm grey paper (graphite at night), one sand accent,
-ink frames with a double rule, stamps and stripes, condensed caps with one script word. The desk is a dark mat where
-the cables glow in four fluorescent signal colours. The shared stylesheet is `assets/label.css`. The look follows
-a reference the project owner picked, the kretek label book by Grafis Nusantara and Satu Collective, without copying
-any of its artwork.
+The site is a mixing console printed in one ink, after the console of its sibling project
+[Spectral Relief](https://github.com/saulofilho/spectral-relief): paper plates with a screw in each corner, legends
+between two rules, keys that go dark when they are on, halftone shadows. At night only the room goes dark. The desk
+keeps its own colours on a dark mat, and the fluorescent inks belong to the signals alone. The shared stylesheet is
+`assets/console.css`; `assets/desk.css` is the front page's own.
+
+On the console, each synth has a tone knob, a mute and a fader, placed before its output jack, so turning a synth down
+also feeds its pedals more gently.
 
 ## Icon and share image
 
