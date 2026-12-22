@@ -53,7 +53,7 @@
     <button type="button" class="end" id="b-audio" aria-pressed="false">▶ Listen</button>
   </div>
   <div class="board">
-    <svg id="desk" viewBox="0 0 1680 1200" role="application" aria-label="Panels: the desk with ten devices, twenty pedals, two guitars, a bass and two guitar amps. Use Tab to move between jacks and Enter to pick one." hidden></svg>
+    <svg id="desk" viewBox="0 0 1890 1200" role="application" aria-label="Panels: the desk with ten devices, twenty pedals, three guitars, a bass and two guitar amps. Use Tab to move between jacks and Enter to pick one." hidden></svg>
     <svg id="iso" viewBox="0 0 1200 760" role="img" aria-label="The desk seen from above, in isometric view, with the patched cables"></svg>
     <div id="tri" hidden><canvas id="tric" aria-label="The desk in 3D. Drag to turn, tap a device to open its panel."></canvas><p class="fallback" id="trimsg" hidden></p></div>
   </div>
@@ -109,6 +109,10 @@
           <label>Level <input type="range" id="vol-black" min="0" max="100" value="80"></label>
           <label>Tone <input type="range" id="tone-black" min="0" max="100" value="100"></label>
           <button type="button" id="mute-black" aria-pressed="false" aria-label="Mute Black HSH">Mute</button></fieldset>
+        <fieldset class="strip"><legend>Purple T</legend>
+          <label>Level <input type="range" id="vol-purple" min="0" max="100" value="80"></label>
+          <label>Tone <input type="range" id="tone-purple" min="0" max="100" value="100"></label>
+          <button type="button" id="mute-purple" aria-pressed="false" aria-label="Mute Purple T">Mute</button></fieldset>
         <fieldset class="strip"><legend>TW-73 bass</legend>
           <label>Level <input type="range" id="vol-bass" min="0" max="100" value="80"></label>
           <label>Tone <input type="range" id="tone-bass" min="0" max="100" value="100"></label>

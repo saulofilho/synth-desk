@@ -72,7 +72,7 @@ test('every control the scripts look up is on the front page', () => {
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   const desk = readFileSync(join(root, 'js/desk.js'), 'utf8');
   for (const [, id] of desk.matchAll(/getElementById\('([\w-]+)'\)/g)) assert.ok(ids.has(id), `desk.js: #${id}`);
-  for (const synth of ['fm1', 'td3', 'volca', 'mono', 'pink', 'beat', 'burst', 'black', 'bass']) {
+  for (const synth of ['fm1', 'td3', 'volca', 'mono', 'pink', 'beat', 'burst', 'black', 'purple', 'bass']) {
     for (const part of ['vol', 'tone', 'mute']) assert.ok(ids.has(`${part}-${synth}`), `#${part}-${synth}`);
   }
 });

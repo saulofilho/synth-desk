@@ -1,6 +1,6 @@
 {
   "name": "The user's desk",
-  "width": 1680,
+  "width": 1890,
   "height": 1200,
   "devices": [
     {
@@ -177,6 +177,11 @@
       "id": "orange-crush-20",
       "x": 1420,
       "y": 934
+    },
+    {
+      "id": "tagima-purple",
+      "x": 1688,
+      "y": 330
     }
   ],
   "recipes": {

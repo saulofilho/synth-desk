@@ -180,6 +180,12 @@ Marshall MG10CD (photo) and an Orange Crush 20 (video). Panels are drawn at abou
 - [ ] **9.5** Which guitar do you plug into which amp, and does the bass go through one of them? Answer:
 - [ ] **9.6** Orange Crush 20: does the speaker go silent when you plug headphones in? Answer:
 
+A purple Tagima T-style guitar came in the same day, with a photo.
+
+- [ ] **9.7** The purple Tagima: which model is written next to the logo, and what is the mark at the tip of the headstock? Answer:
+- [ ] **9.8** The purple Tagima: is there a battery compartment on the back (active pickups)? Answer:
+- [ ] **9.9** The purple Tagima: which knobs and switch are under the strap, and where is the output jack? Answer:
+
 ## When phase 0 is done
 
 When sections 2 to 4 have answers (even "don't know"), the section 5 photos are in the folder and section 6 is

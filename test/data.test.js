@@ -11,7 +11,7 @@ const SIDES = ['t', 'b', 'l', 'r', 'f']; // f: on the panel face, not an edge
 const STATUS = ['confirmed', 'unconfirmed', 'generic'];
 const OWNED = ['fm1', 'td3', 'volca-fm2', 'monotron', 'stylophone-s1', 'stylophone-beat'];
 const CONTROLLERS = ['nanokey2', 'djcontrol-starlight'];
-const GUITARS = ['tagima-sunburst', 'black-hsh-guitar', 'tagima-tw-73'];
+const GUITARS = ['tagima-purple', 'tagima-sunburst', 'black-hsh-guitar', 'tagima-tw-73'];
 const KINDS = ['synth', 'guitar', 'amp', 'controller', 'pedal', 'helper'];
 const PEDALS = ['fender-chorus', 'big-muff-pi', 'green-russian-big-muff', 'mxr-hybrid-fuzz', 'boss-ph-3', 'boss-ds-2', 'boss-sd-1', 'boss-mt-2', 'boss-rv-6',
   'rowin-frenzy', 'mvave-mini-efx', 'mvave-mini-amp', 'vedo-wah-vol', 'rowin-chorus', 'fuhrmann-analog-delay', 'mvave-classic-delay', 'mvave-elemental', 'caline-old-school-reverb', 'mvave-mini-universe', 'mvave-loop'];
@@ -41,7 +41,7 @@ test('the twenty pedals are there, each with an input and an output', () => {
   }
 });
 
-test('the bass and the two guitars are on the desk; pedals take them, a line input only with care', () => {
+test('the bass and the three guitars are on the desk; pedals take them, a line input only with care', () => {
   for (const id of GUITARS) {
     assert.equal(devices[id]?.kind, 'guitar', id);
     assert.ok(desk.devices.some((d) => d.id === id), `${id} sits on the desk`);

@@ -1,0 +1,76 @@
+{
+  "id": "tagima-purple",
+  "name": "Purple T-style",
+  "maker": "Tagima",
+  "kind": "guitar",
+  "family": "electric guitar",
+  "teaches": "A single-cutaway body with two covered humbuckers: thick, smooth and quiet, a sound that holds together under a lot of fuzz.",
+  "body": "#5B3FA8",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 176,
+    "h": 540,
+    "height": 18
+  },
+  "power": {
+    "text": "None if the pickups are passive",
+    "status": "unconfirmed",
+    "source": "photo-guitar-purple-2026-12-22",
+    "check": "PHASE-0 9.8"
+  },
+  "jacks": [
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "f",
+      "x": 158,
+      "y": 498,
+      "note": "Drawn at the lower edge, where this body shape usually has it.",
+      "status": "unconfirmed",
+      "source": "photo-guitar-purple-2026-12-22",
+      "check": "PHASE-0 9.9"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pickups",
+      "label": "Two humbuckers",
+      "does": "Black covers. The neck one is round and vocal, the bridge one is tight and bright.",
+      "status": "confirmed",
+      "source": "photo-guitar-purple-2026-12-22"
+    },
+    {
+      "id": "selector",
+      "label": "Pickup selector",
+      "does": "Usual on this shape: neck, both or bridge.",
+      "status": "unconfirmed",
+      "source": "photo-guitar-purple-2026-12-22",
+      "check": "PHASE-0 9.9"
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "does": "Loudness, and how hard the first pedal is pushed.",
+      "status": "unconfirmed",
+      "source": "photo-guitar-purple-2026-12-22",
+      "check": "PHASE-0 9.9"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Rolls the highs off.",
+      "status": "unconfirmed",
+      "source": "photo-guitar-purple-2026-12-22",
+      "check": "PHASE-0 9.9"
+    }
+  ],
+  "lessons": [
+    "Neck pickup, one low string, into a fuzz: play long notes and listen to them bloom instead of fading.",
+    "Let an arpeggio ring into the chorus and a long reverb. Leave space: the reverb is the second instrument.",
+    "Play the same riff on this and on the sunburst through the same drive. Humbucker against single coil, with nothing else changed."
+  ],
+  "note": "Purple body and headstock, black pickguard, hardware and fingerboard. The strap covers the knobs in the photo, so they are drawn where this shape usually has them. The panel is drawn at about half size, so it fits on the desk."
+}

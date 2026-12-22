@@ -11,10 +11,10 @@ writing a file, not code. Since 2026-12-09 the data also holds the user's nine g
 Muffs, MXR Hybrid Fuzz, BOSS PH-3, DS-2, SD-1, MT-2, RV-6) as kind "pedal": a synth can go through them, turned down
 to guitar level. They sit on the floor row of the default desk, cabled in a suggested order (fuzz → overdrive →
 distortion → amp → wah → modulation → delay → reverb → looper), and `data/pedal-guide.json` holds the order with its
-reasons and nineteen sounds to try. Eleven more pedals came on 2026-12-22 from a video: Rowin Frenzy and Chorus, M-VAVE
+reasons and twenty-one sounds to try. Eleven more pedals came on 2026-12-22 from a video: Rowin Frenzy and Chorus, M-VAVE
 Mini-EFX, Mini-Amp, Classic Delay, Elemental, Mini Universe and Loop, VEDO Wah Vol, Fuhrmann Analog Delay and Caline Old
-School Reverb. The floor now has twenty pedals in two rows. The same day the user added a bass and two guitars (kind
-"guitar": Tagima TW-73, sunburst Tagima, black HSH) and two amps (kind "amp": Marshall MG10CD, Orange Crush 20). The
+School Reverb. The floor now has twenty pedals in two rows. The same day the user added a bass and three guitars (kind
+"guitar": Tagima TW-73, sunburst Tagima, black HSH, purple Tagima T-style) and two amps (kind "amp": Marshall MG10CD, Orange Crush 20). The
 strings are plucked in WebAudio (Karplus-Strong). A plug in an amp's PHONES jack mutes its speaker.
 The console also has a 3D version (`js/console3d.js`): Three.js solids wearing the drawing's own artwork, moving the same
 parts, so the drawing, the 3D and the plain controls stay in step.

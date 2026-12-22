@@ -6,7 +6,7 @@ headphones. The same desk can be seen from above, from the front and in 3D.
 
 The first version covers the M-VAVE FM-1, Behringer TD-3, Korg volca fm2, Korg monotron, Stylophone BEAT and
 Stylophone S-1, plus twenty guitar pedals (Fender, Electro-Harmonix, MXR, BOSS, M-VAVE, Rowin, Fuhrmann, Caline, VEDO)
-that the synths can go through. A Tagima TW-73 bass, two S-style guitars, a Marshall MG10CD and an Orange Crush 20 are
+that the synths can go through. A Tagima TW-73 bass, two S-style guitars, a purple Tagima T-style, a Marshall MG10CD and an Orange Crush 20 are
 on the desk too: the guitars feed the pedals, and the chain ends in the mixer or in an amp.
 
 > **Phase 0, in progress.** The site opens on a playable prototype of the desk, with a MIDI monitor for testing on
@@ -35,7 +35,7 @@ Then open `http://localhost:8851/`.
 | `data/devices/*.json` | One file per device: jacks (signal, direction, connector, levels, position), controls, lessons |
 | `data/desks/default.json` | Where each device sits on the desk, and the ready-made recipes |
 | `data/sources.json` | Where each confirmed fact comes from |
-| `data/pedal-guide.json` | The suggested pedal order, why, and nineteen sounds to try with settings |
+| `data/pedal-guide.json` | The suggested pedal order, why, and twenty-one sounds to try with settings |
 | `js/desk.js` | The desk prototype: drawings, cables, sound. Still has its own inline copy of the jacks |
 | `js/console.js` | The console drawing. It drives the plain controls under "Precise controls" and follows them back |
 | `js/judge.js` | The cable judge: works, care or no, always with the reason |

@@ -244,9 +244,9 @@ function Slot(o) {      // recessed legend window: dark when off (with the off l
     const r = rect(s.x, s.y, s.w, s.h);
     if (!s.on) return path(r, INK, INK, 2) + ln([s.x + 4, s.y + s.h - 4], [s.x + s.w - 4, s.y + s.h - 4], PAPER, 1)
       + ln([s.x + s.w - 4, s.y + 5], [s.x + s.w - 4, s.y + s.h - 4], PAPER, 0.7)
-      + (s.off ? T(s.x + s.w / 2, s.y + s.h / 2 + 6, s.off, Math.min(17, s.h * 0.48), "middle", PAPER) : "");
+      + (s.off ? T(s.x + s.w / 2, s.y + s.h / 2 + 6, s.off, s.size || Math.min(17, s.h * 0.48), "middle", PAPER) : "");
     return path(r, WINDOW, INK, 2.2) + `<path d="${P([[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w - 4, s.y + 4], [s.x + 4, s.y + 4], [s.x + 4, s.y + s.h - 4], [s.x, s.y + s.h]])}" fill="${INK}"/>`
-      + T(s.x + s.w / 2 + 2, s.y + s.h / 2 + 6.5, s.legend, Math.min(19, s.h * 0.52));
+      + T(s.x + s.w / 2 + 2, s.y + s.h / 2 + 6.5, s.legend, s.size || Math.min(19, s.h * 0.52));
   };
   return s;
 }
@@ -338,15 +338,15 @@ let st = { on: false, level: 0, heard: [], recipe: null, sound: null, bpm: { fm1
 
 /* mixer: one strip per synth and guitar, then the master */
 lineLabel(40, 1090, 40, "MIXER", 21);
-const strips = [["fm1", "FM-1"], ["td3", "TD-3"], ["volca", "VOLCA"], ["mono", "MONOTRON"], ["pink", "PINK"], ["beat", "BEAT"], ["burst", "SUNBURST"], ["black", "BLACK"], ["bass", "BASS"]].map(([id, name], i) => {
-  const x = 72 + i * 106;
-  if (i) ST += ln([x - 53, 78], [x - 53, 572], INK, i === 6 ? 2.4 : 0.8);     // the guitars start at a thicker line
-  const lamp = Slot({ x: x - 47, y: 72, w: 94, h: 34, legend: name, off: name });
+const strips = [["fm1", "FM-1"], ["td3", "TD-3"], ["volca", "VOLCA"], ["mono", "MONOTRON"], ["pink", "PINK"], ["beat", "BEAT"], ["burst", "SUNBURST"], ["black", "BLACK"], ["purple", "PURPLE"], ["bass", "BASS"]].map(([id, name], i) => {
+  const x = 64 + i * 96;
+  if (i) ST += ln([x - 48, 78], [x - 48, 572], INK, i === 6 ? 2.4 : 0.8);     // the guitars start at a thicker line
+  const lamp = Slot({ x: x - 43, y: 72, w: 86, size: 14.5, h: 34, legend: name, off: name });
   bind("tone-" + id, Knob({ x, y: 190, r: 24, h: 34, cap: BLUE }));
   scale([x, 190], 33, 0.75 * Math.PI, 2.25 * Math.PI, ["", "", "", "", ""]);
   ST += T(x, 258, "TONE", 14);
-  const mute = key(x - 43, 276, "MUTE", press("mute-" + id), pressed("mute-" + id)); mute.lamp = RED; mute.w = 84; mute.h = 44;
-  bind("vol-" + id, Fader({ x: x + 16, y0: 378, y1: 544, cw: 42 }));
+  const mute = key(x - 39, 276, "MUTE", press("mute-" + id), pressed("mute-" + id)); mute.lamp = RED; mute.w = 78; mute.h = 44;
+  bind("vol-" + id, Fader({ x: x + 20, y0: 378, y1: 544, cw: 38 }));
   return { id, lamp };
 });
 const MXC = 1046;
@@ -378,7 +378,7 @@ lineLabel(40, 580, 658, "PATCH", 21);
 
 /* pedal sounds */
 lineLabel(668, 1560, 658, "PEDAL SOUNDS", 21);
-const SN = 19, sel = $("sound-sel");
+const SN = 21, sel = $("sound-sel");
 const selAngles = n => Array.from({ length: n }, (_, i) => (0.75 + 1.5 * i / (n - 1)) * Math.PI);
 const pick = Knob({ x: 752, y: 744, r: 28, h: 38, cap: MUSTARD, mode: "detent", idx: 0, angles: selAngles(SN) });
 scale([752, 744], 38, 0.75 * Math.PI, 2.25 * Math.PI, ["1", String(SN)], SN - 1);

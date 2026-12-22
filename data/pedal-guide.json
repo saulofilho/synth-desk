@@ -582,6 +582,72 @@
       ],
       "listen": "A quiet overdrive into an amp that is already breaking up. The pedal pushes, the amp does the singing.",
       "firmware": null
+    },
+    {
+      "id": "violet-lead",
+      "title": "Violet lead",
+      "source": "tagima-purple.out",
+      "on": [
+        "mxr-hybrid-fuzz",
+        "fuhrmann-analog-delay"
+      ],
+      "settings": [
+        {
+          "device": "tagima-purple",
+          "text": "Neck humbucker, long notes"
+        },
+        {
+          "device": "mxr-hybrid-fuzz",
+          "text": "Plenty of fuzz, volume level with the clean sound"
+        },
+        {
+          "device": "fuhrmann-analog-delay",
+          "text": "Medium time, two or three repeats, mixed low"
+        },
+        {
+          "device": "orange-crush-20",
+          "text": "CLEAN channel, TREBLE a little down"
+        }
+      ],
+      "amp": {
+        "device": "orange-crush-20",
+        "channel": "clean"
+      },
+      "listen": "The fuzz holds each note up like a synth with a long release, and the dark repeats fill the gaps.",
+      "firmware": null
+    },
+    {
+      "id": "slow-orbit",
+      "title": "Slow orbit",
+      "source": "tagima-purple.out",
+      "on": [
+        "fender-chorus",
+        "mvave-mini-universe"
+      ],
+      "settings": [
+        {
+          "device": "tagima-purple",
+          "text": "Both pickups, let the arpeggio ring"
+        },
+        {
+          "device": "fender-chorus",
+          "text": "Slow and shallow"
+        },
+        {
+          "device": "mvave-mini-universe",
+          "text": "A long, bright reverb, mixed high"
+        },
+        {
+          "device": "orange-crush-20",
+          "text": "CLEAN channel, tone knobs at noon"
+        }
+      ],
+      "amp": {
+        "device": "orange-crush-20",
+        "channel": "clean"
+      },
+      "listen": "Each note keeps sounding under the next ones, until the arpeggio turns into a pad.",
+      "firmware": null
     }
   ]
 }
