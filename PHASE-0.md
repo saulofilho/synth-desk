@@ -168,6 +168,18 @@ in the data are estimated from the video, not measured.
 - [ ] **8.10** Elemental: what does holding the footswitch do? Mini Universe: what do PARAM1, 2 and 3 do in each mode (the manual has a table)? Answer:
 - [ ] **8.11** Loop: is the 1/2/3 switch three loop memories? What does the SYNC button do? Answer:
 
+## 9. Guitars and amps (added 2026-12-22)
+
+A Tagima TW-73 bass, a sunburst Tagima S-style guitar and a black S-style guitar came in with photos, and two amps: a
+Marshall MG10CD (photo) and an Orange Crush 20 (video). Panels are drawn at about half size, estimated from the photos.
+
+- [ ] **9.1** The sunburst Tagima: which model is written under the logo on the headstock? Answer:
+- [ ] **9.2** The black guitar with two humbuckers: which maker and model (the cable covers the headstock)? Answer:
+- [ ] **9.3** What does each knob do on the bass (two volumes and a tone?) and on the sunburst (one volume, two tones?)? Answer:
+- [ ] **9.4** Does any of the three have a battery compartment on the back (active electronics)? Answer:
+- [ ] **9.5** Which guitar do you plug into which amp, and does the bass go through one of them? Answer:
+- [ ] **9.6** Orange Crush 20: does the speaker go silent when you plug headphones in? Answer:
+
 ## When phase 0 is done
 
 When sections 2 to 4 have answers (even "don't know"), the section 5 photos are in the folder and section 6 is

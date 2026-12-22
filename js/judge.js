@@ -102,8 +102,15 @@ function audioReason(from, to) {
     return `The sound goes through the ${to.device.name} filter. A headphone output is hot for a filter input: turn the volume down first.`;
   }
   if (to.device.kind === 'pedal') {
+    if (from.device.kind === 'guitar') return `Straight into the ${to.device.name}: guitar level is what pedals were made for.`;
     if (from.device.kind === 'pedal') return `Pedal into pedal: the ${from.device.name} feeds the ${to.device.name}, the classic chain.`;
     return `Into the ${to.device.name}. Pedals expect guitar level, so turn the ${from.device.name} down before it goes in.`;
+  }
+  if (to.device.kind === 'amp') {
+    if (to.jack.id === 'aux') return `Into the ${to.device.name} AUX: it skips the guitar channels and stays clean.`;
+    if (from.device.kind === 'guitar') return `The classic pair: straight into the ${to.device.name}.`;
+    if (from.device.kind === 'pedal') return `The end of the chain into the ${to.device.name}, where a guitar would go.`;
+    return `Into the ${to.device.name} guitar input. It expects guitar level: turn the ${from.device.name} down first. The speaker rounds the highs off.`;
   }
   if (to.device.role === 'mixer') return 'One mixer channel for this device.';
   if (to.device.role === 'listener') return 'Straight into the headphones. Start with the volume low.';
@@ -111,9 +118,12 @@ function audioReason(from, to) {
 }
 
 function judgeAudio(from, to) {
+  // Passive pickups are weak and lose their highs into an ordinary line input.
+  const weak = from.device.kind === 'guitar' && to.device.kind !== 'pedal' && !(to.device.kind === 'amp' && to.jack.id === 'in');
   const s1 = plugSize(from.jack.connector);
   const s2 = plugSize(to.jack.connector);
   const plugs = s1 && s2 && s1 !== s2 ? ' Use a cable with a 3.5 mm plug on one end and a 6.35 mm (1/4-inch) plug on the other.' : '';
+  if (weak) return { verdict: CARE, reason: `The pickups are weak for the ${to.device.name}: it comes out quiet and dull. Nothing breaks. Go through a pedal first, or use an input marked Hi-Z.${plugs}` };
   return { verdict: WORKS, reason: audioReason(from, to) + plugs };
 }
 

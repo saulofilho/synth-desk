@@ -1,6 +1,6 @@
 {
   "name": "The user's desk",
-  "width": 1200,
+  "width": 1680,
   "height": 1200,
   "devices": [
     {
@@ -152,6 +152,31 @@
       "id": "mvave-loop",
       "x": 30,
       "y": 1029
+    },
+    {
+      "id": "tagima-sunburst",
+      "x": 1225,
+      "y": 30
+    },
+    {
+      "id": "black-hsh-guitar",
+      "x": 1225,
+      "y": 620
+    },
+    {
+      "id": "tagima-tw-73",
+      "x": 1436,
+      "y": 270
+    },
+    {
+      "id": "marshall-mg10cd",
+      "x": 1436,
+      "y": 40
+    },
+    {
+      "id": "orange-crush-20",
+      "x": 1420,
+      "y": 934
     }
   ],
   "recipes": {

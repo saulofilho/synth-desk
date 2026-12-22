@@ -164,5 +164,29 @@
   "rockboard-mini-universe": {
     "title": "RockBoard PedalPedia, M-VAVE Mini Universe",
     "url": "https://www.rockboard.de/en/pedalPedia/M-VAVE/Mini-Universe/565107625"
+  },
+  "photo-guitars-2026-12-22": {
+    "title": "User photos: the bass and the two guitars added on 2026-12-22",
+    "file": "photos/guitar-*-2026-12-22.jpg"
+  },
+  "photo-marshall-2026-12-22": {
+    "title": "User photo: Marshall MG10CD front panel",
+    "file": "photos/amp-marshall-mg10cd-2026-12-22.webp"
+  },
+  "video-orange-2026-12-22": {
+    "title": "User video: Orange Crush 20",
+    "file": "photos/amp-orange-crush-20-2026-12-22.jpg"
+  },
+  "marshall-mg10cd-manual": {
+    "title": "Marshall MG10CD user manual",
+    "url": "https://manualmachine.com/marshallamplification/mg10cd/681897-user-manual"
+  },
+  "marshall-mg10cd-retailer": {
+    "title": "Marshall MG10CD specifications, zZounds",
+    "url": "https://www.zzounds.com/pagearea--61/item--MSHMG10CD"
+  },
+  "orange-crush-20": {
+    "title": "Orange, Crush 20",
+    "url": "https://orangeamps.com/products/crush-20"
   }
 }

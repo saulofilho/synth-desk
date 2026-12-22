@@ -1,0 +1,59 @@
+{
+  "id": "tagima-tw-73",
+  "name": "TW-73",
+  "maker": "Tagima",
+  "kind": "guitar",
+  "family": "bass",
+  "teaches": "The low end: four strings and two pickups. Where a string is picked up changes its tone as much as any filter.",
+  "body": "#3F8583",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 186,
+    "h": 640,
+    "height": 18
+  },
+  "power": {
+    "text": "None: passive pickups",
+    "status": "unconfirmed",
+    "source": "photo-guitars-2026-12-22",
+    "check": "PHASE-0 9.4"
+  },
+  "jacks": [
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "f",
+      "x": 150,
+      "y": 592,
+      "note": "On the control plate, at the end nearest the edge.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pickups",
+      "label": "Two pickups",
+      "does": "One towards the neck, round and deep; one by the bridge, tight and nasal.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    },
+    {
+      "id": "knobs",
+      "label": "Three knobs",
+      "does": "Usual on this kind of bass: one volume per pickup, then one tone for both.",
+      "status": "unconfirmed",
+      "source": "photo-guitars-2026-12-22",
+      "check": "PHASE-0 9.3"
+    }
+  ],
+  "lessons": [
+    "Play the open E near the neck, then near the bridge. Same note, different harmonics: that is timbre before any knob.",
+    "Turn one pickup down, then the other, then both up. Listen to the middle disappear when both are on.",
+    "Play eighth notes along with the TD-3 and leave out a note now and then: the gaps make the groove."
+  ],
+  "note": "Teal body, black pickguard, maple neck. The headstock reads Tagima, TW Series, 73. The panel is drawn at about half size, so it fits on the desk."
+}

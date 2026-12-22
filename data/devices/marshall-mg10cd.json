@@ -1,0 +1,104 @@
+{
+  "id": "marshall-mg10cd",
+  "name": "MG10CD",
+  "maker": "Marshall",
+  "kind": "amp",
+  "family": "guitar amp",
+  "teaches": "An amp is part of the instrument: it adds its own drive, and its small speaker cuts the highs and the lows.",
+  "body": "#17181A",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 186,
+    "h": 196,
+    "height": 40
+  },
+  "power": {
+    "text": "Mains, 10 W",
+    "status": "confirmed",
+    "source": "marshall-mg10cd-retailer"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "f",
+      "x": 26,
+      "y": 45,
+      "note": "For a guitar or the end of the pedal chain.",
+      "status": "confirmed",
+      "source": "photo-marshall-2026-12-22"
+    },
+    {
+      "id": "line",
+      "label": "LINE OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "f",
+      "x": 121,
+      "y": 45,
+      "note": "One jack, two jobs: it is also the CD input. The desk uses it as the emulated line out.",
+      "status": "confirmed",
+      "source": "marshall-mg10cd-manual"
+    },
+    {
+      "id": "phones",
+      "label": "PHONES",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "f",
+      "x": 146,
+      "y": 45,
+      "note": "Speaker-emulated. A plug in here mutes the speaker.",
+      "status": "confirmed",
+      "source": "marshall-mg10cd-manual"
+    }
+  ],
+  "controls": [
+    {
+      "id": "clean",
+      "label": "Clean VOLUME",
+      "does": "Loudness of the clean channel.",
+      "status": "confirmed",
+      "source": "photo-marshall-2026-12-22"
+    },
+    {
+      "id": "od",
+      "label": "OD SELECT",
+      "does": "Switches from the clean channel to the overdrive.",
+      "status": "confirmed",
+      "source": "photo-marshall-2026-12-22"
+    },
+    {
+      "id": "gain",
+      "label": "Overdrive GAIN",
+      "does": "How hard the overdrive is pushed.",
+      "status": "confirmed",
+      "source": "photo-marshall-2026-12-22"
+    },
+    {
+      "id": "vol",
+      "label": "Overdrive VOLUME",
+      "does": "Loudness of the overdrive channel.",
+      "status": "confirmed",
+      "source": "photo-marshall-2026-12-22"
+    },
+    {
+      "id": "contour",
+      "label": "CONTOUR",
+      "does": "One knob for the tone: it sweeps and scoops the middle.",
+      "status": "confirmed",
+      "source": "photo-marshall-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Clean channel, one chord, CONTOUR from 0 to 10. Listen to the middle leave.",
+    "OD SELECT in, GAIN at 3, then use the guitar volume to go from clean to dirty.",
+    "Put an overdrive pedal before the clean channel, then before the overdrive channel. The second one is thicker, not just louder."
+  ],
+  "note": "The panel is drawn at the same half size as the guitars."
+}

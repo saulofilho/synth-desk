@@ -105,7 +105,8 @@
       "The pedals run on 9 V DC. The nine from the first batch, and the eight new ones with a published spec, are centre negative; on the VEDO, the Rowin Chorus and the Loop, check the polarity drawing next to the jack first.",
       "The RV-6 is stereo, the Loop after it is mono. Plug the chain into INPUT A (MONO) and take OUTPUT A to the Loop. To hear the RV-6 in stereo, take its A and B straight to the mixer and leave the Loop out.",
       "Add up the current before using one supply: digital pedals want far more than analog ones. The Classic Delay and the Elemental are listed at 300 mA each, the Fuhrmann at 12 mA. If you hear hum or whine, give the digital ones isolated outputs of their own.",
-      "Twenty pedals in a row lose some treble and gather noise. For playing, cable only the three or four you need, in the same order."
+      "Twenty pedals in a row lose some treble and gather noise. For playing, cable only the three or four you need, in the same order.",
+      "The end of the chain goes to the mixer or to the input of a guitar amp. The amp adds its own drive and its speaker rounds the highs off."
     ]
   },
   "sounds": [
@@ -433,6 +434,153 @@
         }
       ],
       "listen": "The phrase you played comes back underneath the next one. In the browser the loop is two bars at 120 BPM and fades slowly.",
+      "firmware": null
+    },
+    {
+      "id": "fuzz-bass",
+      "title": "Wall of bass",
+      "source": "tagima-tw-73.out",
+      "on": [
+        "green-russian-big-muff"
+      ],
+      "settings": [
+        {
+          "device": "tagima-tw-73",
+          "text": "Both pickups up, tone at half"
+        },
+        {
+          "device": "green-russian-big-muff",
+          "text": "SUSTAIN at 1 o'clock, TONE at 10, VOLUME at noon"
+        }
+      ],
+      "listen": "The Green Russian keeps the low end that other fuzzes throw away, so the bass gets bigger instead of thinner.",
+      "firmware": null
+    },
+    {
+      "id": "funk-wah",
+      "title": "Funk wah",
+      "source": "tagima-sunburst.out",
+      "on": [
+        "boss-sd-1",
+        "vedo-wah-vol"
+      ],
+      "settings": [
+        {
+          "device": "tagima-sunburst",
+          "text": "Neck and middle pickups together, short strums"
+        },
+        {
+          "device": "boss-sd-1",
+          "text": "DRIVE at 9 o'clock, TONE at noon, LEVEL at 1"
+        },
+        {
+          "device": "vedo-wah-vol",
+          "text": "Wah mode, rock the pedal on every beat"
+        },
+        {
+          "device": "orange-crush-20",
+          "text": "CLEAN channel, tone knobs at noon"
+        }
+      ],
+      "listen": "The filter opens and closes over the strums. It is the TD-3 cutoff, played with a foot.",
+      "firmware": null,
+      "amp": {
+        "device": "orange-crush-20",
+        "channel": "clean"
+      }
+    },
+    {
+      "id": "surf-echo",
+      "title": "Surf at night",
+      "source": "tagima-sunburst.out",
+      "on": [
+        "mvave-classic-delay",
+        "caline-old-school-reverb"
+      ],
+      "settings": [
+        {
+          "device": "tagima-sunburst",
+          "text": "Bridge pickup, tremolo arm in hand"
+        },
+        {
+          "device": "mvave-classic-delay",
+          "text": "One short repeat: TIME low, F.BACK at 9 o'clock, MIX at 11"
+        },
+        {
+          "device": "caline-old-school-reverb",
+          "text": "DECAY at 1 o'clock, MIX at noon"
+        },
+        {
+          "device": "orange-crush-20",
+          "text": "CLEAN channel, tone knobs at noon"
+        }
+      ],
+      "listen": "A clean guitar with one quick echo in a big room: every note leaves a shadow behind it.",
+      "firmware": null,
+      "amp": {
+        "device": "orange-crush-20",
+        "channel": "clean"
+      }
+    },
+    {
+      "id": "tight-chug",
+      "title": "Tight chug",
+      "source": "black-hsh-guitar.out",
+      "on": [
+        "boss-sd-1",
+        "boss-mt-2"
+      ],
+      "settings": [
+        {
+          "device": "black-hsh-guitar",
+          "text": "Bridge humbucker, palm on the bridge"
+        },
+        {
+          "device": "boss-sd-1",
+          "text": "DRIVE at zero, LEVEL high: a boost that trims the lows"
+        },
+        {
+          "device": "boss-mt-2",
+          "text": "DIST at noon, LOW at 1 o'clock, HIGH at noon, LEVEL to taste"
+        },
+        {
+          "device": "marshall-mg10cd",
+          "text": "Clean channel: the pedals make the dirt. CONTOUR at 4"
+        }
+      ],
+      "listen": "The SD-1 tightens the low string before the MT-2 crushes it. Turn the SD-1 off and the chug goes loose.",
+      "firmware": null,
+      "amp": {
+        "device": "marshall-mg10cd",
+        "channel": "clean"
+      }
+    },
+    {
+      "id": "pushed-amp",
+      "title": "Pushed amp",
+      "source": "tagima-sunburst.out",
+      "on": [
+        "boss-sd-1"
+      ],
+      "amp": {
+        "device": "orange-crush-20",
+        "channel": "dirty"
+      },
+      "settings": [
+        {
+          "device": "tagima-sunburst",
+          "text": "Bridge and middle pickups, VOLUME at 8"
+        },
+        {
+          "device": "boss-sd-1",
+          "text": "DRIVE at 9 o'clock, LEVEL at 3"
+        },
+        {
+          "device": "orange-crush-20",
+          "text": "DIRTY channel, GAIN at half, MIDDLE up"
+        }
+      ],
+      "listen": "A quiet overdrive into an amp that is already breaking up. The pedal pushes, the amp does the singing.",
       "firmware": null
     }
   ]

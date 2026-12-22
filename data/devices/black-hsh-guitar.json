@@ -1,0 +1,85 @@
+{
+  "id": "black-hsh-guitar",
+  "name": "Black S-style",
+  "kind": "guitar",
+  "family": "electric guitar",
+  "teaches": "Humbucker, single, humbucker: two coils cancel the hum and push a distortion harder than one.",
+  "body": "#2A2C31",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 176,
+    "h": 540,
+    "height": 18
+  },
+  "power": {
+    "text": "None: passive pickups",
+    "status": "unconfirmed",
+    "source": "photo-guitars-2026-12-22",
+    "check": "PHASE-0 9.4"
+  },
+  "jacks": [
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "f",
+      "x": 146,
+      "y": 500,
+      "note": "In the metal cup on the body.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "pickups",
+      "label": "Humbucker · single · humbucker",
+      "does": "A black humbucker at the neck, a white single coil in the middle, a white humbucker at the bridge.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    },
+    {
+      "id": "selector",
+      "label": "Pickup selector",
+      "does": "Picks a pickup or a pair.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    },
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "does": "Loudness, and how hard the first pedal is pushed.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    },
+    {
+      "id": "tone1",
+      "label": "TONE",
+      "does": "Rolls the highs off.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    },
+    {
+      "id": "tone2",
+      "label": "TONE",
+      "does": "The second tone knob.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    },
+    {
+      "id": "bridge",
+      "label": "Tremolo bridge",
+      "does": "The strings pass over a bridge that can rock.",
+      "status": "confirmed",
+      "source": "photo-guitars-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Compare the bridge humbucker with the middle single coil through the same distortion: more push, less hum.",
+    "Rest the side of your hand on the bridge and play the low string: the palm mute, a very short envelope decay.",
+    "Turn the TONE down on a fuzz lead: it starts to sound like a synth with a closed filter."
+  ],
+  "note": "Black body and pickguard, dark fingerboard. The orange cable covers the headstock, so the maker is not known yet. The panel is drawn at about half size, so it fits on the desk."
+}

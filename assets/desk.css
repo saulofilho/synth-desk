@@ -33,6 +33,10 @@ section{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 .console text.mono{font-family:var(--mono);font-weight:500;font-stretch:normal;font-style:normal;letter-spacing:.06em}
 .console .c-turn{cursor:ns-resize;touch-action:none}
 .console .c-hit{cursor:pointer}
+.con3{position:relative;aspect-ratio:16/9}
+.con3 canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.con3 .fallback{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center}
+.console[hidden],.con3[hidden],.con3 .fallback[hidden]{display:none}
 @media (max-width:480px){.toolbar{gap:9px}}
 .precise>summary{cursor:pointer;width:max-content;font:500 13px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .precise>.plate{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}

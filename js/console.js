@@ -37,7 +37,8 @@ const ln = (p, q, col, w) =>
 const polar = (c, r, a) => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
 const circ = (c, r, n = 44) => { const o = []; for (let i = 0; i < n; i++) o.push(polar(c, r, i / n * Math.PI * 2)); return o; };
 const arc = (c, r, a0, a1, n = 14) => { const o = []; for (let i = 0; i <= n; i++) o.push(polar(c, r, a0 + (a1 - a0) * i / n)); return o; };
-const lp = (p, z) => [p[0] + m[0] * z, p[1] + m[1] * z];
+let FLAT = false;                                // true while a part is drawn as seen from straight above, for the 3D version
+const lp = (p, z) => FLAT ? p : [p[0] + m[0] * z, p[1] + m[1] * z];
 const lift = (pts, z) => pts.map(p => lp(p, z));
 const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 function hull(pts) {
@@ -113,7 +114,7 @@ function cylinder(c, r, z0, z1, rot, ridges) {
 }
 
 function Knob(o) {
-  const k = add(Object.assign({ solid: true, r: 24, h: 34, z0: 0, ridges: 24,
+  const k = add(Object.assign({ t: "knob", solid: true, r: 24, h: 34, z0: 0, ridges: 24,
     mode: "range", v: 0.5, a0: 0.75 * Math.PI, a1: 2.25 * Math.PI, rot: -Math.PI / 2, acc: 0, skirt: null }, o));
   const setRot = () => { k.rot = k.mode === "range" ? k.a0 + k.v * (k.a1 - k.a0) : k.angles[k.idx]; };
   setRot();
@@ -155,7 +156,7 @@ function Knob(o) {
 }
 
 function Key(o) {      // square legend key with chamfered cap; lit keys glow and sit lower
-  const k = add(Object.assign({ solid: true, z: 14, w: 118, h: 50, lit: false, down: false }, o));
+  const k = add(Object.assign({ t: "key", solid: true, z: 14, w: 118, h: 50, lit: false, down: false }, o));
   const zh = () => k.down ? 4 : k.lit ? k.z * 0.45 : k.z;
   k.render = () => {
     const h = zh(), sh = rect(k.x, k.y, k.w, k.h), inner = rect(k.x + 7, k.y + 7, k.w - 14, k.h - 14);
@@ -175,7 +176,7 @@ function Key(o) {      // square legend key with chamfered cap; lit keys glow an
 }
 
 function Screw(o) {
-  const s = add(Object.assign({ solid: true, r: 8.5, rot: Math.random() * 0.6 }, o));
+  const s = add(Object.assign({ t: "screw", solid: true, r: 8.5, rot: Math.random() * 0.6 }, o));
   s.render = () => {
     const c = [s.x, s.y], z = 2.5;
     let o2 = path(prism(circ(c, s.r, 30), 0, z), INK) + path(lift(circ(c, s.r, 30), z), FACE, INK, 1.9);
@@ -187,13 +188,15 @@ function Screw(o) {
   s.click = () => { s.rot += Math.PI / 6; update(s); };
   return s;
 }
+const joins = [];
 function plate(x, y) {
+  joins.push([x, y]);
   ST += path(hull(circ([x - 20, y], 15, 24).concat(circ([x + 20, y], 15, 24))), FACE, INK, 2);
   Screw({ x: x - 20, y, r: 9.5 }); Screw({ x: x + 20, y, r: 9.5 });
 }
 
 function Led(o) {
-  const l = add(Object.assign({ solid: true, r: 6, lit: false }, o));
+  const l = add(Object.assign({ t: "led", solid: true, r: 6, lit: false }, o));
   l.render = () => {
     const c = [l.x, l.y];
     let s = path(circ(c, l.r + 4), FACE, INK, 1.2) + path(prism(circ(c, l.r), 0, 5), INK);
@@ -206,7 +209,7 @@ function Led(o) {
 }
 
 function Meter(o) {    // VU meter: raised bezel, paper window, arc scale; the needle moves in its own layer
-  const v = add(Object.assign({ solid: true, z: 7, a0: -0.8 * Math.PI, a1: -0.2 * Math.PI }, o));
+  const v = add(Object.assign({ t: "meter", solid: true, z: 7, a0: -0.8 * Math.PI, a1: -0.2 * Math.PI }, o));
   v.pivot = [v.x + v.w / 2, v.y + v.h - 18];
   v.R = v.h * 0.62;
   v.render = () => {
@@ -236,7 +239,7 @@ function Meter(o) {    // VU meter: raised bezel, paper window, arc scale; the n
 }
 
 function Slot(o) {      // recessed legend window: dark when off (with the off legend, if it has one), paper with legend when lit
-  const s = add(Object.assign({ flat: true, on: false }, o));
+  const s = add(Object.assign({ t: "slot", flat: true, on: false }, o));
   s.render = () => {
     const r = rect(s.x, s.y, s.w, s.h);
     if (!s.on) return path(r, INK, INK, 2) + ln([s.x + 4, s.y + s.h - 4], [s.x + s.w - 4, s.y + s.h - 4], PAPER, 1)
@@ -263,7 +266,7 @@ function seg7(x, y, w, h, ch, dp) {
   return s;
 }
 function Display(o) {   // recessed window: bevelled frame, shaded inner walls, outlined segments
-  const d = add(Object.assign({ flat: true, n: 5, dw: 26, dh: 42, val: "" }, o));
+  const d = add(Object.assign({ t: "display", flat: true, n: 5, dw: 26, dh: 42, val: "" }, o));
   d.gap = d.dw * 0.32; d.W = 36 + d.n * d.dw + (d.n - 1) * d.gap; d.H = d.dh + 30;
   d.render = () => {
     const { x, y, W, H } = d, i = 9;
@@ -288,7 +291,7 @@ function key(x, y, label, act, litFn) {
 }
 
 function Fader(o) {    // a cap that slides in a slot; the slot and its scale are printed on the plate
-  const d = add(Object.assign({ solid: true, z: 18, cw: 46, ch: 58, v: 0.8 }, o));
+  const d = add(Object.assign({ t: "fader", solid: true, z: 18, cw: 46, ch: 58, v: 0.8 }, o));
   const cy = () => d.y1 - d.v * (d.y1 - d.y0);
   const cap = () => rect(d.x - d.cw / 2, cy() - d.ch / 2, d.cw, d.ch);
   d.y = (d.y0 + d.y1) / 2;
@@ -325,30 +328,30 @@ function bind(id, part) {
 const W = 1600, H = 840;
 const CH = rect(-16, -16, W + 32, H + 32);
 const chassis = `<path d="${P(cast(CH, 18, 1))}" fill="url(#ht-shadow)"/>` + path(prism(CH, -18, 0), INK) + path(CH, INK, INK, 2);
-[panel(0, 0, 1130, 610, "SD-01"), panel(1138, 0, W, 610, "SD-02"), panel(0, 618, 620, H, "SD-03"), panel(628, 618, W, H, "SD-04")]
-  .forEach(p => [[p.x0 + 18, p.y0 + 18], [p.x1 - 18, p.y0 + 18], [p.x0 + 18, p.y1 - 18], [p.x1 - 18, p.y1 - 18]]
+const panels = [panel(0, 0, 1130, 610, "SD-01"), panel(1138, 0, W, 610, "SD-02"), panel(0, 618, 620, H, "SD-03"), panel(628, 618, W, H, "SD-04")];
+panels.forEach(p => [[p.x0 + 18, p.y0 + 18], [p.x1 - 18, p.y0 + 18], [p.x0 + 18, p.y1 - 18], [p.x1 - 18, p.y1 - 18]]
     .forEach(([x, y]) => Screw({ x, y })));
 
 const press = id => () => $(id).click();
 const pressed = id => () => $(id).getAttribute("aria-pressed") === "true";
 let st = { on: false, level: 0, heard: [], recipe: null, sound: null, bpm: { fm1: 120, td3: 114, volca: 126 }, lock: {}, sounds: [] };
 
-/* mixer: one strip per synth, then the master */
+/* mixer: one strip per synth and guitar, then the master */
 lineLabel(40, 1090, 40, "MIXER", 21);
-const strips = [["fm1", "FM-1"], ["td3", "TD-3"], ["volca", "VOLCA"], ["mono", "MONOTRON"], ["pink", "PINK"], ["beat", "BEAT"]].map(([id, name], i) => {
-  const x = 100 + i * 156;
-  if (i) ST += ln([x - 88, 78], [x - 88, 572], INK, 0.8);
-  const lamp = Slot({ x: x - 62, y: 72, w: 124, h: 34, legend: name, off: name });
+const strips = [["fm1", "FM-1"], ["td3", "TD-3"], ["volca", "VOLCA"], ["mono", "MONOTRON"], ["pink", "PINK"], ["beat", "BEAT"], ["burst", "SUNBURST"], ["black", "BLACK"], ["bass", "BASS"]].map(([id, name], i) => {
+  const x = 72 + i * 106;
+  if (i) ST += ln([x - 53, 78], [x - 53, 572], INK, i === 6 ? 2.4 : 0.8);     // the guitars start at a thicker line
+  const lamp = Slot({ x: x - 47, y: 72, w: 94, h: 34, legend: name, off: name });
   bind("tone-" + id, Knob({ x, y: 190, r: 24, h: 34, cap: BLUE }));
   scale([x, 190], 33, 0.75 * Math.PI, 2.25 * Math.PI, ["", "", "", "", ""]);
   ST += T(x, 258, "TONE", 14);
-  const mute = key(x - 50, 276, "MUTE", press("mute-" + id), pressed("mute-" + id)); mute.lamp = RED; mute.w = 100; mute.h = 44;
-  bind("vol-" + id, Fader({ x: x + 14, y0: 378, y1: 544 }));
+  const mute = key(x - 43, 276, "MUTE", press("mute-" + id), pressed("mute-" + id)); mute.lamp = RED; mute.w = 84; mute.h = 44;
+  bind("vol-" + id, Fader({ x: x + 16, y0: 378, y1: 544, cw: 42 }));
   return { id, lamp };
 });
-const MXC = 1040;
-ST += ln([MXC - 92, 78], [MXC - 92, 572], INK, 2.4);
-const mLamp = Slot({ x: MXC - 62, y: 72, w: 124, h: 34, legend: "MASTER", off: "MASTER" });
+const MXC = 1046;
+ST += ln([MXC - 73, 78], [MXC - 73, 572], INK, 2.4);
+const mLamp = Slot({ x: MXC - 58, y: 72, w: 116, h: 34, legend: "MASTER", off: "MASTER" });
 const sig = Led({ x: MXC, y: 196, r: 10 });
 ST += T(MXC, 258, "SIGNAL", 14) + mono(MXC, 300, "8 = UNITY", 10, "middle");
 bind("vol-master", Fader({ x: MXC + 14, y0: 378, y1: 544, cw: 56, cap: RED }));
@@ -375,10 +378,10 @@ lineLabel(40, 580, 658, "PATCH", 21);
 
 /* pedal sounds */
 lineLabel(668, 1560, 658, "PEDAL SOUNDS", 21);
-const SN = 14, sel = $("sound-sel");
+const SN = 19, sel = $("sound-sel");
 const selAngles = n => Array.from({ length: n }, (_, i) => (0.75 + 1.5 * i / (n - 1)) * Math.PI);
 const pick = Knob({ x: 752, y: 744, r: 28, h: 38, cap: MUSTARD, mode: "detent", idx: 0, angles: selAngles(SN) });
-scale([752, 744], 38, 0.75 * Math.PI, 2.25 * Math.PI, ["1", "14"], SN - 1);
+scale([752, 744], 38, 0.75 * Math.PI, 2.25 * Math.PI, ["1", String(SN)], SN - 1);
 const num = Display({ x: 846, y: 712, n: 2, dw: 24, dh: 36 });
 const title = Slot({ x: 966, y: 716, w: 400, h: 56, legend: "" });
 ST += T(848, 704, "NO.", 13, "start") + T(968, 704, "SOUND", 13, "start");
@@ -396,9 +399,10 @@ const svg = document.createElementNS(NSV, "svg");
 svg.setAttribute("viewBox", "-246 -40 1900 868");
 svg.setAttribute("role", "img");
 svg.setAttribute("aria-label", "A mixing console. Drag a fader or a knob up or down; click the keys. The same controls are listed under Precise controls.");
-svg.innerHTML = `<defs>${pats}
+const faceDefs = `${pats}
   <linearGradient id="g-face" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.55"/></linearGradient>
-  <mask id="m-face" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#g-face)"/></mask>
+  <mask id="m-face" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#g-face)"/></mask>`;
+svg.innerHTML = `<defs>${faceDefs}
   <filter id="ink-print" color-interpolation-filters="sRGB" x="-3%" y="-3%" width="106%" height="106%">
     <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="1" seed="7" result="n"/>
     <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
@@ -476,7 +480,7 @@ setInterval(refresh, 150); refresh();
 
 // the needle runs on its own, outside the print filter, and only while the console is on screen
 let onScreen = false, needle = 0, drawn = -1;
-new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(host);
+new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(host.parentElement);
 (function swing() {
   requestAnimationFrame(swing);
   if (!onScreen) return;
@@ -484,6 +488,19 @@ new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(hos
   needle += (target - needle) * (target > needle ? 0.25 : 0.08);
   if (Math.abs(needle - drawn) > 0.001) { drawn = needle; needleG.innerHTML = meter.needle(needle); }
 })();
+
+/* what the 3D version (js/console3d.js) builds from: the same parts, and their artwork seen from straight above */
+function flat(c) {
+  const rot = c.rot; if (c.t === "knob") c.rot = 0;
+  FLAT = true; const svg = c.render(); FLAT = false;
+  c.rot = rot;
+  const r = c.r, cy = c.t === "fader" ? c.y1 - c.v * (c.y1 - c.y0) : 0;
+  const box = c.t === "knob" || c.t === "screw" ? { x: c.x - r, y: c.y - r, w: 2 * r, h: 2 * r }
+    : c.t === "fader" ? { x: c.x - c.cw / 2, y: cy - c.ch / 2, w: c.cw, h: c.ch }
+    : { x: c.x, y: c.y, w: c.W || c.w, h: c.H || c.h };
+  return { svg, box };
+}
+window.CONSOLE = { W, H, comps, panels, joins, print: ST, defs: faceDefs, flat, refresh, needle: () => needle };
 
 // on a phone the drawing scrolls sideways; the plain controls open underneath
 if (matchMedia("(max-width: 700px)").matches && $("precise") !== STUB) $("precise").open = true;

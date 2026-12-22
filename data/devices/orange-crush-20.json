@@ -1,0 +1,119 @@
+{
+  "id": "orange-crush-20",
+  "name": "Crush 20",
+  "maker": "Orange",
+  "kind": "amp",
+  "family": "guitar amp",
+  "teaches": "Two channels and three tone bands: gain first, then bass, middle and treble shape what the gain made.",
+  "body": "#D9581E",
+  "ink": "#1A0F08",
+  "size": {
+    "w": 234,
+    "h": 236,
+    "height": 40
+  },
+  "power": {
+    "text": "Mains, 20 W",
+    "status": "confirmed",
+    "source": "orange-crush-20"
+  },
+  "jacks": [
+    {
+      "id": "phones",
+      "label": "PHONES",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "f",
+      "x": 26,
+      "y": 48,
+      "note": "Imitates a miked cabinet. The desk assumes a plug in here mutes the speaker.",
+      "status": "unconfirmed",
+      "source": "video-orange-2026-12-22",
+      "check": "PHASE-0 9.6"
+    },
+    {
+      "id": "aux",
+      "label": "AUX",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "3.5mm",
+      "side": "f",
+      "x": 50,
+      "y": 48,
+      "note": "For a synth or a phone: it does not go through the guitar channels.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    },
+    {
+      "id": "in",
+      "label": "INPUT",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "f",
+      "x": 212,
+      "y": 48,
+      "note": "For a guitar or the end of the pedal chain.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "channel",
+      "label": "CHANNEL",
+      "does": "CLEAN or DIRTY.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    },
+    {
+      "id": "dirty",
+      "label": "DIRTY",
+      "does": "Loudness of the dirty channel.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    },
+    {
+      "id": "treble",
+      "label": "TREBLE",
+      "does": "The highs.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    },
+    {
+      "id": "middle",
+      "label": "MIDDLE",
+      "does": "The middle, where a guitar sits in a mix.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    },
+    {
+      "id": "bass",
+      "label": "BASS",
+      "does": "The lows.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    },
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "does": "How hard the dirty channel is pushed.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    },
+    {
+      "id": "clean",
+      "label": "CLEAN",
+      "does": "Loudness of the clean channel.",
+      "status": "confirmed",
+      "source": "video-orange-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "DIRTY channel, GAIN at half. Turn MIDDLE from 0 to 10 and listen to the guitar step forward.",
+    "Same loudness on both channels, then flip CHANNEL in the middle of a riff.",
+    "Plug a Stylophone into AUX and play along: it stays clean while the guitar is dirty."
+  ],
+  "note": "The control panel sits on top of the real amp; here it is drawn above the grille, at the same half size as the guitars."
+}

@@ -72,7 +72,20 @@ test('every control the scripts look up is on the front page', () => {
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   const desk = readFileSync(join(root, 'js/desk.js'), 'utf8');
   for (const [, id] of desk.matchAll(/getElementById\('([\w-]+)'\)/g)) assert.ok(ids.has(id), `desk.js: #${id}`);
-  for (const synth of ['fm1', 'td3', 'volca', 'mono', 'pink', 'beat']) {
+  for (const synth of ['fm1', 'td3', 'volca', 'mono', 'pink', 'beat', 'burst', 'black', 'bass']) {
     for (const part of ['vol', 'tone', 'mute']) assert.ok(ids.has(`${part}-${synth}`), `#${part}-${synth}`);
   }
+});
+
+test('the console selector has one position per pedal sound', () => {
+  const n = +readFileSync(join(root, 'js/console.js'), 'utf8').match(/const SN = (\d+)/)[1];
+  assert.equal(n, JSON.parse(readFileSync(join(root, 'data/pedal-guide.json'), 'utf8')).sounds.length);
+});
+
+test('the 3D console loads after the drawing it is built from, and its buttons are on the page', () => {
+  const page = readFileSync(join(root, 'index.html'), 'utf8');
+  assert.ok(page.indexOf('js/console.js') < page.indexOf('js/console3d.js'));
+  for (const id of ['c-2d', 'c-3d', 'con3']) assert.ok(page.includes(`id="${id}"`), id);
+  const drawing = readFileSync(join(root, 'js/console.js'), 'utf8');
+  for (const t of ['knob', 'fader', 'key', 'led', 'screw', 'meter', 'slot', 'display']) assert.ok(drawing.includes(`t: "${t}"`), t);
 });
