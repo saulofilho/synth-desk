@@ -52,6 +52,9 @@ function judgeUsb(a, b) {
   }
   const device = hostA ? b : a;
   const audio = (device.jack.carries || []).includes('audio');
+  if (audio && !device.jack.carries.includes('midi')) {
+    return { verdict: WORKS, reason: `Sound both ways: the ${device.device.name} records into the computer and plays what comes back. It carries no MIDI.` };
+  }
   return {
     verdict: WORKS,
     reason: `MIDI both ways${audio ? `, and the ${device.device.name} audio reaches the computer too` : ''}. The computer passes it on to whichever device you choose.`,
@@ -112,6 +115,10 @@ function audioReason(from, to) {
     if (from.device.kind === 'pedal') return `The end of the chain into the ${to.device.name}, where a guitar would go.`;
     return `Into the ${to.device.name} guitar input. It expects guitar level: turn the ${from.device.name} down first. The speaker rounds the highs off.`;
   }
+  if (to.device.kind === 'interface') {
+    if (from.device.kind === 'guitar') return `${to.jack.label} takes a guitar directly.${to.jack.id === 'in1' ? ' Press the button beside it to the guitar side.' : ''}`;
+    return `Into ${to.jack.label}. Start with the gain at the minimum, and keep 48V off.`;
+  }
   if (to.device.role === 'mixer') return 'One mixer channel for this device.';
   if (to.device.role === 'listener') return 'Straight into the headphones. Start with the volume low.';
   return 'Sound out into sound in.';
@@ -119,7 +126,7 @@ function audioReason(from, to) {
 
 function judgeAudio(from, to) {
   // Passive pickups are weak and lose their highs into an ordinary line input.
-  const weak = from.device.kind === 'guitar' && to.device.kind !== 'pedal' && !(to.device.kind === 'amp' && to.jack.id === 'in');
+  const weak = from.device.kind === 'guitar' && to.device.kind !== 'pedal' && !(to.device.kind === 'amp' && to.jack.id === 'in') && !to.jack.hiz;
   const s1 = plugSize(from.jack.connector);
   const s2 = plugSize(to.jack.connector);
   const plugs = s1 && s2 && s1 !== s2 ? ' Use a cable with a 3.5 mm plug on one end and a 6.35 mm (1/4-inch) plug on the other.' : '';

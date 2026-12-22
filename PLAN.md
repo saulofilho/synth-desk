@@ -16,6 +16,8 @@ Mini-EFX, Mini-Amp, Classic Delay, Elemental, Mini Universe and Loop, VEDO Wah V
 School Reverb. The floor now has twenty pedals in two rows. The same day the user added a bass and three guitars (kind
 "guitar": Tagima TW-73, sunburst Tagima, black HSH, purple Tagima T-style) and two amps (kind "amp": Marshall MG10CD, Orange Crush 20). The
 strings are plucked in WebAudio (Karplus-Strong). A plug in an amp's PHONES jack mutes its speaker.
+A Fifine audio interface (kind "interface") takes two sounds and passes them on, as with DIRECT MONITOR on. The mixer is
+still a generic helper: the user does not own one yet.
 The console also has a 3D version (`js/console3d.js`): Three.js solids wearing the drawing's own artwork, moving the same
 parts, so the drawing, the 3D and the plain controls stay in step.
 The desk plays them through WebAudio effects, with a footswitch per pedal and a notes panel for every device.

@@ -16,6 +16,8 @@ var DEV=[
   jacks:[{id:'usb1',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:80},{id:'usb2',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:125},{id:'usb3',l:'USB',kind:'usb',dir:'io',side:'r',x:260,y:80}]},
  {id:'ifc',name:'MIDI interface',sub:'USB → DIN and TRS-A',x:790,y:30,w:200,h:120,body:'#3A4048',ink:'#E8ECEF',decor:'ifc',
   jacks:[{id:'usb',l:'USB',kind:'usb',dir:'io',side:'l',x:0,y:74},{id:'trs',l:'OUT TRS-A',kind:'midi',dir:'out',side:'b',x:60,y:120,conn:'TRS-A'},{id:'din',l:'OUT DIN',kind:'midi',dir:'out',side:'b',x:150,y:120,conn:'DIN'}]},
+ {id:'fifine',name:'Fifine',full:'Fifine audio interface',sub:'audio · USB',x:930,y:580,w:230,h:150,body:'#26282C',ink:'#E8ECEF',decor:'fifine',iface:true,hz:42,
+  jacks:[{id:'right',l:'RIGHT',kind:'audio',dir:'out',side:'t',x:40,y:0,conn:'6.35'},{id:'left',l:'LEFT',kind:'audio',dir:'out',side:'t',x:100,y:0,conn:'6.35'},{id:'usb',l:'USB-C',kind:'usb',dir:'io',side:'t',x:180,y:0},{id:'in1',l:'MIC/LINE 1',kind:'audio',dir:'in',side:'b',x:45,y:150,conn:'6.35'},{id:'inst',l:'INST 2',kind:'audio',dir:'in',side:'b',x:125,y:150,conn:'6.35'},{id:'phones',l:'PHONES',kind:'audio',dir:'out',side:'b',x:195,y:150,conn:'6.35'}]},
  {id:'phones',name:'Headphones',sub:'or speaker',x:1040,y:30,w:130,h:130,body:'#1F252C',ink:'#E8ECEF',decor:'phones',
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'l',x:0,y:84}]},
  {id:'td3',name:'TD-3',sub:'Behringer · acid bass',x:30,y:300,w:350,h:200,body:'#F5B21B',ink:'#1A1A1A',decor:'td3',
@@ -169,6 +171,9 @@ function decor(g,d){
   case 'ifc':
     for(i=0;i<3;i++)el('circle',{cx:70+i*16,cy:76,r:4,fill:i?'#4B5561':'#3BCB8D'},g);
     break;
+  case 'fifine':
+    ['GAIN 1','GAIN 2','OUTPUTS'].forEach(function(l,n){knob(g,112+n*46,66,14,k,l,-70+n*50)});
+    break;
   case 'phones':
     el('path',{d:'M40 96 C40 60 90 60 90 96',fill:'none',stroke:k,'stroke-width':5,'stroke-linecap':'round'},g);
     el('rect',{x:32,y:92,width:16,height:26,rx:6,fill:k},g);el('rect',{x:82,y:92,width:16,height:26,rx:6,fill:k},g);
@@ -273,6 +278,7 @@ function judge(a,b){
     if(ha&&hb)return{v:'no',m:'Two computers do not talk MIDI over a USB cable.'};
     if(!ha&&!hb)return{v:'no',m:'Both are USB devices and neither is a host. You need a computer, or a USB MIDI host, in between.'};
     var dv=ha?b.dev:a.dev;
+    if(dv.iface)return{v:'ok',m:'Sound both ways: the '+dv.name+' records into the computer and plays what comes back. It carries no MIDI.'};
     return{v:'ok',m:'MIDI both ways'+(dv.id==='fm1'?', and the FM-1 audio reaches the computer too.':'.')+' The computer passes it on to whichever device you choose.'};
   }
   var o=a,i=b;
@@ -294,6 +300,7 @@ function judge(a,b){
     var plug=((o.conn==='6.35')!==(i.conn==='6.35'))?' Use a cable with a 3.5 mm plug on one end and a 6.35 mm (1/4-inch) plug on the other.':'';
     if(i.dev.pedal&&o.dev.pedal)return{v:'ok',m:'Pedal into pedal: the '+o.dev.name+' feeds the '+i.dev.name+', the classic chain.'};
     if(o.dev.guitar&&i.dev.pedal)return{v:'ok',m:'Straight into the '+i.dev.name+': guitar level is what pedals were made for.'};
+    if(i.dev.iface)return{v:'ok',m:(o.dev.guitar?i.l+' takes a guitar directly.'+(i.id==='in1'?' Press the button beside it to the guitar side.':''):'Into '+i.l+'. Start with the gain at the minimum, and keep 48V off.')+plug};
     if(i.dev.amp){
       if(i.id==='aux'&&!o.dev.guitar)return{v:'ok',m:'Into the '+i.dev.name+' AUX: it skips the guitar channels and stays clean.'+plug};
       if(o.dev.guitar&&i.id==='in')return{v:'ok',m:'The classic pair: straight into the '+i.dev.name+'.'};
@@ -382,7 +389,7 @@ function masters(){
 /* where each output's sound goes: follows audio cables through the mixer, the monotron (AUX) and the TD-3 (FILTER IN) */
 var PASS={'mix':['mix.out'],'mono':['mono.phones'],'td3':['td3.out']};
 var PASS_IN={'mix.in1':1,'mix.in2':1,'mix.in3':1,'mix.in4':1,'mix.in5':1,'mix.in6':1,'mono.aux':1,'td3.filter':1};
-DEV.forEach(function(d){if(!d.pedal&&!d.amp)return;PASS[d.id]=[];d.jacks.forEach(function(j){if(j.kind!=='audio')return;if(j.dir==='out')PASS[d.id].push(j.key);else PASS_IN[j.key]=1})});
+DEV.forEach(function(d){if(!d.pedal&&!d.amp&&!d.iface)return;PASS[d.id]=[];d.jacks.forEach(function(j){if(j.kind!=='audio')return;if(j.dir==='out')PASS[d.id].push(j.key);else PASS_IN[j.key]=1})});
 /* a plug in an amp's headphone jack mutes its speaker */
 function speakerOn(id){return !cables.some(function(c){return c.a.key===id+'.phones'||c.b.key===id+'.phones'})}
 function reach(outKey,seen){
@@ -397,7 +404,7 @@ function reach(outKey,seen){
   });
   return r;
 }
-var NAMES={fm1:'FM-1',td3:'TD-3',volca:'volca fm2',mono:'monotron',pink:'Stylophone pink',beat:'Stylophone BEAT',burst:'sunburst guitar',black:'black guitar',bass:'TW-73 bass',purple:'purple guitar',marshall:'Marshall MG10CD',orange:'Orange Crush 20'};
+var NAMES={fm1:'FM-1',td3:'TD-3',volca:'volca fm2',mono:'monotron',pink:'Stylophone pink',beat:'Stylophone BEAT',burst:'sunburst guitar',black:'black guitar',bass:'TW-73 bass',purple:'purple guitar',fifine:'Fifine interface',marshall:'Marshall MG10CD',orange:'Orange Crush 20'};
 var HEARD=[];
 function update(){
   var m=masters(),st=document.getElementById('status'),out=[];
@@ -410,11 +417,12 @@ function update(){
   var heard=[];
   [['fm1','fm1.out'],['td3','td3.out'],['volca','volca.phones'],['mono','mono.phones'],['pink','pink.out'],['beat','beat.out'],['burst','burst.out'],['black','black.out'],['bass','bass.out'],['purple','purple.out']].forEach(function(p){
     var via=reach(p[1]);if(via){heard.push(p[0]);var spk=via[via.length-1]==='speaker'?via[via.length-2]:null;if(spk)via=via.slice(0,-2);var path=via.filter(function(x){return x!==p[0]}),on=path.filter(function(x){return D[x]&&D[x].pedal&&PEDAL_ON[x]}),hasPedal=path.some(function(x){return D[x]&&D[x].pedal});
-    var f=path.filter(function(x){return !(D[x]&&D[x].pedal)}).map(function(x){return 'through the '+NAMES[x]+(D[x].amp?'':' filter')});
+    var f=path.filter(function(x){return !(D[x]&&D[x].pedal)}).map(function(x){return 'through the '+NAMES[x]+(D[x].amp||D[x].iface?'':' filter')});
     if(on.length)f.push('through the '+on.map(function(x){return D[x].name}).join(' → '));else if(hasPedal)f.push('through the pedal chain, every pedal off');out.push('<li><span class="dot on"></span><b>'+NAMES[p[0]]+'</b> '+(spk?'plays from the '+NAMES[spk]+' speaker':'reaches the headphones')+(f.length?' '+f.join(', '):'')+'</li>')}
   });
   HEARD=heard;
   if(!heard.length)out.push('<li><span class="dot"></span>Nothing reaches the headphones or an amp yet</li>');
+  if(usbToPc('fifine')&&cables.some(function(c){return [c.a.key,c.b.key].some(function(k){return k==='fifine.in1'||k==='fifine.inst'})}))out.push('<li><span class="dot on"></span>The computer can record what goes into the <b>Fifine</b></li>');
   if(linked('volca.midiout','fm1.midiin'))out.push('<li><span class="dot lock"></span>The volca fm2 plays notes on the FM-1 (if the TRS types match)</li>');
   st.innerHTML=out.join('');
   var beat=60/SEQ.volca.bpm;
@@ -580,6 +588,11 @@ A.start=function(){
     d.jacks.forEach(function(j){if(j.kind!=='audio')return;if(j.dir==='in')A.node[j.key].connect(inSum);else outSum.connect(A.node[j.key])});
     inSum.connect(dry);dry.connect(outSum);inSum.connect(fx.input);fx.output.connect(wet);wet.connect(outSum);
     A.ped[d.id]={dry:dry,wet:wet};
+  });
+  /* the audio interface: two inputs, straight to every output, as with DIRECT MONITOR on */
+  DEV.forEach(function(d){
+    if(!d.iface)return;var sum=C.createGain();
+    d.jacks.forEach(function(j){if(j.kind!=='audio')return;if(j.dir==='in')A.node[j.key].connect(sum);else sum.connect(A.node[j.key])});
   });
   /* amps: clean and overdrive channels side by side, then a small speaker, which passes little below 90 Hz or above 5 kHz */
   A.amp={};
@@ -879,7 +892,7 @@ function build3D(){
 }
 
 /* ---------- device notes and the pedal guide (read from data/) ---------- */
-var DATA_ID={marshall:'marshall-mg10cd',orange:'orange-crush-20',burst:'tagima-sunburst',black:'black-hsh-guitar',purple:'tagima-purple',bass:'tagima-tw-73',volca:'volca-fm2',mono:'monotron',pink:'stylophone-s1',beat:'stylophone-beat',pc:'computer',ifc:'midi-interface',mix:'mixer',phones:'headphones'};
+var DATA_ID={fifine:'fifine-ampli1',marshall:'marshall-mg10cd',orange:'orange-crush-20',burst:'tagima-sunburst',black:'black-hsh-guitar',purple:'tagima-purple',bass:'tagima-tw-73',volca:'volca-fm2',mono:'monotron',pink:'stylophone-s1',beat:'stylophone-beat',pc:'computer',ifc:'midi-interface',mix:'mixer',phones:'headphones'};
 var MOOD_ID={};Object.keys(DATA_ID).forEach(function(k){MOOD_ID[DATA_ID[k]]=k});
 function moodKey(dataKey){var i=dataKey.lastIndexOf('.'),dev=dataKey.slice(0,i);return(MOOD_ID[dev]||dev)+dataKey.slice(i)}
 function devName(dataId){var d=D[MOOD_ID[dataId]||dataId];return d?(d.full||NAMES[d.id]||d.name):dataId}

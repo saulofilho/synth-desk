@@ -12,7 +12,7 @@ const STATUS = ['confirmed', 'unconfirmed', 'generic'];
 const OWNED = ['fm1', 'td3', 'volca-fm2', 'monotron', 'stylophone-s1', 'stylophone-beat'];
 const CONTROLLERS = ['nanokey2', 'djcontrol-starlight'];
 const GUITARS = ['tagima-purple', 'tagima-sunburst', 'black-hsh-guitar', 'tagima-tw-73'];
-const KINDS = ['synth', 'guitar', 'amp', 'controller', 'pedal', 'helper'];
+const KINDS = ['synth', 'guitar', 'amp', 'controller', 'pedal', 'interface', 'helper'];
 const PEDALS = ['fender-chorus', 'big-muff-pi', 'green-russian-big-muff', 'mxr-hybrid-fuzz', 'boss-ph-3', 'boss-ds-2', 'boss-sd-1', 'boss-mt-2', 'boss-rv-6',
   'rowin-frenzy', 'mvave-mini-efx', 'mvave-mini-amp', 'vedo-wah-vol', 'rowin-chorus', 'fuhrmann-analog-delay', 'mvave-classic-delay', 'mvave-elemental', 'caline-old-school-reverb', 'mvave-mini-universe', 'mvave-loop'];
 
@@ -48,6 +48,17 @@ test('the bass and the three guitars are on the desk; pedals take them, a line i
     assert.equal(judge(findJack(devices, `${id}.out`), findJack(devices, 'mxr-hybrid-fuzz.in')).verdict, 'works', `${id} into a pedal`);
     assert.equal(judge(findJack(devices, `${id}.out`), findJack(devices, 'mixer.in3')).verdict, 'care', `${id} into the mixer`);
   }
+});
+
+test('the audio interface takes a guitar and a synth, and carries sound but no MIDI over USB', () => {
+  assert.equal(devices['fifine-ampli1']?.kind, 'interface');
+  assert.ok(desk.devices.some((d) => d.id === 'fifine-ampli1'));
+  for (const from of ['tagima-purple.out', 'td3.out', 'boss-rv-6.outA']) {
+    for (const to of ['in1', 'inst']) assert.equal(judge(findJack(devices, from), findJack(devices, `fifine-ampli1.${to}`)).verdict, 'works', `${from} into ${to}`);
+  }
+  const usb = judge(findJack(devices, 'fifine-ampli1.usb'), findJack(devices, 'computer.usb1'));
+  assert.equal(usb.verdict, 'works');
+  assert.match(usb.reason, /no MIDI/);
 });
 
 test('the two amps take guitars and pedals; the Marshall headphone jack is an output', () => {

@@ -1,0 +1,163 @@
+{
+  "id": "fifine-ampli1",
+  "name": "Fifine interface",
+  "maker": "Fifine",
+  "kind": "interface",
+  "family": "audio interface",
+  "teaches": "Two sounds in, one USB cable to the computer: the box that turns what you play into something you can record.",
+  "body": "#26282C",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 230,
+    "h": 150,
+    "height": 42
+  },
+  "power": {
+    "text": "USB, 5 V",
+    "status": "confirmed",
+    "source": "fifine-ampli1"
+  },
+  "jacks": [
+    {
+      "id": "right",
+      "label": "RIGHT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "t",
+      "x": 40,
+      "y": 0,
+      "note": "Right output, for a speaker or a mixer.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "left",
+      "label": "LEFT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "t",
+      "x": 100,
+      "y": 0,
+      "note": "Left output, for a speaker or a mixer.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "usb",
+      "label": "USB-C",
+      "signal": "usb",
+      "dir": "io",
+      "connector": "USB",
+      "side": "t",
+      "x": 180,
+      "y": 0,
+      "carries": [
+        "audio"
+      ],
+      "note": "Audio only: it carries no MIDI.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "in1",
+      "label": "MIC/LINE 1",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "b",
+      "x": 45,
+      "y": 150,
+      "hiz": true,
+      "note": "Takes an XLR or a 6.35 mm plug. The button beside it switches between microphone and guitar.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "inst",
+      "label": "INST 2",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "b",
+      "x": 125,
+      "y": 150,
+      "hiz": true,
+      "note": "Made for a guitar or a bass.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "phones",
+      "label": "PHONES",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "b",
+      "x": 195,
+      "y": 150,
+      "note": "The photo shows a 3.5 mm adapter in this jack.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain1",
+      "label": "MIC/LINE GAIN 1",
+      "does": "How much the first input is amplified.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "gain2",
+      "label": "INST GAIN 2",
+      "does": "How much the second input is amplified.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "outputs",
+      "label": "OUTPUTS",
+      "does": "Loudness of the two outputs on the back.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "phantom",
+      "label": "48V",
+      "does": "Power for condenser microphones. Keep it off for synths and guitars.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "switch",
+      "label": "Mic / guitar button",
+      "does": "Out for a microphone, in for a guitar.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "phones-level",
+      "label": "Headphone level",
+      "does": "Loudness in the headphones.",
+      "status": "confirmed",
+      "source": "photo-fifine-2026-12-22"
+    },
+    {
+      "id": "monitor",
+      "label": "DIRECT MONITOR",
+      "does": "Sends the inputs straight to the headphones, without the trip through the computer.",
+      "status": "unconfirmed",
+      "source": "photo-fifine-2026-12-22",
+      "check": "PHASE-0 9.11"
+    }
+  ],
+  "lessons": [
+    "Synth in 1, gain at the minimum. Play your loudest part and raise the gain until just before the sound breaks up.",
+    "Record a riff with DIRECT MONITOR on, then off. The late echo you hear with it off is the trip through the computer.",
+    "Put the TD-3 in 1 and a guitar in 2: two tracks in one take, and you can mix them afterwards."
+  ],
+  "note": "Not a mixer: it takes two sounds, not six. The desk plays it with DIRECT MONITOR on. The model name is not printed in the photos; the panel matches the AmpliTank Ampli1."
+}

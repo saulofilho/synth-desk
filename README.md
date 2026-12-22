@@ -8,6 +8,7 @@ The first version covers the M-VAVE FM-1, Behringer TD-3, Korg volca fm2, Korg m
 Stylophone S-1, plus twenty guitar pedals (Fender, Electro-Harmonix, MXR, BOSS, M-VAVE, Rowin, Fuhrmann, Caline, VEDO)
 that the synths can go through. A Tagima TW-73 bass, two S-style guitars, a purple Tagima T-style, a Marshall MG10CD and an Orange Crush 20 are
 on the desk too: the guitars feed the pedals, and the chain ends in the mixer or in an amp.
+A Fifine audio interface takes two sounds to the computer.
 
 > **Phase 0, in progress.** The site opens on a playable prototype of the desk, with a MIDI monitor for testing on
 > the devices. The finished tool follows the phases in the plan.

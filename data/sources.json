@@ -192,5 +192,13 @@
   "photo-guitar-purple-2026-12-22": {
     "title": "User photo: purple Tagima T-style guitar",
     "file": "photos/guitar-tagima-purple-2026-12-22.webp"
+  },
+  "photo-fifine-2026-12-22": {
+    "title": "User photos: Fifine audio interface, top, front and back",
+    "file": "photos/interface-fifine-*-2026-12-22.jpg"
+  },
+  "fifine-ampli1": {
+    "title": "Fifine, AmpliTank Ampli1 audio interface",
+    "url": "https://fifinemicrophone.com/products/fifine-amplitank-ampli1-audio-interface"
   }
 }

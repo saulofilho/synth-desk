@@ -16,7 +16,7 @@ Allow about 40 minutes. The order goes from quickest to the items that need cabl
 Cables and boxes decide which recipes the page can show as "you can do this today".
 
 - [ ] **1.1** Mixer? How many inputs, and what kind (1/4", 3.5 mm, RCA)? Answer:
-- [ ] **1.2** Audio interface on the computer? Which one? Answer:
+- [x] **1.2** Audio interface on the computer? Which one? Answer: A Fifine with two inputs (photos, 2026-12-22).
 - [ ] **1.3** USB MIDI interface (with 5-pin DIN or TRS)? Answer:
 - [ ] **1.4** 3.5 mm cables: how many mono (TS, two sections on the plug) and how many stereo (TRS, three)? Answer:
 - [ ] **1.5** 5-pin DIN MIDI cables? TRS→DIN adapters (and which type, A or B, if it is written)? Answer:
@@ -185,6 +185,11 @@ A purple Tagima T-style guitar came in the same day, with a photo.
 - [ ] **9.7** The purple Tagima: which model is written next to the logo, and what is the mark at the tip of the headstock? Answer:
 - [ ] **9.8** The purple Tagima: is there a battery compartment on the back (active pickups)? Answer:
 - [ ] **9.9** The purple Tagima: which knobs and switch are under the strap, and where is the output jack? Answer:
+
+The Fifine audio interface came in with three photos.
+
+- [ ] **9.10** Fifine: which model is on the label underneath (it looks like the AmpliTank Ampli1)? Answer:
+- [ ] **9.11** Fifine: with DIRECT MONITOR on, do you hear the inputs in the LEFT and RIGHT outputs too, or only in the headphones? Answer:
 
 ## When phase 0 is done
 
