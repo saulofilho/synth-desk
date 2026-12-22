@@ -4,12 +4,23 @@
       "mxr-hybrid-fuzz",
       "green-russian-big-muff",
       "big-muff-pi",
+      "rowin-frenzy",
       "boss-sd-1",
       "boss-ds-2",
       "boss-mt-2",
+      "mvave-mini-efx",
+      "mvave-mini-amp",
+      "vedo-wah-vol",
       "boss-ph-3",
       "fender-chorus",
-      "boss-rv-6"
+      "rowin-chorus",
+      "fuhrmann-analog-delay",
+      "mvave-classic-delay",
+      "mvave-elemental",
+      "caline-old-school-reverb",
+      "mvave-mini-universe",
+      "boss-rv-6",
+      "mvave-loop"
     ],
     "stages": [
       {
@@ -17,7 +28,8 @@
         "pedals": [
           "mxr-hybrid-fuzz",
           "green-russian-big-muff",
-          "big-muff-pi"
+          "big-muff-pi",
+          "rowin-frenzy"
         ],
         "why": "First, so the fuzz meets the raw signal: fuzz circuits react to what feeds them and turn mushy after other pedals. Use one fuzz at a time."
       },
@@ -32,32 +44,68 @@
         "stage": "Distortion",
         "pedals": [
           "boss-ds-2",
-          "boss-mt-2"
+          "boss-mt-2",
+          "mvave-mini-efx"
         ],
         "why": "The heavy gain. After the overdrive, so the SD-1 can push them, and before modulation and space."
+      },
+      {
+        "stage": "Amp",
+        "pedals": [
+          "mvave-mini-amp"
+        ],
+        "why": "An amp comes after the pedals that push it. Its EQ then shapes everything the gain pedals made."
+      },
+      {
+        "stage": "Wah and volume",
+        "pedals": [
+          "vedo-wah-vol"
+        ],
+        "why": "After the gain, the wah has a rich sound to filter, like the filter of a synth after its oscillator. Before the delays, the volume mode fades the note and leaves the echoes ringing. Guitarists often put the wah first: try both."
       },
       {
         "stage": "Modulation",
         "pedals": [
           "boss-ph-3",
-          "fender-chorus"
+          "fender-chorus",
+          "rowin-chorus"
         ],
         "why": "After the gain: a phaser or a chorus moving a distorted sound stays smooth. Before the gain, the distortion would flatten the movement."
       },
       {
+        "stage": "Delay",
+        "pedals": [
+          "fuhrmann-analog-delay",
+          "mvave-classic-delay",
+          "mvave-elemental"
+        ],
+        "why": "After the modulation, so every echo repeats the finished sound. Before the reverb, so the echoes happen inside the room."
+      },
+      {
         "stage": "Space",
         "pedals": [
+          "caline-old-school-reverb",
+          "mvave-mini-universe",
           "boss-rv-6"
         ],
-        "why": "Last: the room goes around everything. A reverb in front of a fuzz becomes a wash of noise."
+        "why": "After everything that makes the sound: the room goes around all of it. A reverb in front of a fuzz becomes a wash of noise. Use one reverb at a time."
+      },
+      {
+        "stage": "Looper",
+        "pedals": [
+          "mvave-loop"
+        ],
+        "why": "The very end: it records whatever arrives, effects included. Then you can change every pedal and play something new over the loop."
       }
     ],
     "notes": [
       "Synths are louder than guitars. Start with the synth's volume low and raise it until the first pedal starts to react.",
       "A pedal that is off passes the sound through, so the whole chain can stay cabled while you switch pedals on and off.",
       "The synths have 3.5 mm outputs and the pedals 6.35 mm (1/4-inch) jacks: one cable with a plug of each size goes from the synth to the first pedal.",
-      "All nine run on 9 V DC, centre negative. A daisy chain powers them; if you hear hum or whine, give the RV-6 an isolated output of its own.",
-      "The RV-6 is stereo. Plug the chain into INPUT A (MONO); OUTPUT A alone is mono, A and B together are stereo."
+      "The pedals run on 9 V DC. The nine from the first batch, and the eight new ones with a published spec, are centre negative; on the VEDO, the Rowin Chorus and the Loop, check the polarity drawing next to the jack first.",
+      "The RV-6 is stereo, the Loop after it is mono. Plug the chain into INPUT A (MONO) and take OUTPUT A to the Loop. To hear the RV-6 in stereo, take its A and B straight to the mixer and leave the Loop out.",
+      "Add up the current before using one supply: digital pedals want far more than analog ones. The Classic Delay and the Elemental are listed at 300 mA each, the Fuhrmann at 12 mA. If you hear hum or whine, give the digital ones isolated outputs of their own.",
+      "Twenty pedals in a row lose some treble and gather noise. For playing, cable only the three or four you need, in the same order."
     ]
   },
   "sounds": [
@@ -241,6 +289,151 @@
       ],
       "listen": "A little fuzz adds harmonics on top of the sub, so the bass reads on small speakers too.",
       "firmware": "BAILE"
+    },
+    {
+      "id": "foot-acid",
+      "title": "Acid with a foot",
+      "source": "td3.out",
+      "on": [
+        "rowin-frenzy",
+        "vedo-wah-vol"
+      ],
+      "settings": [
+        {
+          "device": "td3",
+          "text": "Saw wave, CUTOFF halfway, RESONANCE low: the pedal does the sweeping"
+        },
+        {
+          "device": "rowin-frenzy",
+          "text": "FUZZ at 11 o'clock, TONE at noon, VOLUME at 10"
+        },
+        {
+          "device": "vedo-wah-vol",
+          "text": "Wah mode; rock it slowly, one heel-to-toe sweep per bar"
+        }
+      ],
+      "listen": "A second filter over the 303 line, moved by your foot while your hands stay free for the TD-3.",
+      "firmware": null
+    },
+    {
+      "id": "dub-chord",
+      "title": "Dub chord",
+      "source": "fm1.out",
+      "on": [
+        "fuhrmann-analog-delay",
+        "caline-old-school-reverb"
+      ],
+      "settings": [
+        {
+          "device": "fm1",
+          "text": "A short minor chord on the off-beat (RIDDIM's organ or skank)"
+        },
+        {
+          "device": "fuhrmann-analog-delay",
+          "text": "TIME at 1 o'clock, FEEDBACK at 2, MIX at noon"
+        },
+        {
+          "device": "caline-old-school-reverb",
+          "text": "HALL, DECAY at 1 o'clock, MIX at 11, TONE low"
+        }
+      ],
+      "listen": "One chord becomes a pattern: each echo is darker than the last and sinks into the hall.",
+      "firmware": "RIDDIM"
+    },
+    {
+      "id": "amped-epiano",
+      "title": "Electric piano, amp and chorus",
+      "source": "volca-fm2.phones",
+      "on": [
+        "mvave-mini-amp",
+        "rowin-chorus"
+      ],
+      "settings": [
+        {
+          "device": "volca-fm2",
+          "text": "An electric piano program"
+        },
+        {
+          "device": "mvave-mini-amp",
+          "text": "One of the first models, GAIN at 10 o'clock, TREBLE at 11"
+        },
+        {
+          "device": "rowin-chorus",
+          "text": "DEPTH at noon, RATE at 9 o'clock, LEVEL at noon"
+        }
+      ],
+      "listen": "The amp takes the glass off the FM piano and the chorus spreads it: an eighties ballad.",
+      "firmware": null
+    },
+    {
+      "id": "reverse-cloud",
+      "title": "Reverse cloud",
+      "source": "stylophone-s1.out",
+      "on": [
+        "mvave-elemental",
+        "mvave-mini-universe"
+      ],
+      "settings": [
+        {
+          "device": "stylophone-s1",
+          "text": "Long single notes, with silence between them"
+        },
+        {
+          "device": "mvave-elemental",
+          "text": "REVERSE, TIME at 2 o'clock, FEEDBACK at 11, MIX at 1"
+        },
+        {
+          "device": "mvave-mini-universe",
+          "text": "CLOUD, DECAY at 3 o'clock, MIX at 1"
+        }
+      ],
+      "listen": "Notes swell in backwards and dissolve. The browser version plays plain echoes: the reversed ones are only on the real pedal.",
+      "firmware": null
+    },
+    {
+      "id": "broken-beat",
+      "title": "Broken beat",
+      "source": "stylophone-beat.out",
+      "on": [
+        "mvave-mini-efx",
+        "mvave-classic-delay"
+      ],
+      "settings": [
+        {
+          "device": "stylophone-beat",
+          "text": "HIP kit, a sparse loop with gaps"
+        },
+        {
+          "device": "mvave-mini-efx",
+          "text": "Selector on 5, GAIN at noon, MID up, BASS at noon"
+        },
+        {
+          "device": "mvave-classic-delay",
+          "text": "TIME for a dotted eighth, F.BACK at 10 o'clock, HIGH and LOW down, MIX at 10"
+        }
+      ],
+      "listen": "The drums crunch and the echoes fill the gaps with hits you did not program.",
+      "firmware": null
+    },
+    {
+      "id": "one-finger-band",
+      "title": "One-finger band",
+      "source": "stylophone-s1.out",
+      "on": [
+        "mvave-loop"
+      ],
+      "settings": [
+        {
+          "device": "stylophone-s1",
+          "text": "Low octave first, for the bass line"
+        },
+        {
+          "device": "mvave-loop",
+          "text": "Speed on 1. Press to record two bars, press again to loop, then play a melody in a higher octave"
+        }
+      ],
+      "listen": "The phrase you played comes back underneath the next one. In the browser the loop is two bars at 120 BPM and fades slowly.",
+      "firmware": null
     }
   ]
 }

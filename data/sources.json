@@ -128,5 +128,41 @@
   },
   "user-2026-12-09": {
     "title": "The owner, in chat: all the pedals run on 9 V"
+  },
+  "video-pedals-2026-12-22": {
+    "title": "User video: the eleven pedals added on 2026-12-22",
+    "file": "photos/pedal-*-2026-12-22.jpg"
+  },
+  "rockboard-frenzy": {
+    "title": "RockBoard PedalPedia, Rowin FRENZY Fuzz",
+    "url": "https://www.rockboard.de/en/pedalPedia/Rowin/FRENZY-Fuzz/68983963/"
+  },
+  "rockboard-mini-efx": {
+    "title": "RockBoard PedalPedia, M-VAVE MINI-EFX",
+    "url": "https://www.rockboard.de/en/pedalPedia/M-VAVE/MINI-EFX/8079786194"
+  },
+  "rockboard-mini-amp": {
+    "title": "RockBoard PedalPedia, M-VAVE MINI-AMP",
+    "url": "https://www.rockboard.de/en/pedalPedia/M-VAVE/MINI-AMP/8072859677/"
+  },
+  "rockboard-fuhrmann": {
+    "title": "RockBoard PedalPedia, Fuhrmann Analog Delay",
+    "url": "https://www.rockboard.de/en/pedalPedia/Fuhrmann/Analog-Delay/68979215"
+  },
+  "rockboard-classic-delay": {
+    "title": "RockBoard PedalPedia, M-VAVE CLASSIC DELAY",
+    "url": "https://www.rockboard.de/en/pedalPedia/M-VAVE/CLASSIC-DELAY/8082355476/"
+  },
+  "rockboard-elemental": {
+    "title": "RockBoard PedalPedia, M-VAVE Elemental Delay Pedal",
+    "url": "https://www.rockboard.de/en/pedalPedia/M-VAVE/Elemental-Delay-Pedal/490163504"
+  },
+  "rockboard-caline": {
+    "title": "RockBoard PedalPedia, Caline CP-512 Old School Reverb",
+    "url": "https://www.rockboard.de/en/pedalPedia/Caline/Caline-CP-512-Old-School-Reverb/8095361583/"
+  },
+  "rockboard-mini-universe": {
+    "title": "RockBoard PedalPedia, M-VAVE Mini Universe",
+    "url": "https://www.rockboard.de/en/pedalPedia/M-VAVE/Mini-Universe/565107625"
   }
 }

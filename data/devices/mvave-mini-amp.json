@@ -1,0 +1,102 @@
+{
+  "id": "mvave-mini-amp",
+  "name": "Mini-Amp",
+  "maker": "M-VAVE",
+  "kind": "pedal",
+  "family": "amp",
+  "teaches": "Amp simulation: nine preamps in a box. It gives a synth the colour of an amp without the amp.",
+  "body": "#17161A",
+  "ink": "#C13FB4",
+  "size": {
+    "w": 78,
+    "h": 142,
+    "height": 50
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug), or 5 V over USB-C",
+    "status": "confirmed",
+    "source": "rockboard-mini-amp"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 78,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "does": "How hard the simulated amp is driven.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mode",
+      "label": "1–9",
+      "does": "Picks one of nine amp models.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "bass",
+      "label": "BASS",
+      "does": "Low end.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mid",
+      "label": "MID",
+      "does": "Middle.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "treble",
+      "label": "TREBLE",
+      "does": "High end.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Put the volca fm2's electric piano through it with GAIN low: an amp rounds off the glassy top of FM.",
+    "Drive it with the SD-1 in front: a pedal pushing an amp is where the classic sounds come from."
+  ],
+  "note": "Black and magenta, with the same panda as the Mini-EFX. White knobs. USB-C and DC jacks on the top end."
+}

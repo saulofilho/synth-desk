@@ -1,0 +1,102 @@
+{
+  "id": "mvave-mini-efx",
+  "name": "Mini-EFX",
+  "maker": "M-VAVE",
+  "kind": "pedal",
+  "family": "distortion",
+  "teaches": "Nine drives in one box: a boost, four overdrives and four distortions, then a three-band EQ.",
+  "body": "#85888D",
+  "ink": "#141518",
+  "size": {
+    "w": 78,
+    "h": 142,
+    "height": 50
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "rockboard-mini-efx"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 78,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "gain",
+      "label": "GAIN",
+      "does": "How hard it clips.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mode",
+      "label": "1–9",
+      "does": "Picks one of nine voices: a boost, four overdrives, four distortions.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "bass",
+      "label": "BASS",
+      "does": "Low end, after the clipping.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mid",
+      "label": "MID",
+      "does": "Middle.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "treble",
+      "label": "TREBLE",
+      "does": "High end.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Leave GAIN at 10 o'clock and step the selector from 1 to 9: hear where overdrive becomes distortion.",
+    "Cut MID, then boost it: scooped against forward, the same trick as the Metal Zone."
+  ],
+  "note": "Grey, with a panda playing guitar. USB-C and DC jacks on the top end."
+}

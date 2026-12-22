@@ -1,0 +1,102 @@
+{
+  "id": "mvave-classic-delay",
+  "name": "Classic Delay",
+  "maker": "M-VAVE",
+  "kind": "pedal",
+  "family": "delay",
+  "teaches": "A delay of up to 600 ms with its own level and two-band EQ, so the echoes can sit behind the dry sound.",
+  "body": "#94CF22",
+  "ink": "#12180A",
+  "size": {
+    "w": 78,
+    "h": 142,
+    "height": 50
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug), or 5 V over USB-C",
+    "status": "confirmed",
+    "source": "rockboard-classic-delay"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 78,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "high",
+      "label": "HIGH",
+      "does": "High end of the echoes.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "low",
+      "label": "LOW",
+      "does": "Low end of the echoes.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "time",
+      "label": "TIME",
+      "does": "The gap between repeats, up to 600 ms.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "fback",
+      "label": "F.BACK",
+      "does": "How many repeats.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "does": "Dry against echo.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Turn HIGH down until the repeats sound like tape, then compare with the Fuhrmann.",
+    "At 120 BPM set TIME for a dotted eighth (375 ms): a simple line starts to answer itself."
+  ],
+  "note": "Lime green. USB-C and DC jacks on the top end."
+}

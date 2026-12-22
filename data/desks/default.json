@@ -1,7 +1,7 @@
 {
   "name": "The user's desk",
   "width": 1200,
-  "height": 1000,
+  "height": 1200,
   "devices": [
     {
       "id": "fm1",
@@ -60,43 +60,98 @@
     },
     {
       "id": "green-russian-big-muff",
-      "x": 997,
+      "x": 982,
       "y": 844
     },
     {
       "id": "big-muff-pi",
-      "x": 836,
+      "x": 806,
       "y": 805
     },
     {
+      "id": "rowin-frenzy",
+      "x": 721,
+      "y": 869
+    },
+    {
       "id": "boss-sd-1",
-      "x": 732,
+      "x": 602,
       "y": 825
     },
     {
       "id": "boss-ds-2",
-      "x": 628,
+      "x": 482,
       "y": 825
     },
     {
       "id": "boss-mt-2",
-      "x": 524,
+      "x": 363,
       "y": 825
     },
     {
-      "id": "boss-ph-3",
-      "x": 420,
-      "y": 825
-    },
-    {
-      "id": "fender-chorus",
-      "x": 327,
+      "id": "mvave-mini-efx",
+      "x": 254,
       "y": 838
     },
     {
+      "id": "mvave-mini-amp",
+      "x": 145,
+      "y": 838
+    },
+    {
+      "id": "vedo-wah-vol",
+      "x": 30,
+      "y": 790
+    },
+    {
+      "id": "boss-ph-3",
+      "x": 1082,
+      "y": 1020
+    },
+    {
+      "id": "fender-chorus",
+      "x": 965,
+      "y": 1033
+    },
+    {
+      "id": "rowin-chorus",
+      "x": 879,
+      "y": 1063
+    },
+    {
+      "id": "fuhrmann-analog-delay",
+      "x": 751,
+      "y": 1043
+    },
+    {
+      "id": "mvave-classic-delay",
+      "x": 633,
+      "y": 1033
+    },
+    {
+      "id": "mvave-elemental",
+      "x": 516,
+      "y": 1033
+    },
+    {
+      "id": "caline-old-school-reverb",
+      "x": 394,
+      "y": 1031
+    },
+    {
+      "id": "mvave-mini-universe",
+      "x": 276,
+      "y": 1033
+    },
+    {
       "id": "boss-rv-6",
-      "x": 223,
-      "y": 825
+      "x": 148,
+      "y": 1020
+    },
+    {
+      "id": "mvave-loop",
+      "x": 30,
+      "y": 1029
     }
   ],
   "recipes": {
@@ -201,9 +256,9 @@
   },
   "pedalboard": {
     "title": "The pedal chain",
-    "text": "All nine pedals cabled in the suggested order; a pedal that is off passes the sound through.",
+    "text": "All twenty pedals cabled in the suggested order, in two rows that both run right to left; a pedal that is off passes the sound through.",
     "input": "mxr-hybrid-fuzz.in",
-    "output": "boss-rv-6.outA",
+    "output": "mvave-loop.out",
     "cables": [
       [
         "mxr-hybrid-fuzz.out",
@@ -215,6 +270,10 @@
       ],
       [
         "big-muff-pi.out",
+        "rowin-frenzy.in"
+      ],
+      [
+        "rowin-frenzy.out",
         "boss-sd-1.in"
       ],
       [
@@ -227,6 +286,18 @@
       ],
       [
         "boss-mt-2.out",
+        "mvave-mini-efx.in"
+      ],
+      [
+        "mvave-mini-efx.out",
+        "mvave-mini-amp.in"
+      ],
+      [
+        "mvave-mini-amp.out",
+        "vedo-wah-vol.in"
+      ],
+      [
+        "vedo-wah-vol.out",
         "boss-ph-3.in"
       ],
       [
@@ -235,12 +306,40 @@
       ],
       [
         "fender-chorus.out",
+        "rowin-chorus.in"
+      ],
+      [
+        "rowin-chorus.out",
+        "fuhrmann-analog-delay.in"
+      ],
+      [
+        "fuhrmann-analog-delay.out",
+        "mvave-classic-delay.in"
+      ],
+      [
+        "mvave-classic-delay.out",
+        "mvave-elemental.in"
+      ],
+      [
+        "mvave-elemental.out",
+        "caline-old-school-reverb.in"
+      ],
+      [
+        "caline-old-school-reverb.out",
+        "mvave-mini-universe.in"
+      ],
+      [
+        "mvave-mini-universe.out",
         "boss-rv-6.inA"
+      ],
+      [
+        "boss-rv-6.outA",
+        "mvave-loop.in"
       ]
     ],
     "to": [
       [
-        "boss-rv-6.outA",
+        "mvave-loop.out",
         "mixer.in4"
       ],
       [

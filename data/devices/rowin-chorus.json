@@ -1,0 +1,81 @@
+{
+  "id": "rowin-chorus",
+  "name": "Chorus",
+  "maker": "Rowin",
+  "kind": "pedal",
+  "family": "modulation",
+  "teaches": "The same effect as the Fender Chorus with three knobs. Two choruses on one floor are good for comparing.",
+  "body": "#1E7FD0",
+  "ink": "#FFFFFF",
+  "size": {
+    "w": 46,
+    "h": 112,
+    "height": 45
+  },
+  "power": {
+    "text": "9 V DC (printed next to the jack); check the polarity drawing",
+    "status": "confirmed",
+    "source": "video-pedals-2026-12-22"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 46,
+      "y": 54,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 62,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "How loud the effect is.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "depth",
+      "label": "DEPTH",
+      "does": "How far the LFO moves the delay.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "rate",
+      "label": "RATE",
+      "does": "How fast the LFO moves.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Set it and the Fender to the same RATE and DEPTH and switch between them.",
+    "Turn both on, one slow and one fast: an ensemble effect, like an old string machine."
+  ],
+  "note": "Blue mini pedal, true bypass. DC jack on the top end."
+}

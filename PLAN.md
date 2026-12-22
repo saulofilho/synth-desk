@@ -10,7 +10,10 @@ The six devices in 1.0 are the user's own: **M-VAVE FM-1**, **Behringer TD-3**, 
 writing a file, not code. Since 2026-12-09 the data also holds the user's nine guitar pedals (Fender Chorus, two Big
 Muffs, MXR Hybrid Fuzz, BOSS PH-3, DS-2, SD-1, MT-2, RV-6) as kind "pedal": a synth can go through them, turned down
 to guitar level. They sit on the floor row of the default desk, cabled in a suggested order (fuzz → overdrive →
-distortion → modulation → reverb), and `data/pedal-guide.json` holds the order with its reasons and eight sounds to try.
+distortion → amp → wah → modulation → delay → reverb → looper), and `data/pedal-guide.json` holds the order with its
+reasons and fourteen sounds to try. Eleven more pedals came on 2026-12-22 from a video: Rowin Frenzy and Chorus, M-VAVE
+Mini-EFX, Mini-Amp, Classic Delay, Elemental, Mini Universe and Loop, VEDO Wah Vol, Fuhrmann Analog Delay and Caline Old
+School Reverb. The floor now has twenty pedals in two rows.
 The mood board plays them through WebAudio effects, with a footswitch per pedal and a notes panel for every device.
 
 **Mood board:** [`docs/moodboard/index.html`](docs/moodboard/index.html). Open it in a browser: the desk prototype opens

@@ -12,7 +12,8 @@ const STATUS = ['confirmed', 'unconfirmed', 'generic'];
 const OWNED = ['fm1', 'td3', 'volca-fm2', 'monotron', 'stylophone-s1', 'stylophone-beat'];
 const CONTROLLERS = ['nanokey2', 'djcontrol-starlight'];
 const KINDS = ['synth', 'controller', 'pedal', 'helper'];
-const PEDALS = ['fender-chorus', 'big-muff-pi', 'green-russian-big-muff', 'mxr-hybrid-fuzz', 'boss-ph-3', 'boss-ds-2', 'boss-sd-1', 'boss-mt-2', 'boss-rv-6'];
+const PEDALS = ['fender-chorus', 'big-muff-pi', 'green-russian-big-muff', 'mxr-hybrid-fuzz', 'boss-ph-3', 'boss-ds-2', 'boss-sd-1', 'boss-mt-2', 'boss-rv-6',
+  'rowin-frenzy', 'mvave-mini-efx', 'mvave-mini-amp', 'vedo-wah-vol', 'rowin-chorus', 'fuhrmann-analog-delay', 'mvave-classic-delay', 'mvave-elemental', 'caline-old-school-reverb', 'mvave-mini-universe', 'mvave-loop'];
 
 const devices = loadDevices();
 const sources = loadSources();
@@ -29,7 +30,7 @@ test('the six owned synths are all there', () => {
   }
 });
 
-test('the nine pedals are there, each with an input and an output', () => {
+test('the twenty pedals are there, each with an input and an output', () => {
   for (const id of PEDALS) {
     const d = devices[id];
     assert.equal(d?.kind, 'pedal', id);
@@ -137,6 +138,8 @@ test('the pedal board: every pedal once, cabled in order, and the judge lets eve
     const r = judge(findJack(devices, k1), findJack(devices, k2));
     assert.notEqual(r.verdict, NO, `${k1} → ${k2}: ${r.reason}`);
   }
+  assert.equal(board.input.split('.')[0], order[0]);
+  assert.equal(board.output.split('.')[0], order.at(-1));
   for (const p of PEDALS) assert.ok(desk.devices.some((d) => d.id === p), `${p} sits on the desk`);
 });
 

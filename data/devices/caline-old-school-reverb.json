@@ -1,0 +1,88 @@
+{
+  "id": "caline-old-school-reverb",
+  "name": "Old School Reverb",
+  "maker": "Caline",
+  "kind": "pedal",
+  "family": "space",
+  "teaches": "Reverb with one decision to make: how big is the room? ROOM, HALL or CHURCH.",
+  "body": "#8FE3B0",
+  "ink": "#14160F",
+  "size": {
+    "w": 82,
+    "h": 144,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "rockboard-caline"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 82,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "decay",
+      "label": "DECAY",
+      "does": "How long the reverb rings.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "does": "Dry against reverb.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Dark to bright.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mode",
+      "label": "ROOM / HALL / CHURCH",
+      "does": "The size of the space.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Clap the Stylophone BEAT's snare through ROOM, HALL and CHURCH: the same sound, three buildings.",
+    "Turn TONE down on CHURCH: a dark reverb leaves space for the melody."
+  ],
+  "note": "Mint green and yellow. Unlike the others, its DC jack is on the left side, under OUT."
+}

@@ -1,0 +1,102 @@
+{
+  "id": "mvave-elemental",
+  "name": "Elemental",
+  "maker": "M-VAVE",
+  "kind": "pedal",
+  "family": "delay",
+  "teaches": "Nine kinds of delay, from tape to reversed, with modulation on the repeats and tap tempo.",
+  "body": "#4A1D96",
+  "ink": "#FFFFFF",
+  "size": {
+    "w": 78,
+    "h": 142,
+    "height": 50
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "rockboard-elemental"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 78,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 78,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "time",
+      "label": "TIME",
+      "does": "The gap between repeats, up to 3 seconds.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mode",
+      "label": "Mode",
+      "does": "ANALOG, DUAL, DUCK, TREM, REVERSE, TAPE, ICE, LOFI, PATTERN.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "does": "How many repeats.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mix",
+      "label": "MIX",
+      "does": "Dry against echo.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "param",
+      "label": "PARAM",
+      "does": "A setting that changes with the mode.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "mod",
+      "label": "MOD",
+      "does": "Wobble on the repeats.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "switch",
+      "label": "TAP / HOLD",
+      "does": "Tap sets the tempo; what hold does is still to be checked.",
+      "status": "unconfirmed",
+      "check": "8.10"
+    }
+  ],
+  "lessons": [
+    "Play one Stylophone note on REVERSE: it swells up to where the note was.",
+    "Tap the footswitch in time with the volca fm2: the echoes lock to the beat without a cable."
+  ],
+  "note": "Purple. The footswitch is marked TAP/HOLD. USB-C and DC jacks on the top end."
+}

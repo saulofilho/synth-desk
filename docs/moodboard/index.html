@@ -216,7 +216,7 @@ svg text{font-family:var(--mono)}
     <button type="button" data-recipe="none" id="r-none">Unpatch all</button>
   </div>
   <div class="board">
-    <svg id="desk" viewBox="0 0 1200 1000" role="application" aria-label="Panels: a desk with ten devices. Use Tab to move between jacks and Enter to pick one." hidden></svg>
+    <svg id="desk" viewBox="0 0 1200 1200" role="application" aria-label="Panels: the desk with ten devices and twenty pedals. Use Tab to move between jacks and Enter to pick one." hidden></svg>
     <svg id="iso" viewBox="0 0 1200 760" role="img" aria-label="The desk seen from above, in isometric view, with the patched cables"></svg>
     <div id="tri" hidden><canvas id="tric" aria-label="The desk in 3D. Drag to turn, tap a device to open its panel."></canvas><p class="fallback" id="trimsg" hidden></p></div>
   </div>
@@ -232,7 +232,7 @@ svg text{font-family:var(--mono)}
   <div class="head">
     <span class="script">on the floor</span>
     <h2 id="floor">The pedals</h2>
-    <p class="lead">Nine guitar pedals, cabled in the suggested order along the bottom of the desk. A pedal that is off passes the sound through. Pick a sound below: it plugs a synth into the chain, switches on the pedals it needs and says where to set the knobs. Tap a pedal on the desk to read what it does and to work its footswitch.</p>
+    <p class="lead">Twenty guitar pedals, cabled in the suggested order along the bottom of the desk, in two rows that both run right to left. A pedal that is off passes the sound through. Pick a sound below: it plugs a synth into the chain, switches on the pedals it needs and says where to set the knobs. Tap a pedal on the desk to read what it does and to work its footswitch.</p>
   </div>
   <ol class="chain" id="chain" aria-label="The suggested order, from the synth to the mixer"></ol>
   <div class="stages" id="stages"></div>
@@ -314,7 +314,7 @@ svg text{font-family:var(--mono)}
 </section>
 
 </main>
-<footer class="site-foot"><div class="wrap"><span>SYNTH DESK, phase 0 mood board. Plan in <code>PLAN.md</code>. No connection with M-VAVE, Behringer, Korg or Dubreq; product names appear only to say which device is which.</span></div></footer>
+<footer class="site-foot"><div class="wrap"><span>SYNTH DESK, phase 0 mood board. Plan in <code>PLAN.md</code>. No connection with M-VAVE, Behringer, Korg, Dubreq or any of the pedal makers; product names appear only to say which device is which.</span></div></footer>
 
 
 <script>
@@ -349,22 +349,44 @@ var DEV=[
   jacks:[{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:190,y:0}]},
  {id:'mxr-hybrid-fuzz',name:'Hybrid',full:"MXR Hybrid Fuzz",sub:"MXR",x:1097,y:847,w:73,h:133,body:'#1E1F22',ink:'#E8E2CC',decor:'pedal',pedal:true,hz:55,knobs:["VOLUME", "FUZZ"],
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:73,y:85,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:85,conn:'6.35'}]},
- {id:'green-russian-big-muff',name:'Green Muff',full:"Electro-Harmonix Green Russian Big Muff \u03c0",sub:"Electro-Harmonix",x:997,y:844,w:84,h:136,body:'#6F7F55',ink:'#141914',decor:'pedal',pedal:true,hz:55,knobs:["VOLUME", "TONE", "SUSTAIN"],
+ {id:'green-russian-big-muff',name:'Green Muff',full:"Electro-Harmonix Green Russian Big Muff \u03c0",sub:"Electro-Harmonix",x:982,y:844,w:84,h:136,body:'#6F7F55',ink:'#141914',decor:'pedal',pedal:true,hz:55,knobs:["VOLUME", "TONE", "SUSTAIN"],
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:84,y:95,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:95,conn:'6.35'}]},
- {id:'big-muff-pi',name:'Big Muff',full:"Electro-Harmonix Big Muff \u03c0",sub:"Electro-Harmonix",x:836,y:805,w:145,h:175,body:'#C9CDD1',ink:'#C7232B',decor:'pedal',pedal:true,hz:60,knobs:["VOLUME", "TONE", "SUSTAIN"],
+ {id:'big-muff-pi',name:'Big Muff',full:"Electro-Harmonix Big Muff \u03c0",sub:"Electro-Harmonix",x:806,y:805,w:145,h:175,body:'#C9CDD1',ink:'#C7232B',decor:'pedal',pedal:true,hz:60,knobs:["VOLUME", "TONE", "SUSTAIN"],
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'t',x:30,y:0,conn:'6.35'},{id:'out',l:'AMP',kind:'audio',dir:'out',side:'t',x:115,y:0,conn:'6.35'}]},
- {id:'boss-sd-1',name:'SD-1',full:"BOSS SD-1 Super OverDrive",sub:"BOSS",x:732,y:825,w:88,h:155,body:'#F2D43A',ink:'#1A1602',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "TONE", "DRIVE"],
+ {id:'boss-sd-1',name:'SD-1',full:"BOSS SD-1 Super OverDrive",sub:"BOSS",x:602,y:825,w:88,h:155,body:'#F2D43A',ink:'#1A1602',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "TONE", "DRIVE"],
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'}]},
- {id:'boss-ds-2',name:'DS-2',full:"BOSS DS-2 Turbo Distortion",sub:"BOSS",x:628,y:825,w:88,h:155,body:'#F08A1C',ink:'#1A0E02',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "TONE", "DIST"],
+ {id:'boss-ds-2',name:'DS-2',full:"BOSS DS-2 Turbo Distortion",sub:"BOSS",x:482,y:825,w:88,h:155,body:'#F08A1C',ink:'#1A0E02',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "TONE", "DIST"],
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'},{id:'remote',l:'RMT',kind:'exp',dir:'in',side:'r',x:88,y:40,conn:'6.35'}]},
- {id:'boss-mt-2',name:'MT-2',full:"BOSS MT-2 Metal Zone",sub:"BOSS",x:524,y:825,w:88,h:155,body:'#262626',ink:'#E5432A',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "EQUALIZER", "DIST"],
+ {id:'boss-mt-2',name:'MT-2',full:"BOSS MT-2 Metal Zone",sub:"BOSS",x:363,y:825,w:88,h:155,body:'#262626',ink:'#E5432A',decor:'pedal',pedal:true,hz:55,knobs:["LEVEL", "EQUALIZER", "DIST"],
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'}]},
- {id:'boss-ph-3',name:'PH-3',full:"BOSS PH-3 Phase Shifter",sub:"BOSS",x:420,y:825,w:88,h:155,body:'#5DC43B',ink:'#12260C',decor:'pedal',pedal:true,hz:55,knobs:["RATE", "DEPTH", "RES"],
+ {id:'boss-ph-3',name:'PH-3',full:"BOSS PH-3 Phase Shifter",sub:"BOSS",x:1082,y:1020,w:88,h:155,body:'#5DC43B',ink:'#12260C',decor:'pedal',pedal:true,hz:55,knobs:["RATE", "DEPTH", "RES"],
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'},{id:'exp',l:'EXP',kind:'exp',dir:'in',side:'r',x:88,y:40,conn:'6.35'}]},
- {id:'fender-chorus',name:'Chorus',full:"Fender Chorus",sub:"Fender",x:327,y:838,w:77,h:142,body:'#8E9AAE',ink:'#103E45',decor:'pedal',pedal:true,hz:55,knobs:["DEPTH", "RATE", "LEVEL", "TONE"],
+ {id:'fender-chorus',name:'Chorus',full:"Fender Chorus",sub:"Fender",x:965,y:1033,w:77,h:142,body:'#8E9AAE',ink:'#103E45',decor:'pedal',pedal:true,hz:55,knobs:["DEPTH", "RATE", "LEVEL", "TONE"],
   jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'t',x:20,y:0,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:57,y:0,conn:'6.35'}]},
- {id:'boss-rv-6',name:'RV-6',full:"BOSS RV-6 Reverb",sub:"BOSS",x:223,y:825,w:88,h:155,body:'#2E2F33',ink:'#E8ECEF',decor:'pedal',pedal:true,hz:55,knobs:["E.LEVEL", "TONE", "TIME"],
-  jacks:[{id:'inA',l:'IN A',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'inB',l:'IN B',kind:'audio',dir:'in',side:'r',x:88,y:100,conn:'6.35'},{id:'outA',l:'OUT A',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'},{id:'outB',l:'OUT B',kind:'audio',dir:'out',side:'l',x:0,y:100,conn:'6.35'},{id:'exp',l:'EXP',kind:'exp',dir:'in',side:'r',x:88,y:40,conn:'6.35'}]}
+ {id:'boss-rv-6',name:'RV-6',full:"BOSS RV-6 Reverb",sub:"BOSS",x:148,y:1020,w:88,h:155,body:'#2E2F33',ink:'#E8ECEF',decor:'pedal',pedal:true,hz:55,knobs:["E.LEVEL", "TONE", "TIME"],
+  jacks:[{id:'inA',l:'IN A',kind:'audio',dir:'in',side:'r',x:88,y:70,conn:'6.35'},{id:'inB',l:'IN B',kind:'audio',dir:'in',side:'r',x:88,y:100,conn:'6.35'},{id:'outA',l:'OUT A',kind:'audio',dir:'out',side:'l',x:0,y:70,conn:'6.35'},{id:'outB',l:'OUT B',kind:'audio',dir:'out',side:'l',x:0,y:100,conn:'6.35'},{id:'exp',l:'EXP',kind:'exp',dir:'in',side:'r',x:88,y:40,conn:'6.35'}]},
+ {id:'rowin-frenzy',name:"Frenzy",full:"Rowin Frenzy",sub:"Rowin",x:721,y:869,w:54,h:111,body:'#5FB9D6',ink:'#FFFFFF',decor:'pedal',pedal:true,hz:45,knobs:["VOLUME", "FUZZ", "TONE"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:54,y:62,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:54,conn:'6.35'}]},
+ {id:'mvave-mini-efx',name:"Mini-EFX",full:"M-VAVE Mini-EFX",sub:"M-VAVE",x:254,y:838,w:78,h:142,body:'#85888D',ink:'#141518',decor:'pedal',pedal:true,hz:50,knobs:["GAIN", "1–9", "LEVEL", "BASS", "MID", "TREBLE"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:78,y:78,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:78,conn:'6.35'}]},
+ {id:'mvave-mini-amp',name:"Mini-Amp",full:"M-VAVE Mini-Amp",sub:"M-VAVE",x:145,y:838,w:78,h:142,body:'#17161A',ink:'#C13FB4',decor:'pedal',pedal:true,hz:50,knobs:["GAIN", "1–9", "LEVEL", "BASS", "MID", "TREBLE"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:78,y:78,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:78,conn:'6.35'}]},
+ {id:'vedo-wah-vol',name:"Wah Vol",full:"VEDO Wah Vol",sub:"VEDO",x:30,y:790,w:84,h:190,body:'#1B1C1F',ink:'#E8ECEF',decor:'treadle',pedal:true,hz:70,knobs:[],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:84,y:105,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:105,conn:'6.35'}]},
+ {id:'rowin-chorus',name:"Chorus",full:"Rowin Chorus",sub:"Rowin",x:879,y:1063,w:46,h:112,body:'#1E7FD0',ink:'#FFFFFF',decor:'pedal',pedal:true,hz:45,knobs:["LEVEL", "RATE", "DEPTH"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:46,y:54,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:62,conn:'6.35'}]},
+ {id:'fuhrmann-analog-delay',name:"Analog Delay",full:"Fuhrmann Analog Delay",sub:"Fuhrmann",x:751,y:1043,w:88,h:132,body:'#1F86B8',ink:'#FFFFFF',decor:'pedal',pedal:true,hz:55,knobs:["MIX", "FEEDBACK", "TIME"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'t',x:66,y:0,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'t',x:22,y:0,conn:'6.35'}]},
+ {id:'mvave-classic-delay',name:"Classic Delay",full:"M-VAVE Classic Delay",sub:"M-VAVE",x:633,y:1033,w:78,h:142,body:'#94CF22',ink:'#12180A',decor:'pedal',pedal:true,hz:50,knobs:["LEVEL", "HIGH", "LOW", "TIME", "F.BACK", "MIX"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:78,y:78,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:78,conn:'6.35'}]},
+ {id:'mvave-elemental',name:"Elemental",full:"M-VAVE Elemental",sub:"M-VAVE",x:516,y:1033,w:78,h:142,body:'#4A1D96',ink:'#FFFFFF',decor:'pedal',pedal:true,hz:50,knobs:["TIME", "MODE", "F.BACK", "MIX", "PARAM", "MOD"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:78,y:78,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:78,conn:'6.35'}]},
+ {id:'caline-old-school-reverb',name:"Old School",full:"Caline Old School Reverb",sub:"Caline",x:394,y:1031,w:82,h:144,body:'#8FE3B0',ink:'#14160F',decor:'pedal',pedal:true,hz:55,knobs:["DECAY", "MIX", "TONE", "MODE"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:82,y:78,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:78,conn:'6.35'}]},
+ {id:'mvave-mini-universe',name:"Mini Universe",full:"M-VAVE Mini Universe",sub:"M-VAVE",x:276,y:1033,w:78,h:142,body:'#6FB4EC',ink:'#10202E',decor:'pedal',pedal:true,hz:50,knobs:["DECAY", "MODE", "MIX", "PARAM1", "PARAM2", "PARAM3"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:78,y:78,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:78,conn:'6.35'}]},
+ {id:'mvave-loop',name:"Loop",full:"M-VAVE Loop",sub:"M-VAVE",x:30,y:1029,w:78,h:146,body:'#86148C',ink:'#E7B25A',decor:'pedal',pedal:true,hz:50,knobs:["LEVEL"],
+  jacks:[{id:'in',l:'IN',kind:'audio',dir:'in',side:'r',x:78,y:79,conn:'6.35'},{id:'out',l:'OUT',kind:'audio',dir:'out',side:'l',x:0,y:79,conn:'6.35'}]}
 ];
 var D={};DEV.forEach(function(d){D[d.id]=d;d.J={};d.jacks.forEach(function(j){j.dev=d;j.key=d.id+'.'+j.id;d.J[j.id]=j})});
 function J(key){var p=key.split('.');return D[p[0]].J[p[1]]}
@@ -422,10 +444,19 @@ function decor(g,d){
     break;
   case 'pedal':
     var n=d.knobs.length,gw=(w-16)/Math.max(n,1),ky=(d.jacks.some(function(j){return j.side==='t'})?62:40)+8,kr=Math.max(6,Math.min(12,gw/2-3));
-    d.knobs.forEach(function(l,i){knob(g,8+gw*(i+.5),ky,kr,k,null,-70+i*45)});
-    el('circle',{'class':'led led-'+d.id,cx:w/2,cy:h-56,r:4.5,fill:PEDAL_ON[d.id]?'#FF3B30':'#4A1414',stroke:'#0B0F13','stroke-width':1},g);
+    /* small boxes: knobs in a tight row, the LED beside the switch */
+    var tiny=w<60,beside=tiny||(h<135&&d.jacks.some(function(j){return j.side==='t'}));
+    if(tiny)d.knobs.forEach(function(l,i){knob(g,w/2+(i-(n-1)/2)*14,44,5.5,k,null,-70+i*45)});
+    else if(n>4){gw=(w-16)/3;kr=7;d.knobs.forEach(function(l,i){knob(g,8+gw*(i%3+.5),46+Math.floor(i/3)*20,kr,k,null,-70+i*45)})}
+    else d.knobs.forEach(function(l,i){knob(g,8+gw*(i+.5),ky,kr,k,null,-70+i*45)});
+    el('circle',{'class':'led led-'+d.id,cx:beside?w-(tiny?6:18):w/2,cy:beside?h-(tiny?48:30):h-56,r:tiny?3:4.5,fill:PEDAL_ON[d.id]?'#FF3B30':'#4A1414',stroke:'#0B0F13','stroke-width':1},g);
     el('circle',{cx:w/2,cy:h-30,r:13,fill:'#C9CDD1',stroke:'#0B0F13','stroke-width':2},g);
     el('circle',{cx:w/2,cy:h-30,r:7,fill:'#9AA0A8'},g);
+    break;
+  case 'treadle':
+    el('rect',{x:8,y:44,width:w-16,height:h-54,rx:6,fill:'#101114',stroke:k,'stroke-opacity':.45,'stroke-width':1.5},g);
+    for(i=0;i<5;i++)el('rect',{x:14,y:50+(i>2?i+1.2:i)*21,width:w-28,height:16,rx:3,fill:k,'fill-opacity':.1,stroke:k,'stroke-opacity':.3},g);
+    el('circle',{'class':'led led-'+d.id,cx:w-14,cy:18,r:4.5,fill:PEDAL_ON[d.id]?'#FF3B30':'#4A1414',stroke:'#0B0F13','stroke-width':1},g);
     break;
   case 'beat':
     for(i=0;i<12;i++)el('rect',{x:18+(i%6)*30,y:78+Math.floor(i/6)*28,width:24,height:24,rx:4,fill:i<4?'#DE5524':k,'fill-opacity':i<4?.8:.16},g);
@@ -438,7 +469,7 @@ function drawDevice(layer,d){
   var top=d.jacks.some(function(j){return j.side==='t'});
   var ny=top?54:30;
   if(d.id==='mix'){txt(g,d.w/2-60,ny,d.name,{'class':'name',fill:d.ink});}
-  else if(d.pedal){ny=top?52:24;txt(g,8,ny,d.name,{'class':'name',fill:d.ink,style:'font-size:15px'});txt(g,8,ny+11,d.sub,{'class':'sub',fill:d.ink,style:'font-size:8px'});}
+  else if(d.pedal){ny=top?52:24;txt(g,8,ny,d.name,{'class':'name',fill:d.ink,style:'font-size:'+Math.min(15,(d.w-14)/(d.name.length*.5)).toFixed(1)+'px'});txt(g,8,ny+11,d.sub,{'class':'sub',fill:d.ink,style:'font-size:8px'});}
   else{txt(g,18,ny,d.name,{'class':'name',fill:d.ink});txt(g,18,ny+14,d.sub,{'class':'sub',fill:d.ink});}
   decor(g,d);
   d.jacks.forEach(function(j){
@@ -640,20 +671,40 @@ function phaserFx(C){
   return{input:input,output:out};
 }
 /* chorus: a short delay whose time an LFO moves, mixed with the dry sound */
-function chorusFx(C){
+function chorusFx(C,o){
+  o=o||{};
   var input=C.createGain(),out=C.createGain(),dry=C.createGain(),wet=C.createGain();dry.gain.value=.7;wet.gain.value=.6;
   var dl=C.createDelay(.06);dl.delayTime.value=.018;
-  var lfo=C.createOscillator(),lg=C.createGain();lfo.frequency.value=.8;lg.gain.value=.004;lfo.connect(lg);lg.connect(dl.delayTime);
+  var lfo=C.createOscillator(),lg=C.createGain();lfo.frequency.value=o.rate||.8;lg.gain.value=o.depth||.004;lfo.connect(lg);lg.connect(dl.delayTime);
   input.connect(dl);dl.connect(wet);input.connect(dry);dry.connect(out);wet.connect(out);lfo.start();
   return{input:input,output:out};
 }
 /* reverb: a decaying noise impulse as the room */
-function reverbFx(C){
-  var input=C.createGain(),out=C.createGain(),dry=C.createGain(),wet=C.createGain();dry.gain.value=.85;wet.gain.value=.5;
-  var len=Math.floor(C.sampleRate*2.4),ir=C.createBuffer(2,len,C.sampleRate);
-  for(var ch=0;ch<2;ch++){var dt=ir.getChannelData(ch);for(var i=0;i<len;i++)dt[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+function reverbFx(C,o){
+  o=o||{};
+  var input=C.createGain(),out=C.createGain(),dry=C.createGain(),wet=C.createGain();dry.gain.value=.85;wet.gain.value=o.wet||.5;
+  var len=Math.floor(C.sampleRate*(o.len||2.4)),ir=C.createBuffer(2,len,C.sampleRate);
+  for(var ch=0;ch<2;ch++){var dt=ir.getChannelData(ch);for(var i=0;i<len;i++)dt[i]=(Math.random()*2-1)*Math.pow(1-i/len,o.pow||3)}
   var cv=C.createConvolver();cv.buffer=ir;
   input.connect(cv);cv.connect(wet);input.connect(dry);dry.connect(out);wet.connect(out);
+  return{input:input,output:out};
+}
+/* delay: the sound comes back after a while, each repeat through a low-pass; mod wobbles the time like worn tape */
+function delayFx(C,o){
+  var input=C.createGain(),out=C.createGain(),wet=C.createGain();wet.gain.value=o.wet||.5;
+  var dl=C.createDelay(5);dl.delayTime.value=o.time;
+  var lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=o.lp||2500;lp.Q.value=.3;
+  var fb=C.createGain();fb.gain.value=o.fb;
+  input.connect(out);input.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(out);
+  if(o.mod){var lfo=C.createOscillator(),lg=C.createGain();lfo.frequency.value=.6;lg.gain.value=o.mod;lfo.connect(lg);lg.connect(dl.delayTime);lfo.start()}
+  return{input:input,output:out};
+}
+/* wah: a resonant band-pass; an LFO stands in for the foot, one slow sweep up and down */
+function wahFx(C){
+  var input=C.createGain(),out=C.createGain();out.gain.value=4;
+  var bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=950;bp.Q.value=3.5;
+  var lfo=C.createOscillator(),lg=C.createGain();lfo.frequency.value=.5;lg.gain.value=600;lfo.connect(lg);lg.connect(bp.frequency);lfo.start();
+  input.connect(bp);bp.connect(out);
   return{input:input,output:out};
 }
 var FX={
@@ -663,7 +714,19 @@ var FX={
   'boss-sd-1':function(C){return shaperFx(C,{pre:5,k:2,hp:250,mid:4,midF:800,lp:3800,out:.55})},
   'boss-ds-2':function(C){return shaperFx(C,{pre:14,k:4,mid:6,midF:1200,lp:4500,out:.3})},
   'boss-mt-2':function(C){return shaperFx(C,{pre:60,k:8,mid:-8,midF:1500,lp:6000,out:.18})},
-  'boss-ph-3':phaserFx,'fender-chorus':chorusFx,'boss-rv-6':reverbFx
+  'boss-ph-3':phaserFx,'fender-chorus':chorusFx,'boss-rv-6':reverbFx,
+  'rowin-frenzy':function(C){return shaperFx(C,{pre:34,k:5,asym:.25,hp:110,mid:3,midF:1100,lp:4200,out:.22})},
+  'mvave-mini-efx':function(C){return shaperFx(C,{pre:12,k:3,hp:90,mid:5,midF:900,lp:4800,out:.32})},
+  'mvave-mini-amp':function(C){return shaperFx(C,{pre:3,k:1.8,asym:.1,hp:80,mid:3,midF:650,lp:3400,out:.6})},
+  'vedo-wah-vol':wahFx,
+  'rowin-chorus':function(C){return chorusFx(C,{rate:1.6,depth:.0028})},
+  'fuhrmann-analog-delay':function(C){return delayFx(C,{time:.375,fb:.55,lp:1700,wet:.5})},
+  'mvave-classic-delay':function(C){return delayFx(C,{time:.375,fb:.4,lp:3200,wet:.45})},
+  'mvave-elemental':function(C){return delayFx(C,{time:.75,fb:.5,lp:4500,wet:.55,mod:.002})},
+  'caline-old-school-reverb':function(C){return reverbFx(C,{len:1.7,pow:2.5,wet:.45})},
+  'mvave-mini-universe':function(C){return reverbFx(C,{len:4.5,pow:2,wet:.6})},
+  /* the looper: two bars at 120 BPM that keep coming back and fade slowly */
+  'mvave-loop':function(C){return delayFx(C,{time:4,fb:.88,lp:9000,wet:.85})}
 };
 A.start=function(){
   var C=A.ctx=new (window.AudioContext||window.webkitAudioContext)();
@@ -782,7 +845,7 @@ var isoSvg=document.getElementById('iso'),tri=document.getElementById('tri'),tri
 var REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 /* height of each device, in the desk's units */
 var HZ={fm1:30,pc:12,ifc:28,phones:50,td3:45,mix:38,volca:42,mono:20,pink:24,beat:28};
-var ISO={sc:.567,cx:560,cy:60};
+var ISO={sc:.523,cx:600,cy:62};
 function hz(d){return HZ[d.id]||d.hz||50}
 function isoP(x,y,z){var s=ISO.sc;return[ISO.cx+(x-y)*s*.866,ISO.cy+(x+y)*s*.5-z*s]}
 function shade(hex,f){var n=parseInt(hex.slice(1),16);return 'rgb('+[(n>>16)*f,(n>>8&255)*f,(n&255)*f].map(Math.round).join(',')+')'}
@@ -790,7 +853,7 @@ function sigVar(kind){return 'var(--'+(kind==='usb'?'midi':kind)+')'}
 function drawIso(){
   var s=isoSvg;while(s.firstChild)s.removeChild(s.firstChild);
   function poly(pts,fill){return el('polygon',{points:pts.map(function(p){return p.join(',')}).join(' '),fill:fill,stroke:'var(--edge)','stroke-width':1.2,'stroke-linejoin':'round'},s)}
-  poly([isoP(-40,-40,0),isoP(1240,-40,0),isoP(1240,1040,0),isoP(-40,1040,0)],'#2A2E33');
+  poly([isoP(-40,-40,0),isoP(1240,-40,0),isoP(1240,1240,0),isoP(-40,1240,0)],'#2A2E33');
   var sc=ISO.sc;
   DEV.slice().sort(function(a,b){return(a.x+a.y)-(b.x+b.y)}).forEach(function(d){
     var z=hz(d),x0=d.x,y0=d.y,x1=d.x+d.w,y1=d.y+d.h;
@@ -816,7 +879,7 @@ function drawIso(){
 }
 
 /* view A: zoom to a device */
-var VB0=[0,0,1200,1000],ZOOM=false,whole=document.getElementById('b-whole');
+var VB0=[0,0,1200,1200],ZOOM=false,whole=document.getElementById('b-whole');
 function setVB(v){svg.setAttribute('viewBox',v.map(function(n){return n.toFixed(1)}).join(' '))}
 function animVB(to){
   var from=svg.getAttribute('viewBox').split(/\s+/).map(Number),t0=performance.now(),dur=REDUCED?0:420;
@@ -824,7 +887,7 @@ function animVB(to){
   requestAnimationFrame(f);
 }
 function focusDev(id){
-  var d=D[id],pad=80,w=d.w+pad*2,h=d.h+pad*2,r=1200/1000;
+  var d=D[id],pad=80,w=d.w+pad*2,h=d.h+pad*2,r=VB0[2]/VB0[3];
   if(w/h<r)w=h*r;else h=w/r;
   animVB([d.x+d.w/2-w/2,d.y+d.h/2-h/2,w,h]);ZOOM=true;
   whole.hidden=VIEW!=='A';
@@ -835,7 +898,8 @@ whole.addEventListener('click',function(){animVB(VB0);ZOOM=false;whole.hidden=tr
 
 function setView(v,quiet){
   VIEW=v;
-  svg.hidden=v!=='A';isoSvg.hidden=v!=='B';tri.hidden=v!=='C';
+  /* toggleAttribute, because SVG elements have no hidden property */
+  svg.toggleAttribute('hidden',v!=='A');isoSvg.toggleAttribute('hidden',v!=='B');tri.hidden=v!=='C';
   whole.hidden=v!=='A'||!ZOOM;
   ['v-a','v-b','v-c'].forEach(function(id){var b=document.getElementById(id);b.setAttribute('aria-pressed',b.getAttribute('data-view')===v?'true':'false')});
   if(v==='B')drawIso();
@@ -880,8 +944,8 @@ function build3D(){
   var scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1200/760,.1,200);
   scene.add(new T.HemisphereLight(0xe6eeff,0x40362c,.95));
   var dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(-4,10,6);scene.add(dl);
-  var U=.01,OX=-6,OZ=-5;
-  var table=new T.Mesh(new T.BoxGeometry(13.2,.2,11),new T.MeshStandardMaterial({color:0x2a2e33,roughness:.95}));
+  var U=.01,OX=-6,OZ=-6;
+  var table=new T.Mesh(new T.BoxGeometry(13.2,.2,13),new T.MeshStandardMaterial({color:0x2a2e33,roughness:.95}));
   table.position.set(0,-.1,0);scene.add(table);
   var pick=[];
   DEV.forEach(function(d){
@@ -906,8 +970,8 @@ function build3D(){
     });
     render();
   }
-  var az=-.45,elv=.9,dist=22,drag=null,moved=0;
-  function place(){cam.position.set(Math.sin(az)*Math.cos(elv)*dist,Math.sin(elv)*dist,Math.cos(az)*Math.cos(elv)*dist);cam.lookAt(0,0,.2)}
+  var az=-.45,elv=.95,dist=25.5,drag=null,moved=0;
+  function place(){cam.position.set(Math.sin(az)*Math.cos(elv)*dist,Math.sin(elv)*dist,Math.cos(az)*Math.cos(elv)*dist);cam.lookAt(0,0,.7)}
   function render(){r.render(scene,cam)}
   function size(){var w=tri.clientWidth,h=tri.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();render()}
   cv.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,az,elv];moved=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
@@ -972,7 +1036,8 @@ function chainCables(sourceKey){
   var order=GUIDE.chain.order,outK=function(p){return p==='boss-rv-6'?'outA':'out'},inK=function(p){return p==='boss-rv-6'?'inA':'in'};
   var list=[[moodKey(sourceKey),order[0]+'.'+inK(order[0])]];
   for(var i=0;i<order.length-1;i++)list.push([order[i]+'.'+outK(order[i]),order[i+1]+'.'+inK(order[i+1])]);
-  return list.concat([['boss-rv-6.outA','mix.in4'],['mix.out','phones.in']]);
+  var last=order[order.length-1];
+  return list.concat([[last+'.'+outK(last),'mix.in4'],['mix.out','phones.in']]);
 }
 function applySound(s){
   cables.forEach(function(c){c.g.remove()});cables=[];

@@ -1,0 +1,81 @@
+{
+  "id": "vedo-wah-vol",
+  "name": "Wah Vol",
+  "maker": "VEDO",
+  "kind": "pedal",
+  "family": "filter",
+  "teaches": "A filter you play with your foot. It is the CUTOFF knob of a synth, moved by a treadle; as a volume pedal it fades notes in.",
+  "body": "#1B1C1F",
+  "ink": "#E8ECEF",
+  "size": {
+    "w": 84,
+    "h": 190,
+    "height": 70
+  },
+  "power": {
+    "text": "9 V DC (printed next to the jack); check the polarity drawing",
+    "status": "confirmed",
+    "source": "video-pedals-2026-12-22"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 84,
+      "y": 105,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 105,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "treadle",
+      "label": "Treadle",
+      "does": "Heel to toe sweeps the wah filter, or the volume.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "toe",
+      "label": "Toe switch",
+      "does": "Under the toe. It should change between wah and volume.",
+      "status": "unconfirmed",
+      "check": "8.9"
+    },
+    {
+      "id": "volume",
+      "label": "VOL +/−",
+      "does": "A wheel on the left side. It should set the level.",
+      "status": "unconfirmed",
+      "check": "8.9"
+    },
+    {
+      "id": "power",
+      "label": "OFF / ON",
+      "does": "A switch on the right side.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Rock it slowly on a held TD-3 saw: it is the same sweep as CUTOFF with some RESONANCE.",
+    "In volume mode, start with the heel down, play a chord, then push: the attack disappears and the synth sounds bowed."
+  ],
+  "note": "Black treadle. OUT and the volume wheel on the left side; IN, OFF/ON and the DC jack on the right."
+}

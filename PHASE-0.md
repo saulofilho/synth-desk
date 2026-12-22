@@ -157,6 +157,17 @@ Hybrid Fuzz, and BOSS PH-3, DS-2, SD-1, MT-2 and RV-6. They are in `data/devices
 - [ ] **8.4** Do you have 3.5 mm to 6.35 mm (1/4-inch) cables or adapters? The synths are 3.5 mm, the pedals 6.35 mm. Answer:
 - [ ] **8.5** Should the pedals be on the desk in the tool, and in which order do you chain them? Answer:
 
+Eleven more came in on 2026-12-22, in one video: Rowin Frenzy and Chorus, M-VAVE Mini-EFX, Mini-Amp, Classic Delay,
+Elemental, Mini Universe and Loop, VEDO Wah Vol, Fuhrmann Analog Delay and Caline Old School Reverb. Their panel sizes
+in the data are estimated from the video, not measured.
+
+- [ ] **8.6** Look at the polarity drawing next to the DC jack of the VEDO, the Rowin Chorus and the Loop: is the minus sign on the centre dot? Answer:
+- [ ] **8.7** A ruler over one M-VAVE pedal, the Caline, the Fuhrmann, the VEDO and the two Rowins: width and length in mm? Answer:
+- [ ] **8.8** Rowin Frenzy: what do the two positions of the PUSH switch change? Answer:
+- [ ] **8.9** VEDO: does the switch under the toe change between wah and volume? What does the VOL +/− wheel set? Answer:
+- [ ] **8.10** Elemental: what does holding the footswitch do? Mini Universe: what do PARAM1, 2 and 3 do in each mode (the manual has a table)? Answer:
+- [ ] **8.11** Loop: is the 1/2/3 switch three loop memories? What does the SYNC button do? Answer:
+
 ## When phase 0 is done
 
 When sections 2 to 4 have answers (even "don't know"), the section 5 photos are in the folder and section 6 is

@@ -1,0 +1,88 @@
+{
+  "id": "rowin-frenzy",
+  "name": "Frenzy",
+  "maker": "Rowin",
+  "kind": "pedal",
+  "family": "fuzz",
+  "teaches": "Vintage-style fuzz in a tiny box: three knobs and a switch between two voices.",
+  "body": "#5FB9D6",
+  "ink": "#FFFFFF",
+  "size": {
+    "w": 54,
+    "h": 111,
+    "height": 45
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "rockboard-frenzy"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 54,
+      "y": 62,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 54,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "volume",
+      "label": "VOLUME",
+      "does": "Output level.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "tone",
+      "label": "TONE",
+      "does": "Dark to bright.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "fuzz",
+      "label": "FUZZ",
+      "does": "How much fuzz.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "push",
+      "label": "PUSH 1 / PUSH 2",
+      "does": "A toggle between two voices.",
+      "status": "unconfirmed",
+      "check": "8.8"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Play the same TD-3 line through the Frenzy, then through a Big Muff: the same family, two very different fuzzes.",
+    "Flip the PUSH switch while a note rings and write down which position has more bass."
+  ],
+  "note": "Light blue nano pedal with clouds. DC jack on the top end."
+}

@@ -1,0 +1,88 @@
+{
+  "id": "mvave-loop",
+  "name": "Loop",
+  "maker": "M-VAVE",
+  "kind": "pedal",
+  "family": "looper",
+  "teaches": "A looper: record a phrase, let it repeat, play on top. It turns one small synth into a band.",
+  "body": "#86148C",
+  "ink": "#E7B25A",
+  "size": {
+    "w": 78,
+    "h": 146,
+    "height": 50
+  },
+  "power": {
+    "text": "9 V DC (printed next to the jack); check the polarity drawing. It also has a USB-C port",
+    "status": "confirmed",
+    "source": "video-pedals-2026-12-22"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "IN",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "r",
+      "x": 78,
+      "y": 79,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "l",
+      "x": 0,
+      "y": 79,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "level",
+      "label": "LEVEL",
+      "does": "How loud the loop plays back.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "slot",
+      "label": "1 / 2 / 3",
+      "does": "A toggle with three positions, probably three loop memories.",
+      "status": "unconfirmed",
+      "check": "8.11"
+    },
+    {
+      "id": "speed",
+      "label": "1/2 / 1 / 2X",
+      "does": "Plays the loop at half, normal or double speed.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "sync",
+      "label": "SYNC",
+      "does": "A small button with its own light; what it syncs to is still to be checked.",
+      "status": "unconfirmed",
+      "check": "8.11"
+    },
+    {
+      "id": "switch",
+      "label": "PLAY / STOP",
+      "does": "Records, overdubs, plays and stops.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Record a Stylophone bass line, then play a melody over it with the same Stylophone.",
+    "Record at normal speed and flip to 1/2: everything drops an octave and takes twice as long."
+  ],
+  "note": "Magenta and gold. Last in the chain, so it records every effect before it. USB-C and DC jacks on the top end."
+}

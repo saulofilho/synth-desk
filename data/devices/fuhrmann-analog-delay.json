@@ -1,0 +1,81 @@
+{
+  "id": "fuhrmann-analog-delay",
+  "name": "Analog Delay",
+  "maker": "Fuhrmann",
+  "kind": "pedal",
+  "family": "delay",
+  "teaches": "Echo from an analog circuit: each repeat comes back darker than the one before.",
+  "body": "#1F86B8",
+  "ink": "#FFFFFF",
+  "size": {
+    "w": 88,
+    "h": 132,
+    "height": 55
+  },
+  "power": {
+    "text": "9 V DC, centre negative (the usual pedal plug)",
+    "status": "confirmed",
+    "source": "rockboard-fuhrmann"
+  },
+  "jacks": [
+    {
+      "id": "in",
+      "label": "INPUT",
+      "signal": "audio",
+      "dir": "in",
+      "connector": "6.35mm",
+      "side": "t",
+      "x": 66,
+      "y": 0,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "out",
+      "label": "OUTPUT",
+      "signal": "audio",
+      "dir": "out",
+      "connector": "6.35mm",
+      "side": "t",
+      "x": 22,
+      "y": 0,
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "controls": [
+    {
+      "id": "mix",
+      "label": "MIX",
+      "does": "How loud the echoes are.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "time",
+      "label": "TIME",
+      "does": "The gap between repeats.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "feedback",
+      "label": "FEEDBACK",
+      "does": "How many repeats. High up, it can feed itself.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    },
+    {
+      "id": "switch",
+      "label": "Footswitch",
+      "does": "On and off, with an LED.",
+      "status": "confirmed",
+      "source": "video-pedals-2026-12-22"
+    }
+  ],
+  "lessons": [
+    "Turn TIME while a note repeats: the pitch bends, because the stored sound is played back faster or slower.",
+    "Raise FEEDBACK slowly until the echoes stop dying, then back off: that edge is where dub lives."
+  ],
+  "note": "Blue, made in Brazil. Both audio jacks and the DC jack on the top end."
+}

@@ -5,7 +5,8 @@ finger or the mouse, and a judge tells you whether the connection works and why.
 headphones. The same desk can be seen from above, from the front and in 3D.
 
 The first version covers the M-VAVE FM-1, Behringer TD-3, Korg volca fm2, Korg monotron, Stylophone BEAT and
-Stylophone S-1, plus nine guitar pedals (Fender, Electro-Harmonix, MXR, BOSS) that the synths can go through.
+Stylophone S-1, plus twenty guitar pedals (Fender, Electro-Harmonix, MXR, BOSS, M-VAVE, Rowin, Fuhrmann, Caline, VEDO)
+that the synths can go through.
 
 > **Phase 0, in progress.** The tool itself doesn't exist yet: for now there is the plan, a playable mood board and a
 > MIDI monitor for testing on the devices.
@@ -33,7 +34,7 @@ Then open `http://localhost:8851/`.
 | `data/devices/*.json` | One file per device: jacks (signal, direction, connector, levels, position), controls, lessons |
 | `data/desks/default.json` | Where each device sits on the desk, and the ready-made recipes |
 | `data/sources.json` | Where each confirmed fact comes from |
-| `data/pedal-guide.json` | The suggested pedal order, why, and eight sounds to try with settings |
+| `data/pedal-guide.json` | The suggested pedal order, why, and fourteen sounds to try with settings |
 | `js/judge.js` | The cable judge: works, care or no, always with the reason |
 
 Every jack is `confirmed` (with a source), `unconfirmed` (with the PHASE-0 item that settles it) or `generic` (helper
@@ -75,5 +76,5 @@ It needs `rsvg-convert` (Homebrew `librsvg`) and Google Chrome. Every page links
 - The prototype's sounds are approximations made in the browser, not recordings of the devices.
 - The jack data comes from maker and retailer pages, cited in the v0 guide. Anything unconfirmed is marked in
   PHASE-0.md.
-- This project has no connection with M-VAVE, Behringer, Korg or Dubreq. Product names appear only to say which
+- This project has no connection with M-VAVE, Behringer, Korg, Dubreq or any of the pedal makers. Product names appear only to say which
   device is which. There are no logos or manufacturer photos.
