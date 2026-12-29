@@ -4,6 +4,8 @@ A browser tool for learning and setting up a synth desk. Each device is drawn wi
 finger or the mouse, and a judge tells you whether the connection works and why. You only hear what reaches the
 headphones. The same desk can be seen from above, from the front and in 3D.
 
+![The desk seen from above: synths, pedals, guitars and an amp joined by patch cables](.github/images/screenshot.webp)
+
 The first version covers the M-VAVE FM-1, Behringer TD-3, Korg volca fm2, Korg monotron, Stylophone BEAT and
 Stylophone S-1, plus twenty guitar pedals (Fender, Electro-Harmonix, MXR, BOSS, M-VAVE, Rowin, Fuhrmann, Caline, VEDO)
 that the synths can go through. A Tagima TW-73 bass, two S-style guitars, a purple Tagima T-style, a Marshall MG10CD and an Orange Crush 20 are
