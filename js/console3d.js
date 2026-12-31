@@ -9,7 +9,7 @@ const CON = window.CONSOLE, box = document.getElementById("con3"), flatHost = do
 const b2 = document.getElementById("c-2d"), b3 = document.getElementById("c-3d");
 if (!CON || !box || !b2 || !b3) return;
 const cv = box.querySelector("canvas"), msg = box.querySelector(".fallback");
-const THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+const THREE_URL = "vendor/three.r128.min.js";
 const { W, H } = CON;
 let built = false, loading = false, on3 = false, size = () => {};
 
@@ -26,7 +26,7 @@ function show(three) {
   loading = true; say("Loading the 3D…");
   const s = document.createElement("script");
   s.src = THREE_URL; s.onload = start;
-  s.onerror = () => { loading = false; s.remove(); say("The 3D needs Three.js from the internet. Offline, use the drawing."); };
+  s.onerror = () => { loading = false; s.remove(); say("The 3D did not load. Use the drawing."); };
   document.head.appendChild(s);
 }
 b2.addEventListener("click", () => show(false));
@@ -34,13 +34,13 @@ b3.addEventListener("click", () => show(true));
 
 /* an image made from SVG cannot see the page's web fonts, so they travel inside it as data */
 async function fontCss() {
-  const link = document.querySelector('link[href*="fonts.googleapis.com/css"]');
+  const link = document.querySelector('link[href$="fonts/fonts.css"]');
   if (!link) return "";
   try {
     const css = await (await fetch(link.href)).text();
     const faces = (css.match(/\/\* latin \*\/\s*@font-face\s*{[^}]*}/g) || []);
     const done = await Promise.all(faces.map(async face => {
-      const url = face.match(/url\(([^)]+)\)/)[1], blob = await (await fetch(url)).blob();
+      const url = face.match(/url\(([^)]+)\)/)[1], blob = await (await fetch(new URL(url, link.href))).blob();
       const data = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
       return face.replace(url, data);
     }));

@@ -810,9 +810,9 @@ function init3D(){
   if(window.THREE){build3D();return}
   triSay('Loading the 3D…');
   var sc=document.createElement('script');
-  sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  sc.src='vendor/three.r128.min.js';
   sc.onload=build3D;
-  sc.onerror=function(){triSay('The 3D needs Three.js from the internet. Offline, use the other two views.')};
+  sc.onerror=function(){triSay('The 3D did not load. Use the other two views.')};
   document.head.appendChild(sc);
 }
 var KC={audio:'#FF5E1A',midi:'#E4FF1A',usb:'#E4FF1A',sync:'#2BFF88',cv:'#FF2FA0'};

@@ -75,6 +75,10 @@ also feeds its pedals more gently.
 It needs `rsvg-convert` (Homebrew `librsvg`) and Google Chrome. Every page links the icon, and points `og:image` and
 `twitter:image` at `assets/share.png`, so a shared link shows the card.
 
+## Install it
+
+SYNTH DESK is an app: install it from the browser menu ("Install", or "Add to Home Screen" on a phone) and it opens in its own window, also without internet. `sw.js` lists the files it keeps; it is generated, and needs a rebuild when a file is added, renamed or removed.
+
 ## Plan
 
 - [`PLAN.md`](PLAN.md): what the tool does, the art direction, the decisions and the phases.

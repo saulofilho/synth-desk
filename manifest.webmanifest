@@ -1,0 +1,18 @@
+{
+  "id": "/synth-desk/",
+  "name": "SYNTH DESK",
+  "short_name": "SYNTH DESK",
+  "description": "Learn and set up a synth desk in the browser: patch cables between real synths, and a judge tells you whether it works, and why.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#26282D",
+  "theme_color": "#26282D",
+  "categories": ["music"],
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
